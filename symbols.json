@@ -1311,66 +1311,88 @@
     "changeType": "rename",
     "original": "ov101_021D4714",
     "current": "SlotsMinigame_PlayTask_InitAnimationManagers",
-    "symbolType": "subroutine"
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_PlayTask_InitAnimationManagers.taskArgs": {
     "changeType": "rename",
     "original": "ov101_021D4714.param0",
     "current": "SlotsMinigame_PlayTask_InitAnimationManagers.taskArgs",
-    "symbolType": "param"
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_AnimationManager_Context": {
     "changeType": "rename",
     "original": "UnkStruct_ov101_021D505C",
     "current": "SlotsMinigame_AnimationManager_Context",
-    "symbolType": "struct"
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_AnimationManager_Context.play1State": {
     "changeType": "rename",
     "original": "UnkStruct_ov101_021D505C.unk_10",
     "current": "SlotsMinigame_AnimationManager_Context.play1State",
-    "symbolType": "member"
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_AnimationManager_Context.overlayState": {
     "changeType": "rename",
     "original": "UnkStruct_ov101_021D505C.unk_1C",
     "current": "SlotsMinigame_AnimationManager_Context.overlayState",
-    "symbolType": "member"
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_PlayTask_AnimationManager_UserData": {
     "changeType": "rename",
     "original": "UnkStruct_ov101_021D5068",
     "current": "SlotsMinigame_PlayTask_AnimationManager_UserData",
-    "symbolType": "struct"
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_PlayTask_AnimationManager_UserData.play1State": {
     "changeType": "rename",
     "original": "UnkStruct_ov101_021D5068.unk_00",
     "current": "SlotsMinigame_PlayTask_AnimationManager_UserData.play1State",
-    "symbolType": "member"
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_PlayTask_AnimationManager_UserData.value_u32": {
     "changeType": "rename",
     "original": "UnkStruct_ov101_021D5068.unk_04",
     "current": "SlotsMinigame_PlayTask_AnimationManager_UserData.value_u32",
-    "symbolType": "member"
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_PlayTask_AnimationManager_UserData.overlayState": {
     "changeType": "rename",
     "original": "UnkStruct_ov101_021D5068.unk_08",
     "current": "SlotsMinigame_PlayTask_AnimationManager_UserData.overlayState",
-    "symbolType": "member"
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_RawPalletData": {
     "changeType": "rename",
     "original": "UnkStruct_ov101_021D4F58",
     "current": "SlotsMinigame_RawPalletData",
-    "symbolType": "struct"
+    "symbolType": "struct",
+    "declaredIn": "include/overlay101/struct_ov101_021D4F58.h",
+    "enabled": true
   },
   "SlotsMinigame_RawPalletData.overlayState": {
     "changeType": "rename",
     "original": "UnkStruct_ov101_021D4F58.unk_00",
     "current": "SlotsMinigame_RawPalletData.overlayState",
-    "symbolType": "member"
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D4F58.h",
+    "enabled": true
   }
 }

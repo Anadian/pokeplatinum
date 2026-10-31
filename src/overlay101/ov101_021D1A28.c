@@ -75,22 +75,22 @@ typedef struct {
 } UnkStruct_ov101_021D87A8;
 
 typedef struct {
-    SlotsMinigame_Play_1_0_Enum unk_00;
-    u32 unk_04;
-    Overlay101State *unk_08;
-} UnkStruct_ov101_021D5068;
+    SlotsMinigame_Play_1_0_Enum play1State;
+    u32 value_u32;
+    Overlay101State *overlayState;
+} SlotsMinigame_PlayTask_AnimationManager_UserData;
 
 typedef struct {
     int unk_00;
     int unk_04;
     int unk_08;
     int unk_0C;
-    SlotsMinigame_Play_1_0_Enum unk_10;
+    SlotsMinigame_Play_1_0_Enum play1State;
     u32 unk_14;
     fx32 unk_18;
-    Overlay101State *unk_1C;
-    UnkStruct_ov101_021D4F58 *unk_20;
-} UnkStruct_ov101_021D505C;
+    Overlay101State *overlayState;
+    SlotsMinigame_RawPalletData *unk_20;
+} SlotsMinigame_AnimationManager_Context;
 
 typedef struct {
     int unk_00;
@@ -100,7 +100,7 @@ typedef struct {
     SlotsMinigame_Play_1_0_Enum unk_10;
     fx32 unk_14[5];
     Overlay101State *unk_28;
-    UnkStruct_ov101_021D4F58 *unk_2C;
+    SlotsMinigame_RawPalletData *unk_2C;
 } UnkStruct_ov101_021D5388;
 
 typedef struct {
@@ -169,7 +169,7 @@ static void ov101_021D45E8(Overlay101State *param0);
 static void ov101_021D45F8(Overlay101State *param0);
 static int ov101_021D460C(Overlay101State *param0);
 static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args);
-static void ov101_021D4714(SlotsMinigame_Play_TaskArgs *param0);
+static void SlotsMinigame_PlayTask_InitAnimationManagers(SlotsMinigame_Play_TaskArgs *taskArgs);
 static void ov101_021D4764(Overlay101State *param0);
 static void ov101_021D4788(Overlay101State *param0);
 static void ov101_021D4798(Overlay101State *param0, u32 param1);
@@ -3129,7 +3129,7 @@ static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args)
     case 0:
         break;
     case 1:
-        ov101_021D4714(v1);
+        SlotsMinigame_PlayTask_InitAnimationManagers(v1);
         v1->state++;
         break;
     case 2:
@@ -3194,20 +3194,20 @@ static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args)
     }
 }
 
-static void ov101_021D4714(SlotsMinigame_Play_TaskArgs *param0)
+static void SlotsMinigame_PlayTask_InitAnimationManagers(SlotsMinigame_Play_TaskArgs *taskArgs)
 {
     int v0;
-    Overlay101State *v1 = param0->overlayState;
+    Overlay101State *v1 = taskArgs->overlayState;
     u32 v2 = v1->unk_48;
 
     GF_ASSERT(v2 != 0);
 
     for (v0 = 0; v0 < UnkEnum_ov101_021D4F58_05; v0++, v2 >>= 1) {
         if (v2 & 0x1) { // bit 1 of unk_48
-            if (param0->overworldAnimationManager1 == NULL) {
-                param0->overworldAnimationManager1 = SlotsMinigame_PlayTask_InitOverworldAnimationManager(v1, v0, v1->unk_64);
-            } else if (param0->overworldAnimationManager2 == NULL) {
-                param0->overworldAnimationManager2 = SlotsMinigame_PlayTask_InitOverworldAnimationManager(v1, v0, v1->unk_64);
+            if (taskArgs->overworldAnimationManager1 == NULL) {
+                taskArgs->overworldAnimationManager1 = SlotsMinigame_PlayTask_InitOverworldAnimationManager(v1, v0, v1->unk_64);
+            } else if (taskArgs->overworldAnimationManager2 == NULL) {
+                taskArgs->overworldAnimationManager2 = SlotsMinigame_PlayTask_InitOverworldAnimationManager(v1, v0, v1->unk_64);
             } else {
                 GF_ASSERT(FALSE);
             }
@@ -3772,9 +3772,9 @@ static void ov101_021D4D38(Overlay101State *param0)
 {
     void *v0;
     NNSG2dPaletteData *v1;
-    UnkStruct_ov101_021D4F58 *v2 = &param0->unk_184;
+    SlotsMinigame_RawPalletData *v2 = &param0->unk_184;
 
-    v2->unk_00 = param0;
+    v2->overlayState = param0;
     v0 = SlotsMinigame_CopyArchive(param0, 3, 0);
 
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
@@ -3875,7 +3875,7 @@ static int Unk_ov101_021D9E60[UnkEnum_ov101_021D4F58_05] = {
 
 static void ov101_021D4F58(Overlay101State *param0, SlotsMinigame_Play_1_0_Enum param1)
 {
-    UnkStruct_ov101_021D4F58 *v0 = &param0->unk_184;
+    SlotsMinigame_RawPalletData *v0 = &param0->unk_184;
     int v1 = Unk_ov101_021D9E60[param1];
 
     ov101_021D4F40(param0, 1, v1, v0->unk_A4[param1]);
@@ -3883,7 +3883,7 @@ static void ov101_021D4F58(Overlay101State *param0, SlotsMinigame_Play_1_0_Enum 
 
 static void ov101_021D4F78(Overlay101State *param0, SlotsMinigame_Play_1_0_Enum param1)
 {
-    UnkStruct_ov101_021D4F58 *v0 = &param0->unk_184;
+    SlotsMinigame_RawPalletData *v0 = &param0->unk_184;
     int v1 = Unk_ov101_021D9E60[param1];
     const u16 *v2 = v0->unk_A4[param1];
     const u16 *v3 = v0->unk_144[param1];
@@ -3895,7 +3895,7 @@ static void ov101_021D4F78(Overlay101State *param0, SlotsMinigame_Play_1_0_Enum 
 
 static void ov101_021D4FB8(Overlay101State *param0, SlotsMinigame_Play_1_0_Enum param1)
 {
-    UnkStruct_ov101_021D4F58 *v0 = &param0->unk_184;
+    SlotsMinigame_RawPalletData *v0 = &param0->unk_184;
     int v1 = Unk_ov101_021D9E60[param1];
     const u16 *v2 = v0->unk_A4[param1];
     const u16 *v3 = v0->unk_144[param1];
@@ -3931,11 +3931,11 @@ static OverworldAnimManager *SlotsMinigame_PlayTask_InitOverworldAnimationManage
 {
     OverworldAnimManager *v0;
     VecFx32 v1 = { 0, 0, 0 };
-    UnkStruct_ov101_021D5068 v2;
+    SlotsMinigame_PlayTask_AnimationManager_UserData v2;
 
-    v2.unk_00 = play_1_0_state;
-    v2.unk_04 = param2;
-    v2.unk_08 = overlayState;
+    v2.play1State = play_1_0_state;
+    v2.value_u32 = param2;
+    v2.overlayState = overlayState;
 
     v0 = OverworldAnimManagerList_InitManager(overlayState->overworldAnimationManagerList, &Unk_ov101_021D86B0, &v1, 0, &v2, 143);
 
@@ -3944,38 +3944,38 @@ static OverworldAnimManager *SlotsMinigame_PlayTask_InitOverworldAnimationManage
 
 static int ov101_021D505C(OverworldAnimManager *param0)
 {
-    UnkStruct_ov101_021D505C *v0 = OverworldAnimManager_GetFuncsContext(param0);
+    SlotsMinigame_AnimationManager_Context *v0 = OverworldAnimManager_GetFuncsContext(param0);
     return v0->unk_0C;
 }
 
 static int ov101_021D5068(OverworldAnimManager *param0, void *param1)
 {
-    const UnkStruct_ov101_021D5068 *v0;
-    UnkStruct_ov101_021D505C *v1 = param1;
+    const SlotsMinigame_PlayTask_AnimationManager_UserData *v0;
+    SlotsMinigame_AnimationManager_Context *v1 = param1;
 
-    v0 = (const UnkStruct_ov101_021D5068 *)OverworldAnimManager_GetUserData(param0);
-    v1->unk_1C = v0->unk_08;
-    v1->unk_10 = v0->unk_00;
-    v1->unk_14 = v0->unk_04;
-    v1->unk_20 = &v1->unk_1C->unk_184;
+    v0 = (const SlotsMinigame_PlayTask_AnimationManager_UserData *)OverworldAnimManager_GetUserData(param0);
+    v1->overlayState = v0->overlayState;
+    v1->play1State = v0->play1State;
+    v1->unk_14 = v0->value_u32;
+    v1->unk_20 = &v1->overlayState->unk_184;
 
     return 1;
 }
 
 static void ov101_021D508C(OverworldAnimManager *param0, void *param1)
 {
-    UnkStruct_ov101_021D505C *v0 = param1;
-    ov101_021D4F58(v0->unk_1C, v0->unk_10);
+    SlotsMinigame_AnimationManager_Context *v0 = param1;
+    ov101_021D4F58(v0->overlayState, v0->play1State);
 }
 
 static void ov101_021D5098(OverworldAnimManager *param0, void *param1)
 {
     int v0;
-    UnkStruct_ov101_021D505C *v1 = param1;
-    int v2 = Unk_ov101_021D9E60[v1->unk_10];
-    u16 *v3 = v1->unk_20->unk_1E4[v1->unk_10];
-    const u16 *v4 = v1->unk_20->unk_A4[v1->unk_10];
-    const u16 *v5 = v1->unk_20->unk_144[v1->unk_10];
+    SlotsMinigame_AnimationManager_Context *v1 = param1;
+    int v2 = Unk_ov101_021D9E60[v1->play1State];
+    u16 *v3 = v1->unk_20->unk_1E4[v1->play1State];
+    const u16 *v4 = v1->unk_20->unk_A4[v1->play1State];
+    const u16 *v5 = v1->unk_20->unk_144[v1->play1State];
 
     switch (v1->unk_00) {
     case 0:
@@ -3992,7 +3992,7 @@ static void ov101_021D5098(OverworldAnimManager *param0, void *param1)
         }
 
         ov101_021D4F18(v4, v5, v0, v3);
-        ov101_021D4F40(v1->unk_1C, 1, v2, v3);
+        ov101_021D4F40(v1->overlayState, 1, v2, v3);
         break;
     case 1:
         v1->unk_18 -= 0x4000;
@@ -4020,7 +4020,7 @@ static void ov101_021D5098(OverworldAnimManager *param0, void *param1)
         }
 
         ov101_021D4F18(v4, v5, v0, v3);
-        ov101_021D4F40(v1->unk_1C, 1, v2, v3);
+        ov101_021D4F40(v1->overlayState, 1, v2, v3);
         break;
     case 2:
         v1->unk_18 += 0x8000;
@@ -4036,7 +4036,7 @@ static void ov101_021D5098(OverworldAnimManager *param0, void *param1)
         }
 
         ov101_021D4F18(v4, v5, v0, v3);
-        ov101_021D4F40(v1->unk_1C, 1, v2, v3);
+        ov101_021D4F40(v1->overlayState, 1, v2, v3);
         break;
     case 3:
         v1->unk_18 -= 0x8000;
@@ -4052,7 +4052,7 @@ static void ov101_021D5098(OverworldAnimManager *param0, void *param1)
         }
 
         ov101_021D4F18(v4, v5, v0, v3);
-        ov101_021D4F40(v1->unk_1C, 1, v2, v3);
+        ov101_021D4F40(v1->overlayState, 1, v2, v3);
         break;
     case 4:
         break;
@@ -4060,7 +4060,7 @@ static void ov101_021D5098(OverworldAnimManager *param0, void *param1)
 }
 
 static const OverworldAnimManagerFuncs Unk_ov101_021D86B0 = {
-    sizeof(UnkStruct_ov101_021D505C),
+    sizeof(SlotsMinigame_AnimationManager_Context),
     ov101_021D5068,
     ov101_021D508C,
     ov101_021D5098,
@@ -4310,7 +4310,7 @@ static void ov101_021D53F8(Overlay101State *param0, int param1)
 static void ov101_021D542C(SysTask *param0, void *param1)
 {
     UnkStruct_ov101_021D53B0 *v0 = param1;
-    UnkStruct_ov101_021D4F58 *v1 = &v0->unk_0C->unk_184;
+    SlotsMinigame_RawPalletData *v1 = &v0->unk_0C->unk_184;
     const u16 *v2 = v1->unk_04;
     const u16 *v3 = v1->unk_24;
     u16 *v4 = v1->unk_84;
@@ -4335,7 +4335,7 @@ static void ov101_021D542C(SysTask *param0, void *param1)
 static void ov101_021D548C(SysTask *param0, void *param1)
 {
     UnkStruct_ov101_021D53B0 *v0 = param1;
-    UnkStruct_ov101_021D4F58 *v1 = &v0->unk_0C->unk_184;
+    SlotsMinigame_RawPalletData *v1 = &v0->unk_0C->unk_184;
     const u16 *v2 = v1->unk_24;
     const u16 *v3 = v1->unk_04;
     u16 *v4 = v1->unk_84;
@@ -4360,7 +4360,7 @@ static void ov101_021D548C(SysTask *param0, void *param1)
 static void ov101_021D54EC(SysTask *param0, void *param1)
 {
     UnkStruct_ov101_021D53B0 *v0 = param1;
-    UnkStruct_ov101_021D4F58 *v1 = &v0->unk_0C->unk_184;
+    SlotsMinigame_RawPalletData *v1 = &v0->unk_0C->unk_184;
     const u16 *v2, *v3 = v1->unk_24;
     u16 *v4 = v1->unk_84;
     int v5;
