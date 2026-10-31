@@ -47,7 +47,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 unk_74; // Some bit flags for slot machine randomisation.
     u32 unk_78;
     UnkEnum_ov101_021D394C unk_7C[3];
-    int slotMachineVariant;
+    int slotMachineVarian;
     fx32 unk_8C;
     fx32 unk_90[3];
     fx32 unk_9C[3];
@@ -55,7 +55,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     UnkStruct_ov101_021D2D88 unk_B4[3];
     SlotsMinigame_Play_TaskArgs unk_120;
     Overlay101_AnimationManager overlay101AnimationManager;
-    UnkStruct_ov101_021D4F58 unk_184;
+    UnkStruct_ov101_021D4F58 unk_184; //Pallet Data
     UnkStruct_ov101_021D148C unk_408;
     SlotsMinigame_SoundSequenceController soundSequenceController;
     NARC *unk_438;
