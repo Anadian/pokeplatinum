@@ -173,9 +173,9 @@ typedef struct {
     int unk_14;
     UnkEnum_ov101_021D9688 unk_18;
     SlotsMinigame_Play_1_0_Enum unk_1C;
-    SlotsMinigame_Sprite unk_20[3];
-    Overlay101State *unk_44;
-} UnkStruct_ov101_021D7D94;
+    SlotsMinigame_Sprite spriteArray[3];
+    Overlay101State *overlayState;
+} SlotsMinigame_Play_State;
 
 static void ov101_021D630C(UnkStruct_ov101_021D630C *param0, UnkEnum_ov101_021D5814 param1);
 static void ov101_021D63A4(Overlay101State *param0);
@@ -183,7 +183,7 @@ static void ov101_021D63BC(SysTask *param0, void *param1);
 static void ov101_021D63E8(SysTask *param0, void *param1);
 static void ov101_021D6410(Overlay101State *param0, SlotsMinigame_Sprite *param1, const VecFx32 *param2);
 static void ov101_021D65F4(UnkStruct_ov101_021D65F4 *param0);
-static void ov101_021D7D94(UnkStruct_ov101_021D7D94 *param0);
+static void SlotsMinigame_Play_InitVBlackCallbacks(SlotsMinigame_Play_State *param0);
 
 static const OverworldAnimManagerFuncs Unk_ov101_021D91DC;
 static const OverworldAnimManagerFuncs Unk_ov101_021D91F0;
@@ -2210,7 +2210,7 @@ static const OverworldAnimManagerFuncs Unk_ov101_021D9240 = {
     OverworldAnimManager_DummyRenderFunc
 };
 
-static const OverworldAnimManagerFuncs Unk_ov101_021D9268;
+static const OverworldAnimManagerFuncs SlotsMinigame_Play__91B4_AnimationFunctions;
 
 OverworldAnimManager *ov101_021D79BC(Overlay101State *param0, u32 param1)
 {
@@ -2221,21 +2221,21 @@ OverworldAnimManager *ov101_021D79BC(Overlay101State *param0, u32 param1)
         param1 = 999;
     }
 
-    v0 = OverworldAnimManagerList_InitManager(param0->overworldAnimationManagerList, &Unk_ov101_021D9268, &v1, param1, param0, 142);
+    v0 = OverworldAnimManagerList_InitManager(param0->overworldAnimationManagerList, &SlotsMinigame_Play__91B4_AnimationFunctions, &v1, param1, param0, 142);
     return v0;
 }
 
-static int ov101_021D7A00(OverworldAnimManager *param0, void *param1)
+static int SlotsMinigame_Play__91B4_AnimationFunction_Init(OverworldAnimManager *animationManager, void *param1)
 {
     int v0;
     u32 v1, v2, v3;
     VecFx32 v4;
     UnkStruct_ov101_021D7A00 *v5 = param1;
 
-    v5->unk_08 = (Overlay101State *)OverworldAnimManager_GetUserData(param0);
-    v1 = OverworldAnimManager_GetUserInt(param0);
+    v5->unk_08 = (Overlay101State *)OverworldAnimManager_GetUserData(animationManager);
+    v1 = OverworldAnimManager_GetUserInt(animationManager);
 
-    OverworldAnimManager_GetPosition(param0, &v4);
+    OverworldAnimManager_GetPosition(animationManager, &v4);
 
     if (v1 >= 100) {
         v2 = 100;
@@ -2260,7 +2260,7 @@ static int ov101_021D7A00(OverworldAnimManager *param0, void *param1)
     return 1;
 }
 
-static void ov101_021D7AD0(OverworldAnimManager *param0, void *param1)
+static void SlotsMinigame_Play__91B4_AnimationFunction_DeleteSprite(OverworldAnimManager *animationManager, void *param1)
 {
     UnkStruct_ov101_021D7A00 *v0 = param1;
     int v1;
@@ -2270,7 +2270,7 @@ static void ov101_021D7AD0(OverworldAnimManager *param0, void *param1)
     }
 }
 
-static void ov101_021D7AF4(OverworldAnimManager *param0, void *param1)
+static void SlotsMinigame_Play__91B4_AnimationFunction_Free(OverworldAnimManager *animationManager, void *param1)
 {
     int v0;
     UnkStruct_ov101_021D7A00 *v1 = param1;
@@ -2278,24 +2278,24 @@ static void ov101_021D7AF4(OverworldAnimManager *param0, void *param1)
     v1->unk_00++;
 
     if (v1->unk_00 >= 60) {
-        OverworldAnimManager_Finish(param0);
+        OverworldAnimManager_Finish(animationManager);
     }
 }
 
-static const OverworldAnimManagerFuncs Unk_ov101_021D9268 = {
+static const OverworldAnimManagerFuncs SlotsMinigame_Play__91B4_AnimationFunctions = {
     sizeof(UnkStruct_ov101_021D7A00),
-    ov101_021D7A00,
-    ov101_021D7AD0,
-    ov101_021D7AF4,
+    SlotsMinigame_Play__91B4_AnimationFunction_Init,
+    SlotsMinigame_Play__91B4_AnimationFunction_DeleteSprite,
+    SlotsMinigame_Play__91B4_AnimationFunction_Free,
     OverworldAnimManager_DummyRenderFunc
 };
 
-static const OverworldAnimManagerFuncs Unk_ov101_021D91B4;
+static const OverworldAnimManagerFuncs SlotsMinigame_Play_RenderFunctions;
 
-OverworldAnimManager *ov101_021D7B08(Overlay101State *param0)
+OverworldAnimManager *SlotsMinigame_Play_Init_91B4_AnimationManager(Overlay101State *overlayState)
 {
     VecFx32 v0 = { 0, 0, 0 };
-    OverworldAnimManager *v1 = OverworldAnimManagerList_InitManager(param0->overworldAnimationManagerList, &Unk_ov101_021D91B4, &v0, 0, param0, 140);
+    OverworldAnimManager *v1 = OverworldAnimManagerList_InitManager(overlayState->overworldAnimationManagerList, &SlotsMinigame_Play_RenderFunctions, &v0, 0, overlayState, 140);
 
     return v1;
 }
@@ -2331,12 +2331,12 @@ static const VecFx32 Unk_ov101_021D9424[UnkEnum_ov101_021D4F58_05][3] = {
 static int ov101_021D7B34(OverworldAnimManager *param0, void *param1)
 {
     u32 v0;
-    UnkStruct_ov101_021D7D94 *v1 = param1;
+    SlotsMinigame_Play_State *v1 = param1;
 
-    v1->unk_44 = (Overlay101State *)OverworldAnimManager_GetUserData(param0);
-    v1->unk_18 = v1->unk_44->unk_44;
+    v1->overlayState = (Overlay101State *)OverworldAnimManager_GetUserData(param0);
+    v1->unk_18 = v1->overlayState->unk_44;
 
-    v0 = v1->unk_44->unk_48;
+    v0 = v1->overlayState->unk_48;
 
     do {
         if (v0 & 0x1) {
@@ -2349,23 +2349,23 @@ static int ov101_021D7B34(OverworldAnimManager *param0, void *param1)
 
     GF_ASSERT(v1->unk_1C < UnkEnum_ov101_021D4F58_05);
 
-    ov101_021D7D94(v1);
+    SlotsMinigame_Play_InitVBlackCallbacks(v1);
     return 1;
 }
 
-static void ov101_021D7B74(OverworldAnimManager *param0, void *param1)
+static void SlotsMinigame_Play_RenderFunction_FreeSprite(OverworldAnimManager *animationManager, void *playStatePointer)
 {
     int v0;
-    UnkStruct_ov101_021D7D94 *v1 = param1;
+    SlotsMinigame_Play_State *v1 = playStatePointer;
 
     if (v1->unk_14 == 0) {
         for (v0 = 0; v0 < 3; v0++) {
-            if (v1->unk_20[v0].sprite != NULL) {
-                SlotsMinigame_DeleteSprite(&v1->unk_20[v0]);
+            if (v1->spriteArray[v0].sprite != NULL) {
+                SlotsMinigame_DeleteSprite(&v1->spriteArray[v0]);
             }
         }
 
-        SlotsMinigame_SpriteResourceManager_FreeAll(v1->unk_44->unk_450, 10, 8, 10, 10);
+        SlotsMinigame_SpriteResourceManager_FreeAll(v1->overlayState->unk_450, 10, 8, 10, 10);
     }
 }
 
@@ -2373,7 +2373,7 @@ static void ov101_021D7BB4(OverworldAnimManager *param0, void *param1)
 {
     int v0, v1;
     VecFx32 v2;
-    UnkStruct_ov101_021D7D94 *v3 = param1;
+    SlotsMinigame_Play_State *v3 = param1;
 
     switch (v3->unk_00) {
     case 0:
@@ -2383,15 +2383,15 @@ static void ov101_021D7BB4(OverworldAnimManager *param0, void *param1)
 
         for (v0 = 0; v0 < 3; v0++) {
             v2 = Unk_ov101_021D9424[v3->unk_1C][v0];
-            SlotsMinigame_SpriteResourceManager_CreateSprite(v3->unk_44->unk_450, &v3->unk_20[v0], &v2, (NNS_G2D_VRAM_TYPE_2DBOTH), 0, 10, 0, 10, 10, 1, 0);
-            Sprite_SetAnimateFlag(v3->unk_20[v0].sprite, 1);
+            SlotsMinigame_SpriteResourceManager_CreateSprite(v3->overlayState->unk_450, &v3->spriteArray[v0], &v2, (NNS_G2D_VRAM_TYPE_2DBOTH), 0, 10, 0, 10, 10, 1, 0);
+            Sprite_SetAnimateFlag(v3->spriteArray[v0].sprite, 1);
         }
 
         v3->unk_00++;
         break;
     case 1:
         for (v0 = 0, v1 = 0; v0 < 3; v0++) {
-            SlotsMinigame_Sprite_GetPosition(v3->unk_20[v0].sprite, &v2);
+            SlotsMinigame_Sprite_GetPosition(v3->spriteArray[v0].sprite, &v2);
             v2.y += (FX32_ONE * 4);
 
             if (v2.y >= ((FX32_ONE * 192) + (FX32_ONE * 48))) {
@@ -2400,7 +2400,7 @@ static void ov101_021D7BB4(OverworldAnimManager *param0, void *param1)
                 v1 = 1;
             }
 
-            Sprite_SetPosition(v3->unk_20[v0].sprite, &v2);
+            Sprite_SetPosition(v3->spriteArray[v0].sprite, &v2);
         }
 
         if (v1 == 0) {
@@ -2425,7 +2425,7 @@ static void ov101_021D7BB4(OverworldAnimManager *param0, void *param1)
         }
 
         for (v0 = 0; v0 < 3; v0++) {
-            Sprite_SetDrawFlag(v3->unk_20[v0].sprite, v1);
+            Sprite_SetDrawFlag(v3->spriteArray[v0].sprite, v1);
         }
 
         if (v3->unk_0C >= 30) {
@@ -2448,10 +2448,10 @@ static void ov101_021D7BB4(OverworldAnimManager *param0, void *param1)
         break;
     case 5:
         for (v0 = 0; v0 < 3; v0++) {
-            SlotsMinigame_DeleteSprite(&v3->unk_20[v0]);
+            SlotsMinigame_DeleteSprite(&v3->spriteArray[v0]);
         }
 
-        SlotsMinigame_SpriteResourceManager_FreeAll(v3->unk_44->unk_450, 10, 8, 10, 10);
+        SlotsMinigame_SpriteResourceManager_FreeAll(v3->overlayState->unk_450, 10, 8, 10, 10);
 
         v3->unk_00++;
         v3->unk_04 = 1;
@@ -2459,40 +2459,40 @@ static void ov101_021D7BB4(OverworldAnimManager *param0, void *param1)
     }
 }
 
-static const OverworldAnimManagerFuncs Unk_ov101_021D91B4 = {
-    sizeof(UnkStruct_ov101_021D7D94),
+static const OverworldAnimManagerFuncs SlotsMinigame_Play_RenderFunctions = {
+    sizeof(SlotsMinigame_Play_State),
     ov101_021D7B34,
-    ov101_021D7B74,
+    SlotsMinigame_Play_RenderFunction_FreeSprite,
     ov101_021D7BB4,
     OverworldAnimManager_DummyRenderFunc
 };
 
-static void ov101_021D7D4C(SysTask *param0, void *param1)
+static void SlotsMinigame_Play_OnVBlankTaskCallback(SysTask *task, void *param1)
 {
-    UnkStruct_ov101_021D7D94 *v0 = param1;
-    Overlay101State *v1 = v0->unk_44;
+    SlotsMinigame_Play_State *v0 = param1;
+    Overlay101State *v1 = v0->overlayState;
 
     SlotsMinigame_SpriteResourceManager_RequestChar(v1->unk_450, 10);
     v0->unk_08 = 1;
-    SysTask_Done(param0);
+    SysTask_Done(task);
 }
 
-static void ov101_021D7D6C(SysTask *param0, void *param1)
+static void SlotsMinigame_Play_AfterVBlankTaskCallback(SysTask *task, void *param1)
 {
-    UnkStruct_ov101_021D7D94 *v0 = param1;
-    Overlay101State *v1 = v0->unk_44;
+    SlotsMinigame_Play_State *v0 = param1;
+    Overlay101State *v1 = v0->overlayState;
 
     if (v0->unk_08 == 1) {
         SlotsMinigame_SpriteResourceManager_FreeChar(v1->unk_450, 10);
         v0->unk_08 = 2;
-        SysTask_Done(param0);
+        SysTask_Done(task);
     }
 }
 
-static void ov101_021D7D94(UnkStruct_ov101_021D7D94 *param0)
+static void SlotsMinigame_Play_InitVBlackCallbacks(SlotsMinigame_Play_State *param0)
 {
     SysTask *v0;
-    Overlay101State *v1 = param0->unk_44;
+    Overlay101State *v1 = param0->overlayState;
 
     if (param0->unk_18 == 0) {
         SlotsMinigame_SpriteResourceManager_LoadTiles(v1->unk_450, (NNS_G2D_VRAM_TYPE_2DBOTH), v1->unk_438, 14, 10);
@@ -2504,9 +2504,9 @@ static void ov101_021D7D94(UnkStruct_ov101_021D7D94 *param0)
         SlotsMinigame_SpriteResourceManager_LoadAnimations(v1->unk_450, v1->unk_438, 19, 10);
     }
 
-    v0 = SysTask_ExecuteOnVBlank(ov101_021D7D4C, param0, 257);
+    v0 = SysTask_ExecuteOnVBlank(SlotsMinigame_Play_OnVBlankTaskCallback, param0, 257);
     GF_ASSERT(v0 != NULL);
-    v0 = SysTask_ExecuteAfterVBlank(ov101_021D7D6C, param0, 257);
+    v0 = SysTask_ExecuteAfterVBlank(SlotsMinigame_Play_AfterVBlankTaskCallback, param0, 257);
     GF_ASSERT(v0 != NULL);
 }
 

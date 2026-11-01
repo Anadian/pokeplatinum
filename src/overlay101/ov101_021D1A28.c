@@ -1007,7 +1007,7 @@ static int ov101_021D254C(Overlay101State *param0)
     ov101_021D53B0(param0);
     SlotsMinigame_SoundSequence_StartChange(param0, BGM_00ATARI);
 
-    param0->overworldAnimationManager = ov101_021D7B08(param0);
+    param0->overworldAnimationManager = SlotsMinigame_Play_Init_91B4_AnimationManager(param0);
 
     return 0;
 }

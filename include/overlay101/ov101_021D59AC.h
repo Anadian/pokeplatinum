@@ -27,6 +27,6 @@ OverworldAnimManager *ov101_021D7550(Overlay101State *param0);
 OverworldAnimManager *ov101_021D76B4(Overlay101State *param0);
 OverworldAnimManager *ov101_021D77E4(Overlay101State *param0, UnkEnum_ov101_021D77E4 param1);
 OverworldAnimManager *ov101_021D79BC(Overlay101State *param0, u32 param1);
-OverworldAnimManager *ov101_021D7B08(Overlay101State *param0);
+OverworldAnimManager *SlotsMinigame_Play_Init_91B4_AnimationManager(Overlay101State *overlayState);
 
 #endif // POKEPLATINUM_OV101_021D59AC_H
