@@ -541,19 +541,19 @@ static void SlotsMinigame_CopyGraphicsData(Overlay101State *param0)
     ov101_021D81B4(param0->unk_450, NNS_G2D_VRAM_TYPE_2DSUB, param0->unk_438, 67, 6);
     ov101_021D81B4(param0->unk_450, NNS_G2D_VRAM_TYPE_2DSUB, param0->unk_438, 63, 7);
 
-    ov101_021D8288(param0->unk_450, param0->unk_438, 12, 0);
-    ov101_021D8288(param0->unk_450, param0->unk_438, 22, 1);
-    ov101_021D8288(param0->unk_450, param0->unk_438, 69, 6);
-    ov101_021D8288(param0->unk_450, param0->unk_438, 72, 7);
-    ov101_021D8288(param0->unk_450, param0->unk_438, 65, 8);
-    ov101_021D8288(param0->unk_450, param0->unk_438, 61, 9);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource0(param0->unk_450, param0->unk_438, 12, 0);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource0(param0->unk_450, param0->unk_438, 22, 1);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource0(param0->unk_450, param0->unk_438, 69, 6);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource0(param0->unk_450, param0->unk_438, 72, 7);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource0(param0->unk_450, param0->unk_438, 65, 8);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource0(param0->unk_450, param0->unk_438, 61, 9);
 
-    ov101_021D82F0(param0->unk_450, param0->unk_438, 13, 0);
-    ov101_021D82F0(param0->unk_450, param0->unk_438, 23, 1);
-    ov101_021D82F0(param0->unk_450, param0->unk_438, 70, 6);
-    ov101_021D82F0(param0->unk_450, param0->unk_438, 73, 7);
-    ov101_021D82F0(param0->unk_450, param0->unk_438, 66, 8);
-    ov101_021D82F0(param0->unk_450, param0->unk_438, 62, 9);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource1(param0->unk_450, param0->unk_438, 13, 0);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource1(param0->unk_450, param0->unk_438, 23, 1);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource1(param0->unk_450, param0->unk_438, 70, 6);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource1(param0->unk_450, param0->unk_438, 73, 7);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource1(param0->unk_450, param0->unk_438, 66, 8);
+    SlotsMinigame_SpriteResourceManager_LoadSpriteResource1(param0->unk_450, param0->unk_438, 62, 9);
 
     ov101_021D814C(param0->unk_450, 0);
     ov101_021D814C(param0->unk_450, 1);
@@ -568,14 +568,14 @@ static void SlotsMinigame_CopyGraphicsData(Overlay101State *param0)
     ov101_021D8180(param0->unk_450, 8);
     ov101_021D8180(param0->unk_450, 9);
 
-    ov101_021D8220(param0->unk_450, 0);
-    ov101_021D8220(param0->unk_450, 1);
-    ov101_021D8220(param0->unk_450, 6);
-    ov101_021D8220(param0->unk_450, 7);
-    ov101_021D8254(param0->unk_450, 0);
-    ov101_021D8254(param0->unk_450, 1);
-    ov101_021D8254(param0->unk_450, 6);
-    ov101_021D8254(param0->unk_450, 7);
+    SlotsMinigame_SpriteResourceManager_FreePaletteData(param0->unk_450, 0);
+    SlotsMinigame_SpriteResourceManager_FreePaletteData(param0->unk_450, 1);
+    SlotsMinigame_SpriteResourceManager_FreePaletteData(param0->unk_450, 6);
+    SlotsMinigame_SpriteResourceManager_FreePaletteData(param0->unk_450, 7);
+    SlotsMinigame_SpriteResourceManager_FreeSpriteResourceData(param0->unk_450, 0);
+    SlotsMinigame_SpriteResourceManager_FreeSpriteResourceData(param0->unk_450, 1);
+    SlotsMinigame_SpriteResourceManager_FreeSpriteResourceData(param0->unk_450, 6);
+    SlotsMinigame_SpriteResourceManager_FreeSpriteResourceData(param0->unk_450, 7);
 }
 
 static void SlotsMinigame_Noop(Overlay101State *param0)

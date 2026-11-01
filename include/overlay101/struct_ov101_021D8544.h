@@ -6,7 +6,7 @@
 #include "sprite.h"
 
 typedef struct {
-    int unk_00;
+    int hasImageProxy;
     Sprite *sprite;
     const NNSG2dImageProxy *imageProxy;
 } SlotsMinigame_Sprite;

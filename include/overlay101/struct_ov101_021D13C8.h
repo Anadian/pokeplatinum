@@ -64,7 +64,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     NNSG2dCharacterData *unk_444;
     NNSG2dPaletteData *unk_448;
     OverworldAnimManagerList *overworldAnimationManagerList;
-    UnkStruct_ov101_021D7E48 *unk_450;
+    SlotsMinigame_SpriteResourceManager *unk_450;
     OverworldAnimManager *overworldAnimationManager;
     u32 unk_458;
     u32 unk_45C;
