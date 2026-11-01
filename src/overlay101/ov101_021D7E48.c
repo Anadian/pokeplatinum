@@ -313,7 +313,7 @@ void ov101_021D8358(UnkStruct_ov101_021D7E48 *param0, u32 param1, u32 param2, u3
     }
 }
 
-void ov101_021D84A4(UnkStruct_ov101_021D7E48 *param0, UnkStruct_ov101_021D8544 *param1, const VecFx32 *param2, u32 param3, int param4, u32 param5, u32 param6, u32 param7, u32 param8, int param9, int param10)
+void ov101_021D84A4(UnkStruct_ov101_021D7E48 *param0, SlotsMinigame_Sprite *param1, const VecFx32 *param2, u32 param3, int param4, u32 param5, u32 param6, u32 param7, u32 param8, int param9, int param10)
 {
     SpriteResourcesHeader v0;
     SpriteListTemplate v1;
@@ -327,7 +327,7 @@ void ov101_021D84A4(UnkStruct_ov101_021D7E48 *param0, UnkStruct_ov101_021D8544 *
         &v0, param5, param6, param7, param8, 0xffffffff, 0xffffffff, param4, param9, param0->unk_1A0, param0->unk_1A4, param0->unk_1A8, param0->unk_1AC, NULL, NULL);
 
     if (param4 == 1) {
-        param1->unk_08 = v0.imageProxy;
+        param1->imageProxy = v0.imageProxy;
         param1->unk_00 = 1;
     } else {
         param1->unk_00 = 0;
@@ -340,18 +340,18 @@ void ov101_021D84A4(UnkStruct_ov101_021D7E48 *param0, UnkStruct_ov101_021D8544 *
     v1.vramType = param3;
     v1.heapID = param0->heapID;
 
-    param1->unk_04 = SpriteList_Add(&v1);
-    GF_ASSERT(param1->unk_04 != NULL);
+    param1->sprite = SpriteList_Add(&v1);
+    GF_ASSERT(param1->sprite != NULL);
 }
 
-void ov101_021D8544(UnkStruct_ov101_021D8544 *param0)
+void ov101_021D8544(SlotsMinigame_Sprite *param0)
 {
     if (param0->unk_00 == 1) {
-        SpriteTransfer_DeleteCharTransfer(param0->unk_08);
+        SpriteTransfer_DeleteCharTransfer(param0->imageProxy);
     }
 
-    Sprite_Delete(param0->unk_04);
-    param0->unk_04 = NULL;
+    Sprite_Delete(param0->sprite);
+    param0->sprite = NULL;
 }
 
 void ov101_021D8560(Sprite *param0, VecFx32 *param1)

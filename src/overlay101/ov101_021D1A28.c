@@ -164,7 +164,7 @@ static int SlotsMinigame_Chance_50_70_90(Overlay101State *overlayState);
 static void SlotsMingame_ReduceProbability_44FC(Overlay101State *overlayState);
 static SlotsMinigame_RandUnderflowedByWeight SlotsMinigame_IterateOverThresholdsToFindUnderflow(Overlay101State *overlayState);
 static void Overlay101State_SetNextRandOf6(Overlay101State *overlayState);
-static void ov101_021D45C4(Overlay101State *param0);
+static void SlotsMinigame_PlayTask_StartTask(Overlay101State *overlayState);
 static void ov101_021D45E8(Overlay101State *param0);
 static void ov101_021D45F8(Overlay101State *param0);
 static int ov101_021D460C(Overlay101State *param0);
@@ -226,7 +226,7 @@ void ov101_021D1A28(Overlay101State *param0)
 {
     ov101_021D1A68(param0);
     ov101_021D2B8C(param0);
-    ov101_021D45C4(param0);
+    SlotsMinigame_PlayTask_StartTask(param0);
     ov101_021D4764(param0);
     ov101_021D4D38(param0);
 }
@@ -3092,14 +3092,14 @@ static void Overlay101State_SetNextRandOf6(Overlay101State *overlayState)
     overlayState->randOf6 = LCRNG_Next() % 6;
 }
 
-static void ov101_021D45C4(Overlay101State *param0)
+static void SlotsMinigame_PlayTask_StartTask(Overlay101State *overlayState)
 {
-	REC_LOG1(param0);
-    SlotsMinigame_Play_TaskArgs *v0 = &param0->unk_120;
+	REC_LOG1(overlayState);
+    SlotsMinigame_Play_TaskArgs *v0 = &overlayState->unk_120;
 
     v0->state = 0;
     v0->unk_04 = 0;
-    v0->overlayState = param0;
+    v0->overlayState = overlayState;
     v0->task = SysTask_Start(SlotsMinigame_Play_TaskCallback, v0, 138);
 	RET_LOG0();
 }
@@ -3387,7 +3387,7 @@ static int ov101_021D4900(Overlay101_AnimationManager *param0)
 {
     if (ov101_021D5DC4(param0->unk_28) == 1) {
         param0->unk_2C = ov101_021D6484(param0->overlayState);
-        param0->unk_30 = ov101_021D6764(param0->overlayState, param0->enum0To3v6764);
+        param0->unk_30 = SlotsMinigame_InitAnimationListManager(param0->overlayState, param0->enum0To3v6764);
         param0->unk_04++;
     }
 
@@ -3714,7 +3714,7 @@ static int ov101_021D4CBC(Overlay101_AnimationManager *param0)
 {
     if (ov101_021D5DC4(param0->unk_28) == 1) {
         param0->unk_2C = ov101_021D6484(param0->overlayState);
-        param0->unk_30 = ov101_021D6764(param0->overlayState, param0->enum0To3v6764);
+        param0->unk_30 = SlotsMinigame_InitAnimationListManager(param0->overlayState, param0->enum0To3v6764);
         param0->unk_0C = 0;
         param0->unk_04++;
     }
