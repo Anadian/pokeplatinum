@@ -20,6 +20,26 @@
 #include "sys_task.h"
 #include "sys_task_manager.h"
 
+#if !defined(DEBUG_SLOTS_MINIGAME_DEFINED)
+#if defined(DEBUG_SLOTS_MINIGAME)
+#include "debug.h"
+#define LOG(...) EmulatorLog( __VA_ARGS__ )
+#define REC_LOG0() LOG("%s: received", __func__)
+#define REC_LOG1(a) LOG("%s: received %u", __func__, a)
+#define REC_LOG2(a, b) LOG("%s: received %u %u", __func__, a, b)
+#define RET_LOG0(a) LOG("%s: returned", __func__)
+#define RET_LOG1(a) LOG("%s: returned %u", __func__, a)
+#define DEBUG_SLOTS_MINIGAME_DEFINED 1
+#else
+#define REC_LOG0() 
+#define REC_LOG1(a) 
+#define REC_LOG2(a, b) 
+#define RET_LOG0(a) 
+#define RET_LOG1(a) 
+#endif //defined(DEBUG_SLOTS_MINIGAME)
+#define DEBUG_SLOTS_MINIGAME_DEFINED 1
+#endif //!defined(DEBUG_SLOTS_MINIGAME_DEFINED)
+
 typedef struct {
     UnkEnum_ov101_021D5D90 unk_00;
     u32 unk_04;
@@ -175,6 +195,7 @@ static const UnkStruct_ov101_021D93D4 Unk_ov101_021D93A4[UnkEnum_ov101_021D6764_
 
 void ov101_021D59AC(Overlay101State *param0)
 {
+	REC_LOG1(param0);
     UnkEnum_ov101_021D2BDC v0;
     fx32 v1, v2;
     OverworldAnimManager *v3;
@@ -191,10 +212,12 @@ void ov101_021D59AC(Overlay101State *param0)
             v3 = OverworldAnimManagerList_InitManager(param0->overworldAnimationManagerList, &Unk_ov101_021D91DC, &v5, 0, &v4, 139);
         }
     }
+	RET_LOG0();
 }
 
 static int ov101_021D5A0C(OverworldAnimManager *param0, void *param1)
 {
+	REC_LOG2(param0,param1);
     VecFx32 v0;
     UnkStruct_ov101_021D5A64 *v1 = param1;
     const UnkStruct_ov101_021D5A0C *v2 = OverworldAnimManager_GetUserData(param0);
@@ -205,17 +228,21 @@ static int ov101_021D5A0C(OverworldAnimManager *param0, void *param1)
     SlotsMinigame_SpriteResourceManager_CreateSprite(v1->unk_00.unk_00->unk_450, &v1->unk_0C, &v0, (NNS_G2D_VRAM_TYPE_2DMAIN), 0, 0, 0, 0, 0, 3, 2);
     Sprite_SetAnimateFlag(v1->unk_0C.sprite, 1);
 
+	RET_LOG1(1);
     return 1;
 }
 
 static void ov101_021D5A64(OverworldAnimManager *param0, void *param1)
 {
+	REC_LOG2(param0,param1)
     UnkStruct_ov101_021D5A64 *v0 = param1;
     SlotsMinigame_DeleteSprite(&v0->unk_0C);
+	RET_LOG0();
 }
 
 static void ov101_021D5A70(OverworldAnimManager *param0, void *param1)
 {
+	REC_LOG2(param0,param1);
     int v0;
     u32 v1;
     fx32 v2;
@@ -237,6 +264,7 @@ static void ov101_021D5A70(OverworldAnimManager *param0, void *param1)
         Sprite_SetAnim(v4->unk_0C.sprite, v1);
         Sprite_SetAnimFrame(v4->unk_0C.sprite, 0);
     }
+	RET_LOG0();
 }
 
 static void ov101_021D5AEC(OverworldAnimManager *param0, void *param1)
@@ -254,16 +282,19 @@ static const OverworldAnimManagerFuncs Unk_ov101_021D91DC = {
 
 void ov101_021D5AF0(Overlay101State *param0)
 {
+	REC_LOG1(param0);
     u32 v0;
     VecFx32 v1 = { (FX32_ONE * 108), (FX32_ONE * 180), 0 };
 
     for (v0 = 1; v0 < 100000; v0 *= 10, v1.x -= (FX32_ONE * 8)) {
         OverworldAnimManagerList_InitManager(param0->overworldAnimationManagerList, &Unk_ov101_021D91F0, &v1, v0, param0, 141);
     }
+	RET_LOG0();
 }
 
 static int ov101_021D5B44(OverworldAnimManager *param0, void *param1)
 {
+	REC_LOG2(param0,param1)
     VecFx32 v0;
     UnkStruct_ov101_021D5B9C *v1 = param1;
 
@@ -275,6 +306,7 @@ static int ov101_021D5B44(OverworldAnimManager *param0, void *param1)
     SlotsMinigame_SpriteResourceManager_CreateSprite(v1->unk_00->unk_450, &v1->unk_0C, &v0, (NNS_G2D_VRAM_TYPE_2DMAIN), 0, 1, 1, 1, 1, 1, 1);
     Sprite_SetAnimateFlag(v1->unk_0C.sprite, 1);
 
+	RET_LOG1(1);
     return 1;
 }
 
