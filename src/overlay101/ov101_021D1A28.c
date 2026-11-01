@@ -3094,12 +3094,14 @@ static void Overlay101State_SetNextRandOf6(Overlay101State *overlayState)
 
 static void ov101_021D45C4(Overlay101State *param0)
 {
+	REC_LOG1(param0);
     SlotsMinigame_Play_TaskArgs *v0 = &param0->unk_120;
 
     v0->state = 0;
     v0->unk_04 = 0;
     v0->overlayState = param0;
     v0->task = SysTask_Start(SlotsMinigame_Play_TaskCallback, v0, 138);
+	RET_LOG0();
 }
 
 static void ov101_021D45E8(Overlay101State *param0)

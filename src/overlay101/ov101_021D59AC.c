@@ -1022,7 +1022,7 @@ static void ov101_021D66D0(UnkStruct_ov101_021D66D0 *param0)
 OverworldAnimManager *ov101_021D6764(Overlay101State *param0, SlotsMinigame_Literal0To3Enum6764 param1)
 {
     OverworldAnimManager *v0;
-    VecFx32 v1 = { (FX32_ONE * 128), (FX32_ONE * 160), 0 };
+    VecFx32 v1 = { (FX32_ONE * 128), (FX32_ONE * 160), 0 }; //128,160,0
 
     v0 = OverworldAnimManagerList_InitManager(param0->overworldAnimationManagerList, &Unk_ov101_021D9164, &v1, param1, param0, 137);
 
