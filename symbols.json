@@ -1629,50 +1629,275 @@
     "symbolType": "subroutine",
     "declaredIn": "src/overlay101/ov101_021D59AC.c",
     "enabled": true
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite",
+    "symbolType": "subroutine"
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite.spriteResourceManager": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4.param0",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite.spriteResourceManager",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite.slotsMinigameSprite": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4.param1",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite.slotsMinigameSprite",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite.positionVector": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4.param2",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite.positionVector",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite.vramType": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4.param3",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite.vramType",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite.vramTransfer": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4.param4",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite.vramTransfer",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite.charResourceID": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4.param5",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite.charResourceID",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite.paletteResourceID": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4.param6",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite.paletteResourceID",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite.cellResourceID": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4.param7",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite.cellResourceID",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite.animationResourceID": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4.param8",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite.animationResourceID",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_CreateSprite.priority": {
+    "changeType": "rename",
+    "original": "ov101_021D84A4.param9",
+    "current": "SlotsMinigame_SpriteResourceManager_CreateSprite.priority",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7E48",
+    "current": "SlotsMinigame_SpriteResourceManager",
+    "symbolType": "struct"
+  },
+  "SlotsMinigame_SpriteResourceManager.charResource": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7E48.unk_1A0",
+    "current": "SlotsMinigame_SpriteResourceManager.charResource",
+    "symbolType": "member"
+  },
+  "SlotsMinigame_SpriteResourceManager.paletteResource": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7E48.unk_1A4",
+    "current": "SlotsMinigame_SpriteResourceManager.paletteResource",
+    "symbolType": "member"
+  },
+  "SlotsMinigame_SpriteResourceManager.cellResource": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7E48.unk_1A8",
+    "current": "SlotsMinigame_SpriteResourceManager.cellResource",
+    "symbolType": "member"
+  },
+  "SlotsMinigame_SpriteResourceManager.animationResource": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7E48.unk_1AC",
+    "current": "SlotsMinigame_SpriteResourceManager.animationResource",
+    "symbolType": "member"
+  },
+  "SlotsMinigame_SpriteResourceManager.spriteList": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7E48.unk_0C",
+    "current": "SlotsMinigame_SpriteResourceManager.spriteList",
+    "symbolType": "member"
+  },
+  "SlotsMinigame_Sprite.hasImageProxy": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Sprite.unk_00",
+    "current": "SlotsMinigame_Sprite.hasImageProxy",
+    "symbolType": "member"
+  },
+  "SlotsMinigame_DeleteSprite": {
+    "changeType": "rename",
+    "original": "ov101_021D8544",
+    "current": "SlotsMinigame_DeleteSprite",
+    "symbolType": "subroutine"
+  },
+  "SlotsMinigame_DeleteSprite.sprite": {
+    "changeType": "rename",
+    "original": "ov101_021D8544.param0",
+    "current": "SlotsMinigame_DeleteSprite.sprite",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_Sprite_GetPosition": {
+    "changeType": "rename",
+    "original": "ov101_021D8560",
+    "current": "SlotsMinigame_Sprite_GetPosition",
+    "symbolType": "subroutine"
+  },
+  "SlotsMinigame_Sprite_GetPosition.sprite": {
+    "changeType": "rename",
+    "original": "ov101_021D8560.param0",
+    "current": "SlotsMinigame_Sprite_GetPosition.sprite",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_Sprite_GetPosition.outVector": {
+    "changeType": "rename",
+    "original": "ov101_021D8560.param1",
+    "current": "SlotsMinigame_Sprite_GetPosition.outVector",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_Sprite_GetAffineScale": {
+    "changeType": "rename",
+    "original": "ov101_021D8574",
+    "current": "SlotsMinigame_Sprite_GetAffineScale",
+    "symbolType": "subroutine"
+  },
+  "SlotsMinigame_Sprite_GetAffineScale.sprite": {
+    "changeType": "rename",
+    "original": "ov101_021D8574.param0",
+    "current": "SlotsMinigame_Sprite_GetAffineScale.sprite",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_Sprite_GetAffineScale.outVector": {
+    "changeType": "rename",
+    "original": "ov101_021D8574.param1",
+    "current": "SlotsMinigame_Sprite_GetAffineScale.outVector",
+    "symbolType": "param"
+  },
+  "SlotsMingame_SpriteResourceManager_LoadSpriteResource0": {
+    "changeType": "rename",
+    "original": "ov101_021D8288",
+    "current": "SlotsMingame_SpriteResourceManager_LoadSpriteResource0",
+    "symbolType": "subroutine"
+  },
+  "SlotsMingame_SpriteResourceManager_LoadSpriteResource0.spriteResourceManager": {
+    "changeType": "rename",
+    "original": "ov101_021D8288.param0",
+    "current": "SlotsMingame_SpriteResourceManager_LoadSpriteResource0.spriteResourceManager",
+    "symbolType": "param"
+  },
+  "SlotsMingame_SpriteResourceManager_LoadSpriteResource0.narc": {
+    "changeType": "rename",
+    "original": "ov101_021D8288.param1",
+    "current": "SlotsMingame_SpriteResourceManager_LoadSpriteResource0.narc",
+    "symbolType": "param"
+  },
+  "SlotsMingame_SpriteResourceManager_LoadSpriteResource0.memberIndex": {
+    "changeType": "rename",
+    "original": "ov101_021D8288.param2",
+    "current": "SlotsMingame_SpriteResourceManager_LoadSpriteResource0.memberIndex",
+    "symbolType": "param"
+  },
+  "SlotsMingame_SpriteResourceManager_LoadSpriteResource0.id": {
+    "changeType": "rename",
+    "original": "ov101_021D8288.param3",
+    "current": "SlotsMingame_SpriteResourceManager_LoadSpriteResource0.id",
+    "symbolType": "param"
+  },
+  "SlotsMingame_SpriteResourceManager_LoadSpriteResource1": {
+    "changeType": "rename",
+    "original": "ov101_021D82F0",
+    "current": "SlotsMingame_SpriteResourceManager_LoadSpriteResource1",
+    "symbolType": "subroutine"
+  },
+  "SlotsMingame_SpriteResourceManager_LoadSpriteResource1.spriteResourceManager": {
+    "changeType": "rename",
+    "original": "ov101_021D82F0.param0",
+    "current": "SlotsMingame_SpriteResourceManager_LoadSpriteResource1.spriteResourceManager",
+    "symbolType": "param"
+  },
+  "SlotsMingame_SpriteResourceManager_LoadSpriteResource1.narc": {
+    "changeType": "rename",
+    "original": "ov101_021D82F0.param1",
+    "current": "SlotsMingame_SpriteResourceManager_LoadSpriteResource1.narc",
+    "symbolType": "param"
+  },
+  "SlotsMingame_SpriteResourceManager_LoadSpriteResource1.memberIndex": {
+    "changeType": "rename",
+    "original": "ov101_021D82F0.param2",
+    "current": "SlotsMingame_SpriteResourceManager_LoadSpriteResource1.memberIndex",
+    "symbolType": "param"
+  },
+  "SlotsMingame_SpriteResourceManager_LoadSpriteResource1.id": {
+    "changeType": "rename",
+    "original": "ov101_021D82F0.param3",
+    "current": "SlotsMingame_SpriteResourceManager_LoadSpriteResource1.id",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_FreePaletteData": {
+    "changeType": "rename",
+    "original": "ov101_021D8220",
+    "current": "SlotsMinigame_SpriteResourceManager_FreePaletteData",
+    "symbolType": "subroutine"
+  },
+  "SlotsMinigame_SpriteResourceManager_FreePaletteData.spriteResourceManager": {
+    "changeType": "rename",
+    "original": "ov101_021D8220.param0",
+    "current": "SlotsMinigame_SpriteResourceManager_FreePaletteData.spriteResourceManager",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_FreePaletteData.id": {
+    "changeType": "rename",
+    "original": "ov101_021D8220.param1",
+    "current": "SlotsMinigame_SpriteResourceManager_FreePaletteData.id",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_ReleaseSpriteResourceData": {
+    "changeType": "rename",
+    "original": "ov101_021D8254",
+    "current": "SlotsMinigame_SpriteResourceManager_ReleaseSpriteResourceData",
+    "symbolType": "subroutine"
+  },
+  "SlotsMinigame_SpriteResourceManager_FreeSpriteResourceData.spriteResourceManager": {
+    "changeType": "rename",
+    "original": "ov101_021D8254.param0",
+    "current": "SlotsMinigame_SpriteResourceManager_FreeSpriteResourceData.spriteResourceManager",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceManager_FreeSpriteResourceData.id": {
+    "changeType": "rename",
+    "original": "ov101_021D8254.param1",
+    "current": "SlotsMinigame_SpriteResourceManager_FreeSpriteResourceData.id",
+    "symbolType": "param"
+  },
+  "SlotsMinigame_SpriteResourceReference": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7E48_sub1",
+    "current": "SlotsMinigame_SpriteResourceReference",
+    "symbolType": "struct"
+  },
+  "SlotsMinigame_SpriteResourceReference.id": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7E48_sub1.unk_00",
+    "current": "SlotsMinigame_SpriteResourceReference.id",
+    "symbolType": "member"
+  },
+  "SlotsMinigame_SpriteResourceReference.spriteResource": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7E48_sub1.unk_04",
+    "current": "SlotsMinigame_SpriteResourceReference.spriteResource",
+    "symbolType": "member"
   }
-  rn\sub(ov101_021D84A4,SlotsMinigame_SpriteResourceManager_CreateSprite)
-  rn\par(ov101_021D84A4.param0,SlotsMinigame_SpriteResourceManager_CreateSprite.spriteResourceManager)
-  rn\par(ov101_021D84A4.param1,SlotsMinigame_SpriteResourceManager_CreateSprite.slotsMinigameSprite)
-  rn\par(ov101_021D84A4.param2,SlotsMinigame_SpriteResourceManager_CreateSprite.positionVector)
-  rn\par(ov101_021D84A4.param3,SlotsMinigame_SpriteResourceManager_CreateSprite.vramType)
-  rn\par(ov101_021D84A4.param4,SlotsMinigame_SpriteResourceManager_CreateSprite.vramTransfer)
-  rn\par(ov101_021D84A4.param5,SlotsMinigame_SpriteResourceManager_CreateSprite.charResourceID)
-  rn\par(ov101_021D84A4.param6,SlotsMinigame_SpriteResourceManager_CreateSprite.paletteResourceID)
-  rn\par(ov101_021D84A4.param7,SlotsMinigame_SpriteResourceManager_CreateSprite.cellResourceID)
-  rn\par(ov101_021D84A4.param8,SlotsMinigame_SpriteResourceManager_CreateSprite.animationResourceID)
-  rn\par(ov101_021D84A4.param9,SlotsMinigame_SpriteResourceManager_CreateSprite.priority)
-  rn\struct(UnkStruct_ov101_021D7E48,SlotsMinigame_SpriteResourceManager)
-  rn\mem(UnkStruct_ov101_021D7E48.unk_1A0,SlotsMinigame_SpriteResourceManager.charResource)
-  rn\mem(UnkStruct_ov101_021D7E48.unk_1A4,SlotsMinigame_SpriteResourceManager.paletteResource)
-  rn\mem(UnkStruct_ov101_021D7E48.unk_1A8,SlotsMinigame_SpriteResourceManager.cellResource)
-  rn\mem(UnkStruct_ov101_021D7E48.unk_1AC,SlotsMinigame_SpriteResourceManager.animationResource)
-  rn\mem(UnkStruct_ov101_021D7E48.unk_0C,SlotsMinigame_SpriteResourceManager.spriteList)
-  rn\mem(SlotsMinigame_Sprite.unk_00,SlotsMinigame_Sprite.hasImageProxy)
-  rn\sub(ov101_021D8544,SlotsMinigame_DeleteSprite)
-  rn\par(ov101_021D8544.param0,SlotsMinigame_DeleteSprite.sprite)
-  rn\sub(ov101_021D8560,SlotsMinigame_Sprite_GetPosition)
-  rn\par(ov101_021D8560.param0,SlotsMinigame_Sprite_GetPosition.sprite)
-  rn\par(ov101_021D8560.param1,SlotsMinigame_Sprite_GetPosition.outVector)
-  rn\sub(ov101_021D8574,SlotsMinigame_Sprite_GetAffineScale)
-  rn\par(ov101_021D8574.param0,SlotsMinigame_Sprite_GetAffineScale.sprite)
-  rn\par(ov101_021D8574.param1,SlotsMinigame_Sprite_GetAffineScale.outVector)
-  rn\sub(ov101_021D8288,SlotsMingame_SpriteResourceManager_LoadSpriteResource0)
-  rn\par(ov101_021D8288.param0,SlotsMingame_SpriteResourceManager_LoadSpriteResource0.spriteResourceManager)
-  rn\par(ov101_021D8288.param1,SlotsMingame_SpriteResourceManager_LoadSpriteResource0.narc)
-  rn\par(ov101_021D8288.param2,SlotsMingame_SpriteResourceManager_LoadSpriteResource0.memberIndex)
-  rn\par(ov101_021D8288.param3,SlotsMingame_SpriteResourceManager_LoadSpriteResource0.id)
-  rn\sub(ov101_021D82F0,SlotsMingame_SpriteResourceManager_LoadSpriteResource1)
-  rn\par(ov101_021D82F0.param0,SlotsMingame_SpriteResourceManager_LoadSpriteResource1.spriteResourceManager)
-  rn\par(ov101_021D82F0.param1,SlotsMingame_SpriteResourceManager_LoadSpriteResource1.narc)
-  rn\par(ov101_021D82F0.param2,SlotsMingame_SpriteResourceManager_LoadSpriteResource1.memberIndex)
-  rn\par(ov101_021D82F0.param3,SlotsMingame_SpriteResourceManager_LoadSpriteResource1.id)
-  rn\sub(ov101_021D8220,SlotsMinigame_SpriteResourceManager_FreePaletteData)
-  rn\par(ov101_021D8220.param0,SlotsMinigame_SpriteResourceManager_FreePaletteData.spriteResourceManager)
-  rn\par(ov101_021D8220.param1,SlotsMinigame_SpriteResourceManager_FreePaletteData.id)
-  rn\sub(ov101_021D8254,SlotsMinigame_SpriteResourceManager_ReleaseSpriteResourceData
-  rn\par(ov101_021D8254.param0,SlotsMinigame_SpriteResourceManager_FreeSpriteResourceData.spriteResourceManager)
-  rn\par(ov101_021D8254.param1,SlotsMinigame_SpriteResourceManager_FreeSpriteResourceData.id)
-  rn\struct(UnkStruct_ov101_021D7E48_sub1,SlotsMinigame_SpriteResourceReference)
-  rn\mem(UnkStruct_ov101_021D7E48_sub1.unk_00,SlotsMinigame_SpriteResourceReference.id)
-  rn\mem(UnkStruct_ov101_021D7E48_sub1.unk_04,SlotsMinigame_SpriteResourceReference.spriteResource)
 }
