@@ -43,7 +43,7 @@
 #include "system.h"
 
 #if !defined(DEBUG_SLOTS_MINIGAME_DEFINED)
-#if defined(DEBUG_SLOTS_MINIGAME)
+#if DEBUG_SLOTS_MINIGAME
 #include "debug.h"
 #define LOG(...) EmulatorLog( __VA_ARGS__ )
 #define REC_LOG0() LOG("%s: received", __func__)
@@ -2757,13 +2757,13 @@ static u32 LCRNG_RangeMod100(Overlay101State *param0)
 {
 	REC_LOG1(param0);
     u32 v0 = ((u32)LCRNG_Next()) % 100;
-	RET_LOG1(v2);
+	RET_LOG1(v0);
     return v0;
 }
 
 static int SlotsMinigame_StopHereOrReduceRandByWeight(u32 weight, u32 *randPointer) //Some sort of countdown function maybe?
 {
-	REC_LOG2(weight,*param2);
+	REC_LOG2(weight,*randPointer);
     u32 v0 = *randPointer;
 
     (*randPointer) -= weight; //Subtract weight from value stored at Param1

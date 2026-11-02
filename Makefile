@@ -103,6 +103,9 @@ release: setup_release rom
 debug: setup_debug rom
 	$(NINJA) -C $(BUILD) debug.nef overlay.map
 
+debug_logging: setup_debug rom
+	$(NINJA) -C $(BUILD) debug.nef overlay.map
+	
 check: rom
 	$(MESON) test -C $(BUILD)
 
@@ -135,6 +138,9 @@ setup_release: $(BUILD)/build.ninja
 
 setup_debug: $(BUILD)/build.ninja
 	$(MESON) configure $(BUILD) -Dgdb_debugging=true -Dlogging_enabled=true
+
+setup_logging: $(BUILD)/build.ninja
+	$(MESON) configure $(BUILD) -Dgdb_debugging=false -Dlogging_enabled=true
 
 configure: $(BUILD)/build.ninja
 

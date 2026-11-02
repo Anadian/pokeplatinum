@@ -52,6 +52,7 @@ if get_option('debug_slots_minigame') == '0'
     ]
 else
     shared_args += [
+        '-DLOGGING_ENABLED=1',
         '-DDEBUG_SLOTS_MINIGAME=1'
     ]
 endif

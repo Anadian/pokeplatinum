@@ -40,7 +40,7 @@
 #include "vram_transfer.h"
 
 #if !defined(DEBUG_SLOTS_MINIGAME_DEFINED)
-#if defined(DEBUG_SLOTS_MINIGAME)
+#if DEBUG_SLOTS_MINIGAME
 #include "debug.h"
 #define LOG(...) EmulatorLog( __VA_ARGS__ )
 #define REC_LOG0() LOG("%s: received", __func__)
@@ -48,8 +48,8 @@
 #define REC_LOG2(a, b) LOG("%s: received %u %u", __func__, a, b)
 #define RET_LOG0(a) LOG("%s: returned", __func__)
 #define RET_LOG1(a) LOG("%s: returned %u", __func__, a)
-#define DEBUG_SLOTS_MINIGAME_DEFINED 1
 #else
+#define LOG(...) 
 #define REC_LOG0() 
 #define REC_LOG1(a) 
 #define REC_LOG2(a, b) 
@@ -94,6 +94,8 @@ static void SlotsMinigame_FreeWindow(Overlay101State *param0);
 
 int SlotsMinigame_Init(ApplicationManager *appMan, int *param1)
 {
+	LOG("%s: %d %d %d", __func__, LOGGING_ENABLED, DEBUG_SLOTS_MINIGAME, DEBUG_SLOTS_MINIGAME_DEFINED);
+	REC_LOG2(appMan,param1);
     SlotsMinigame_ApplicationData *v0;
     Overlay101State *v1;
     SlotsMinigameDTO *v2;
@@ -126,11 +128,13 @@ int SlotsMinigame_Init(ApplicationManager *appMan, int *param1)
     SlotsMinigame_StartSoundTask(v1);
     StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 8, 1, HEAP_ID_79);
 
+	RET_LOG1(1);
     return 1;
 }
 
 int SlotsMinigame_Main(ApplicationManager *appMan, int *param1)
 {
+	REC_LOG2(appMan,param1);
     SlotsMinigame_ApplicationData *v0 = ApplicationManager_Data(appMan);
     Overlay101State *v1 = v0->overlayState;
 
@@ -161,6 +165,7 @@ int SlotsMinigame_Main(ApplicationManager *appMan, int *param1)
     OverworldAnimManagerList_Render(v1->overworldAnimationManagerList);
     SlotsMinigame_SpriteResourceManager_Update(v1->unk_450);
 
+	REC_LOG1(1);
     return 0;
 }
 
