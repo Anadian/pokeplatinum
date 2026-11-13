@@ -197,19 +197,11 @@ typedef struct TVSegment_PokemonSize {
     u32 millimeters;
 } TVSegment_PokemonSize;
 
-<<<<<<< HEAD
-typedef struct {
-    u32 recordCoins;
-    u32 currentCoins;
-    u32 minigameDuration;
-} TVSegment_SlotsMinigame;
-=======
 typedef struct TVSegment_SlotGameMaster {
     u32 startCoins;
     u32 endCoins;
     u32 minutes;
 } TVSegment_SlotGameMaster;
->>>>>>> main
 
 typedef struct TVSegment_RibbonMaster {
     charcode_t nickname[TEMPLATE_NAME_SIZE];
@@ -316,16 +308,6 @@ typedef union TVSegmentData {
     TVSegment_CaptureTheFlagDigest captureTheFlagDigest;
     TVSegment_HomeAndManor_NoFurniture homeAndManorNoFurniture;
     TVSegment_HomeAndManor homeAndManor;
-<<<<<<< HEAD
-    UnkStruct_0206DBE8 val18;
-    UnkStruct_0206DC9C val19;
-    TVSegment_SlotsMinigame slotsMinigame;
-    UnkStruct_0206DE80 val21;
-    UnkStruct_0206DF14 val22;
-    UnkStruct_0206DF88 val23;
-    UnkStruct_0206E018 val24;
-    UnkStruct_0206E098 val25;
-=======
     // Rank 'Em Up Recods
     TVSegment_BattleTowerMaster battleTowerMaster;
     TVSegment_PokemonSize pokemonSize;
@@ -336,7 +318,6 @@ typedef union TVSegmentData {
     TVSegment_BattlePointScoringMaster scoringMaster;
     TVSegment_GTSMaster gtsMaster;
     // Interviews
->>>>>>> main
     TVSegment_BattleTowerCorner battleTowerCorner;
     TVSegment_YourPokemonCorner yourPokemonCorner;
     TVSegment_ThePoketchWatch thePoketchWatch;
@@ -1378,20 +1359,6 @@ static BOOL TVSegment_IsEligible_PokemonSize(FieldSystem *fieldSystem, TVEpisode
     return Pokedex_HasSeenSpecies(SaveData_GetPokedex(fieldSystem->saveData), segment->species);
 }
 
-<<<<<<< HEAD
-void TVSegment_SaveSlotsMinigameSegment(FieldSystem *fieldSystem, u32 recordCoins, u32 currentCoins, u32 minigameDuration)
-{
-    TVSegmentData segments;
-    TVSegment_SlotsMinigame *v1 = &segments.slotsMinigame;
-
-    if (currentCoins < 1000 + recordCoins) {
-        return;
-    }
-
-    v1->recordCoins = recordCoins;
-    v1->currentCoins = currentCoins;
-    v1->minigameDuration = minigameDuration;
-=======
 void TVSegment_Save_RecordsSlotGameMaster(FieldSystem *fieldSystem, u32 startCoins, u32 endCoins, u32 minutes)
 {
     TVSegmentData segments;
@@ -1404,21 +1371,10 @@ void TVSegment_Save_RecordsSlotGameMaster(FieldSystem *fieldSystem, u32 startCoi
     segment->startCoins = startCoins;
     segment->endCoins = endCoins;
     segment->minutes = minutes;
->>>>>>> main
 
     FieldSystem_SaveTVSegment(fieldSystem, TV_PROGRAM_TYPE_RECORDS, 4, segment);
 }
 
-<<<<<<< HEAD
-static int TVSegment_LoadSlotsMinigameSegment(FieldSystem *fieldSystem, StringTemplate *stringTemplate, TVEpisode *episode)
-{
-    TVSegment_SlotsMinigame *v0 = TVEpisode_GetSegment(episode);
-
-    TVSegment_SetTemplateTrainerName(stringTemplate, 0, episode);
-    StringTemplate_SetNumber(stringTemplate, 1, v0->minigameDuration, 10, PADDING_MODE_NONE, CHARSET_MODE_EN);
-    StringTemplate_SetNumber(stringTemplate, 2, v0->recordCoins, 6, PADDING_MODE_NONE, CHARSET_MODE_EN);
-    StringTemplate_SetNumber(stringTemplate, 3, v0->currentCoins, 6, PADDING_MODE_NONE, CHARSET_MODE_EN);
-=======
 static int TVSegment_LoadMessage_SlotGameMaster(FieldSystem *fieldSystem, StringTemplate *template, TVEpisode *episode)
 {
     TVSegment_SlotGameMaster *segment = TVEpisode_GetSegment(episode);
@@ -1427,7 +1383,6 @@ static int TVSegment_LoadMessage_SlotGameMaster(FieldSystem *fieldSystem, String
     StringTemplate_SetNumber(template, 1, segment->minutes, 10, PADDING_MODE_NONE, CHARSET_MODE_EN);
     StringTemplate_SetNumber(template, 2, segment->startCoins, 6, PADDING_MODE_NONE, CHARSET_MODE_EN);
     StringTemplate_SetNumber(template, 3, segment->endCoins, 6, PADDING_MODE_NONE, CHARSET_MODE_EN);
->>>>>>> main
 
     return TVProgramRecords_Text_SlotGameMaster;
 }
@@ -2969,19 +2924,11 @@ static const TVSegment sTrainerSightingsSegments[TV_PROGRAM_TYPE_TRAINER_SIGHTIN
 };
 
 static const TVSegment sRecordsSegments[TV_PROGRAM_TYPE_RECORDS_NUM_SEGMENTS] = {
-<<<<<<< HEAD
-    { sub_0206DBE8, sub_0206DC3C },
-    TV_PROGRAM_SEGMENT_NULL,
-    { sub_0206DC9C, sub_0206DD1C },
-    { TVSegment_LoadSlotsMinigameSegment, NULL },
-    { sub_0206DE80, NULL },
-=======
     { TVSegment_LoadMessage_BattleTowerMaster, TVSegment_IsEligible_BattleTowerMaster },
     TV_PROGRAM_SEGMENT_NULL, // Doubles, handled by TVSegment_LoadMessage_BattleTowerMaster
     { TVSegment_LoadMessage_PokemonSize, TVSegment_IsEligible_PokemonSize },
     { TVSegment_LoadMessage_SlotGameMaster, NULL },
     { TVSegment_LoadMessage_RibbonMaster, NULL },
->>>>>>> main
     TV_PROGRAM_SEGMENT_NULL,
     TV_PROGRAM_SEGMENT_NULL,
     { TVSegment_LoadMessage_TrapBustingMaster, TVSegment_IsEligible_TrapBustingFlagCapturingMaster },

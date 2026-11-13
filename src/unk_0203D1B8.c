@@ -1513,13 +1513,8 @@ static BOOL SlotsMinigame_TaskCallback(FieldTask *taskMan)
             u16 *coins = SaveData_GetCoins(fieldSystem->saveData);
             s64 timeStamp = GetTimestamp();
 
-<<<<<<< HEAD
-            TVSegment_SaveSlotsMinigameSegment(fieldSystem, Coins_GetValue(coins), v2->coins, TimeElapsed(v2->startTime, timeStamp) / 60);
+            TVSegment_Save_RecordsSlotGameMaster(fieldSystem, Coins_GetValue(coins), v2->coins, TimeElapsed(v2->startTime, timeStamp) / 60);
             Coins_SetValue(SaveData_GetCoins(fieldSystem->saveData), v2->coins);
-=======
-            TVSegment_Save_RecordsSlotGameMaster(fieldSystem, Coins_GetValue(coins), v2->unk_00, TimeElapsed(v2->startTime, timeStamp) / 60);
-            Coins_SetValue(SaveData_GetCoins(fieldSystem->saveData), v2->unk_00);
->>>>>>> main
 
             int bonusRoundsWins = SystemVars_GetConsecutiveBonusRoundWins(v1);
 
