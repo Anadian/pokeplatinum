@@ -103,7 +103,8 @@ release: setup_release rom
 debug: setup_debug rom
 	$(NINJA) -C $(BUILD) debug.nef overlay.map
 
-debug_logging: setup_debug rom
+debug_logging: setup_logging rom
+	cp build/main.nef build/debug.nef
 	$(NINJA) -C $(BUILD) debug.nef overlay.map
 	
 check: rom
