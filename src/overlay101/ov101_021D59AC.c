@@ -20,24 +20,7 @@
 #include "sys_task.h"
 #include "sys_task_manager.h"
 
-#if !defined(DEBUG_SLOTS_MINIGAME_DEFINED)
-#if DEBUG_SLOTS_MINIGAME
-#include "debug.h"
-#define LOG(...) EmulatorLog( __VA_ARGS__ )
-#define REC_LOG0() LOG("%s: received", __func__)
-#define REC_LOG1(a) LOG("%s: received %u", __func__, a)
-#define REC_LOG2(a, b) LOG("%s: received %u %u", __func__, a, b)
-#define RET_LOG0(a) LOG("%s: returned", __func__)
-#define RET_LOG1(a) LOG("%s: returned %u", __func__, a)
-#else
-#define REC_LOG0() 
-#define REC_LOG1(a) 
-#define REC_LOG2(a, b) 
-#define RET_LOG0(a) 
-#define RET_LOG1(a) 
-#endif //defined(DEBUG_SLOTS_MINIGAME)
-#define DEBUG_SLOTS_MINIGAME_DEFINED 1
-#endif //!defined(DEBUG_SLOTS_MINIGAME_DEFINED)
+#include "cno_debug.h"
 
 typedef struct {
     UnkEnum_ov101_021D5D90 unk_00;
@@ -233,7 +216,7 @@ static int ov101_021D5A0C(OverworldAnimManager *param0, void *param1)
 
 static void ov101_021D5A64(OverworldAnimManager *param0, void *param1)
 {
-	REC_LOG2(param0,param1)
+	REC_LOG2(param0,param1);
     UnkStruct_ov101_021D5A64 *v0 = param1;
     SlotsMinigame_DeleteSprite(&v0->unk_0C);
 	RET_LOG0();
@@ -293,7 +276,7 @@ void ov101_021D5AF0(Overlay101State *param0)
 
 static int ov101_021D5B44(OverworldAnimManager *param0, void *param1)
 {
-	REC_LOG2(param0,param1)
+	REC_LOG2(param0,param1);
     VecFx32 v0;
     UnkStruct_ov101_021D5B9C *v1 = param1;
 
