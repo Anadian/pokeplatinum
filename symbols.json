@@ -5248,60 +5248,80 @@
     "changeType": "rename",
     "original": "ov101_021D5AEC",
     "current": "SlotsMinigame_Play_Nooop",
-    "symbolType": "subroutine"
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
   },
   "SlotsMinigame_Play_Nooop.unusedState": {
     "changeType": "rename",
     "original": "ov101_021D5AEC.param0",
     "current": "SlotsMinigame_Play_Nooop.unusedState",
-    "symbolType": "param"
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
   },
   "SlotsMinigame_Play_Nooop.unusedPointer": {
     "changeType": "rename",
     "original": "ov101_021D5AEC.param1",
     "current": "SlotsMinigame_Play_Nooop.unusedPointer",
-    "symbolType": "param"
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
   },
   "SlotsMinigame_Play_UpdateSprite0C": {
     "changeType": "rename",
     "original": "ov101_021D5B44",
     "current": "SlotsMinigame_Play_UpdateSprite0C",
-    "symbolType": "subroutine"
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
   },
   "SlotsMinigame_Play_DeleteSprite0C": {
     "changeType": "rename",
     "original": "ov101_021D5B9C",
     "current": "SlotsMinigame_Play_DeleteSprite0C",
-    "symbolType": "subroutine"
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
   },
   "SlotsMinigame_Play_DeleteSprite0C.unusedAnimationManager": {
     "changeType": "rename",
     "original": "ov101_021D5B9C.param0",
     "current": "SlotsMinigame_Play_DeleteSprite0C.unusedAnimationManager",
-    "symbolType": "param"
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
   },
   "SlotsMinigame_Play_DeleteSprite0C.pointerToObjectWithSprite0C": {
     "changeType": "rename",
     "original": "ov101_021D5B9C.param1",
     "current": "SlotsMinigame_Play_DeleteSprite0C.pointerToObjectWithSprite0C",
-    "symbolType": "param"
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
   },
   "SlotsMinigame_Play_UpdateSprites": {
     "changeType": "rename",
     "original": "ov101_021D5BA8",
     "current": "SlotsMinigame_Play_UpdateSprites",
-    "symbolType": "subroutine"
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
   },
   "SlotsMinigame_Play_UpdateSprites.animationManager": {
     "changeType": "rename",
     "original": "ov101_021D5BA8.param0",
     "current": "SlotsMinigame_Play_UpdateSprites.animationManager",
-    "symbolType": "param"
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
   },
   "SlotsMinigame_Play_UpdateSprites.unknownSpriteDataObject": {
     "changeType": "rename",
     "original": "ov101_021D5BA8.param1",
     "current": "SlotsMinigame_Play_UpdateSprites.unknownSpriteDataObject",
-    "symbolType": "param"
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
   }
 }

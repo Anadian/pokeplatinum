@@ -249,9 +249,9 @@ static void ov101_021D5A70(OverworldAnimManager *param0, void *param1)
 	RET_LOG0();
 }
 
-static void ov101_021D5AEC(OverworldAnimManager *param0, void *param1)
+static void SlotsMinigame_Play_Nooop(OverworldAnimManager *unusedState, void *unusedPointer)
 {
-    UnkStruct_ov101_021D5A64 *v0 = param1;
+    UnkStruct_ov101_021D5A64 *v0 = unusedPointer;
 }
 
 static const OverworldAnimManagerFuncs Unk_ov101_021D91DC = {
@@ -259,7 +259,7 @@ static const OverworldAnimManagerFuncs Unk_ov101_021D91DC = {
     ov101_021D5A0C,
     ov101_021D5A64,
     ov101_021D5A70,
-    ov101_021D5AEC
+    SlotsMinigame_Play_Nooop
 };
 
 void SlotsMinigame_Play_InitCoinCounter(Overlay101State *param0)
@@ -274,7 +274,7 @@ void SlotsMinigame_Play_InitCoinCounter(Overlay101State *param0)
 	RET_LOG0();
 }
 
-static int ov101_021D5B44(OverworldAnimManager *param0, void *param1)
+static int SlotsMinigame_Play_UpdateSprite0C(OverworldAnimManager *param0, void *param1)
 {
 	REC_LOG2(param0,param1);
     VecFx32 v0;
@@ -292,16 +292,16 @@ static int ov101_021D5B44(OverworldAnimManager *param0, void *param1)
     return 1;
 }
 
-static void ov101_021D5B9C(OverworldAnimManager *param0, void *param1)
+static void SlotsMinigame_Play_DeleteSprite0C(OverworldAnimManager *unusedAnimationManager, void *pointerToObjectWithSprite0C)
 {
-    UnkStruct_ov101_021D5B9C *v0 = param1;
+    UnkStruct_ov101_021D5B9C *v0 = pointerToObjectWithSprite0C;
     SlotsMinigame_DeleteSprite(&v0->unk_0C);
 }
 
-static void ov101_021D5BA8(OverworldAnimManager *param0, void *param1)
+static void SlotsMinigame_Play_UpdateSprites(OverworldAnimManager *animationManager, void *unknownSpriteDataObject)
 {
     VecFx32 v0;
-    UnkStruct_ov101_021D5B9C *v1 = param1;
+    UnkStruct_ov101_021D5B9C *v1 = unknownSpriteDataObject;
     u32 v2 = v1->unk_00->coins;
 
     if ((v1->unk_04 > 1) && (v2 < v1->unk_04)) {
@@ -319,7 +319,7 @@ static void ov101_021D5BA8(OverworldAnimManager *param0, void *param1)
         Sprite_RestartAnim(v1->unk_0C.sprite);
     }
 
-    OverworldAnimManager_GetPosition(param0, &v0);
+    OverworldAnimManager_GetPosition(animationManager, &v0);
     v0.x += Unk_ov101_021D937C[v2];
     Sprite_SetPosition(v1->unk_0C.sprite, &v0);
 }
@@ -331,9 +331,9 @@ static void ov101_021D5C24(OverworldAnimManager *param0, void *param1)
 
 static const OverworldAnimManagerFuncs Unk_ov101_021D91F0 = {
     sizeof(UnkStruct_ov101_021D5B9C),
-    ov101_021D5B44,
-    ov101_021D5B9C,
-    ov101_021D5BA8,
+    SlotsMinigame_Play_UpdateSprite0C,
+    SlotsMinigame_Play_DeleteSprite0C,
+    SlotsMinigame_Play_UpdateSprites,
     ov101_021D5C24
 };
 
