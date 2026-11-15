@@ -6,27 +6,27 @@
 #include "enums.h"
 #include "overworld_anim_manager.h"
 
-void SlotsMinigame_Play_InitReelSymbolAnimationManagers(Overlay101State *param0);
-void SlotsMinigame_Play_InitCoinCounter(Overlay101State *param0);
-void SlotsMinigame_Play_InitPayoutCounter(Overlay101State *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitWinSymbolPopupManager(Overlay101State *param0, SlotsMinigame_SymbolVariant param1);
-void SlotsMinigame_Play_SetWinSymbolPopupState(OverworldAnimManager *param0, SlotsMinigame_WinSymbolPopupState param1);
-void SlotsMinigame_Play_SetWinSymbolPopupVisible(OverworldAnimManager *param0, int param1);
-int SlotsMinigame_Play_IsWinSymbolPopupDone(OverworldAnimManager *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitLeverManager(Overlay101State *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitClefairyManager(Overlay101State *overlayState, SlotsMinigame_ClefairyVariant userInt);
-void SlotsMinigame_Play_SetClefairyState(OverworldAnimManager *param0, SlotsMinigame_ClefairyState param1);
-int SlotsMinigame_Play_IsClefairyDone(OverworldAnimManager *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitCurtainManager(Overlay101State *param0);
-int SlotsMinigame_Play_IsCurtainDone(OverworldAnimManager *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitLeftIndicatorManager(Overlay101State *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitWinTextEffect(Overlay101State *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitRightIndicatorManager(Overlay101State *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitBonusTextEffect(Overlay101State *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitRemainingSpinsCounter(Overlay101State *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitBonusPayoutCounter(Overlay101State *param0);
-OverworldAnimManager *SlotsMinigame_Play_InitNumberDisplay(Overlay101State *param0, SlotsMinigame_NumberDisplayType param1);
-OverworldAnimManager *SlotsMinigame_Play_InitBonusPayoutNumber(Overlay101State *param0, u32 param1);
+void SlotsMinigame_Play_InitReelSymbolAnimationManagers(Overlay101State *overlayState);
+void SlotsMinigame_Play_InitCoinCounter(Overlay101State *overlayState);
+void SlotsMinigame_Play_InitPayoutCounter(Overlay101State *overlayState);
+OverworldAnimManager *SlotsMinigame_Play_InitWinSymbolPopupManager(Overlay101State *overlayState, SlotsMinigame_SymbolVariant symbolVariant);
+void SlotsMinigame_Play_SetWinSymbolPopupState(OverworldAnimManager *winSymbolPopupManager, SlotsMinigame_WinSymbolPopupState state);
+void SlotsMinigame_Play_SetWinSymbolPopupVisible(OverworldAnimManager *winSymbolPopupManager, int hidden);
+int SlotsMinigame_Play_IsWinSymbolPopupDone(OverworldAnimManager *winSymbolPopupManager);
+OverworldAnimManager *SlotsMinigame_Play_InitLeverManager(Overlay101State *overlayState);
+OverworldAnimManager *SlotsMinigame_Play_InitClefairyManager(Overlay101State *overlayState, SlotsMinigame_ClefairyVariant clefairyVariant);
+void SlotsMinigame_Play_SetClefairyState(OverworldAnimManager *clefairyManager, SlotsMinigame_ClefairyState state);
+int SlotsMinigame_Play_IsClefairyDone(OverworldAnimManager *clefairyManager);
+OverworldAnimManager *SlotsMinigame_Play_InitCurtainManager(Overlay101State *overlayState);
+int SlotsMinigame_Play_IsCurtainDone(OverworldAnimManager *curtainManager);
+OverworldAnimManager *SlotsMinigame_Play_InitLeftIndicatorManager(Overlay101State *overlayState);
+OverworldAnimManager *SlotsMinigame_Play_InitWinTextEffect(Overlay101State *overlayState);
+OverworldAnimManager *SlotsMinigame_Play_InitRightIndicatorManager(Overlay101State *overlayState);
+OverworldAnimManager *SlotsMinigame_Play_InitBonusTextEffect(Overlay101State *overlayState);
+OverworldAnimManager *SlotsMinigame_Play_InitRemainingSpinsCounter(Overlay101State *overlayState);
+OverworldAnimManager *SlotsMinigame_Play_InitBonusPayoutCounter(Overlay101State *overlayState);
+OverworldAnimManager *SlotsMinigame_Play_InitNumberDisplay(Overlay101State *overlayState, SlotsMinigame_NumberDisplayType displayType);
+OverworldAnimManager *SlotsMinigame_Play_InitBonusPayoutNumber(Overlay101State *overlayState, u32 value);
 OverworldAnimManager *SlotsMinigame_Play_InitWinLineAnimationManager(Overlay101State *overlayState);
 
 #endif // POKEPLATINUM_OV101_021D59AC_H

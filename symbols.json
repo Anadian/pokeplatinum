@@ -5323,5 +5323,3289 @@
     "symbolType": "param",
     "declaredIn": "src/overlay101/ov101_021D59AC.c",
     "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5A64",
+    "current": "SlotsMinigame_Play_ReelSymbol",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5B9C",
+    "current": "SlotsMinigame_Play_CoinCounterDigit",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5CD4",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeverContext": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D65F4",
+    "current": "SlotsMinigame_Play_LeverContext",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0",
+    "current": "SlotsMinigame_Play_ClefairyContext",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10",
+    "current": "SlotsMinigame_Play_CurtainContext",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplayContext": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7984",
+    "current": "SlotsMinigame_Play_NumberDisplayContext",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumberContext": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7A00",
+    "current": "SlotsMinigame_Play_BonusPayoutNumberContext",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinLineAnimationState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_State",
+    "current": "SlotsMinigame_Play_WinLineAnimationState",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_SpriteResourceIndices": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D93D4",
+    "current": "SlotsMinigame_SpriteResourceIndices",
+    "symbolType": "struct",
+    "declaredIn": "include/overlay101/struct_ov101_021D93D4.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D5A0C",
+    "current": "SlotsMinigame_Play_ReelSymbol_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D5A64",
+    "current": "SlotsMinigame_Play_ReelSymbol_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D5A70",
+    "current": "SlotsMinigame_Play_ReelSymbol_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol_DummyRender": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Nooop",
+    "current": "SlotsMinigame_Play_ReelSymbol_DummyRender",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_Init": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_UpdateSprite0C",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_Exit": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_DeleteSprite0C",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_Tick": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_UpdateSprites",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_DummyRender": {
+    "changeType": "rename",
+    "original": "ov101_021D5C24",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_DummyRender",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D5C7C",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D5CD4",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D5CE0",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_DummyRender": {
+    "changeType": "rename",
+    "original": "ov101_021D5D54",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_DummyRender",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D5DD0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D5DE8",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D5E04",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_DummyRender": {
+    "changeType": "rename",
+    "original": "ov101_021D5E24",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_DummyRender",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_LoadResources": {
+    "changeType": "rename",
+    "original": "ov101_021D5E28",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_LoadResources",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_WaitForVBlank": {
+    "changeType": "rename",
+    "original": "ov101_021D5E3C",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_WaitForVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_CreateSpriteAndFinish": {
+    "changeType": "rename",
+    "original": "ov101_021D5E4C",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_CreateSpriteAndFinish",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_NoOp": {
+    "changeType": "rename",
+    "original": "ov101_021D5E80",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_NoOp",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginRise": {
+    "changeType": "rename",
+    "original": "ov101_021D5E84",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginRise",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Rise": {
+    "changeType": "rename",
+    "original": "ov101_021D5EEC",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Rise",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_WaitAfterRise": {
+    "changeType": "rename",
+    "original": "ov101_021D5F54",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_WaitAfterRise",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginIdleAnimation": {
+    "changeType": "rename",
+    "original": "ov101_021D5F70",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginIdleAnimation",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_WaitAfterIdleAnimation": {
+    "changeType": "rename",
+    "original": "ov101_021D5F9C",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_WaitAfterIdleAnimation",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginBounce": {
+    "changeType": "rename",
+    "original": "ov101_021D5FB8",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginBounce",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Bounce": {
+    "changeType": "rename",
+    "original": "ov101_021D6020",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Bounce",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginDescend": {
+    "changeType": "rename",
+    "original": "ov101_021D6084",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginDescend",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Descend": {
+    "changeType": "rename",
+    "original": "ov101_021D60EC",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Descend",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginShake": {
+    "changeType": "rename",
+    "original": "ov101_021D6158",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginShake",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Shake": {
+    "changeType": "rename",
+    "original": "ov101_021D61E0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Shake",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginSettle": {
+    "changeType": "rename",
+    "original": "ov101_021D6288",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginSettle",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics": {
+    "changeType": "rename",
+    "original": "ov101_021D630C",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_FreeGraphics": {
+    "changeType": "rename",
+    "original": "ov101_021D63A4",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_FreeGraphics",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_OnVBlank": {
+    "changeType": "rename",
+    "original": "ov101_021D63BC",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_OnVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank": {
+    "changeType": "rename",
+    "original": "ov101_021D63E8",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_CreateSprite": {
+    "changeType": "rename",
+    "original": "ov101_021D6410",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D64BC",
+    "current": "SlotsMinigame_Play_Lever_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D64D0",
+    "current": "SlotsMinigame_Play_Lever_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D64FC",
+    "current": "SlotsMinigame_Play_Lever_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_DummyRender": {
+    "changeType": "rename",
+    "original": "ov101_021D659C",
+    "current": "SlotsMinigame_Play_Lever_DummyRender",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_OnVBlank": {
+    "changeType": "rename",
+    "original": "ov101_021D65A0",
+    "current": "SlotsMinigame_Play_Lever_OnVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_AfterVBlank": {
+    "changeType": "rename",
+    "original": "ov101_021D65CC",
+    "current": "SlotsMinigame_Play_Lever_AfterVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_LoadGraphics": {
+    "changeType": "rename",
+    "original": "ov101_021D65F4",
+    "current": "SlotsMinigame_Play_Lever_LoadGraphics",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_OnVBlank": {
+    "changeType": "rename",
+    "original": "ov101_021D667C",
+    "current": "SlotsMinigame_Play_Clefairy_OnVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_AfterVBlank": {
+    "changeType": "rename",
+    "original": "ov101_021D66A8",
+    "current": "SlotsMinigame_Play_Clefairy_AfterVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_LoadGraphics": {
+    "changeType": "rename",
+    "original": "ov101_021D66D0",
+    "current": "SlotsMinigame_Play_Clefairy_LoadGraphics",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D67BC",
+    "current": "SlotsMinigame_Play_Clefairy_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D67DC",
+    "current": "SlotsMinigame_Play_Clefairy_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D6808",
+    "current": "SlotsMinigame_Play_Clefairy_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_DummyRender": {
+    "changeType": "rename",
+    "original": "ov101_021D6828",
+    "current": "SlotsMinigame_Play_Clefairy_DummyRender",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_CreateSprite": {
+    "changeType": "rename",
+    "original": "ov101_021D682C",
+    "current": "SlotsMinigame_Play_Clefairy_CreateSprite",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_NoOp": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_AnimationStep_NoOp",
+    "current": "SlotsMinigame_Play_Clefairy_NoOp",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_BeginGrow": {
+    "changeType": "rename",
+    "original": "ov101_021D68AC",
+    "current": "SlotsMinigame_Play_Clefairy_BeginGrow",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Grow": {
+    "changeType": "rename",
+    "original": "ov101_021D6908",
+    "current": "SlotsMinigame_Play_Clefairy_Grow",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_WaitAfterGrow": {
+    "changeType": "rename",
+    "original": "ov101_021D6968",
+    "current": "SlotsMinigame_Play_Clefairy_WaitAfterGrow",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_BeginShrink": {
+    "changeType": "rename",
+    "original": "ov101_021D6994",
+    "current": "SlotsMinigame_Play_Clefairy_BeginShrink",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Shrink": {
+    "changeType": "rename",
+    "original": "ov101_021D69FC",
+    "current": "SlotsMinigame_Play_Clefairy_Shrink",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_BeginIdle": {
+    "changeType": "rename",
+    "original": "ov101_021D6A60",
+    "current": "SlotsMinigame_Play_Clefairy_BeginIdle",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_OnVBlank": {
+    "changeType": "rename",
+    "original": "ov101_021D6D10",
+    "current": "SlotsMinigame_Play_Curtain_OnVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_AfterVBlank": {
+    "changeType": "rename",
+    "original": "ov101_021D6D3C",
+    "current": "SlotsMinigame_Play_Curtain_AfterVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_LoadGraphics": {
+    "changeType": "rename",
+    "original": "ov101_021D6D68",
+    "current": "SlotsMinigame_Play_Curtain_LoadGraphics",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D6E28",
+    "current": "SlotsMinigame_Play_Curtain_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D6E3C",
+    "current": "SlotsMinigame_Play_Curtain_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_MoveSprite": {
+    "changeType": "rename",
+    "original": "ov101_021D6E78",
+    "current": "SlotsMinigame_Play_Curtain_MoveSprite",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D6EC8",
+    "current": "SlotsMinigame_Play_Curtain_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_DummyRender": {
+    "changeType": "rename",
+    "original": "ov101_021D7224",
+    "current": "SlotsMinigame_Play_Curtain_DummyRender",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeftIndicator_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D7260",
+    "current": "SlotsMinigame_Play_LeftIndicator_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeftIndicator_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D72AC",
+    "current": "SlotsMinigame_Play_LeftIndicator_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeftIndicator_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D72B8",
+    "current": "SlotsMinigame_Play_LeftIndicator_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffect_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D7304",
+    "current": "SlotsMinigame_Play_WinTextEffect_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffect_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D7394",
+    "current": "SlotsMinigame_Play_WinTextEffect_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffect_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D73A0",
+    "current": "SlotsMinigame_Play_WinTextEffect_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RightIndicator_Init": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RightIndicatorAnimation_Init",
+    "current": "SlotsMinigame_Play_RightIndicator_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RightIndicator_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D7438",
+    "current": "SlotsMinigame_Play_RightIndicator_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RightIndicator_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D7444",
+    "current": "SlotsMinigame_Play_RightIndicator_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffect_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D74A0",
+    "current": "SlotsMinigame_Play_BonusTextEffect_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffect_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D7530",
+    "current": "SlotsMinigame_Play_BonusTextEffect_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffect_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D753C",
+    "current": "SlotsMinigame_Play_BonusTextEffect_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RemainingSpinsCounter_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D7588",
+    "current": "SlotsMinigame_Play_RemainingSpinsCounter_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RemainingSpinsCounter_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D75F0",
+    "current": "SlotsMinigame_Play_RemainingSpinsCounter_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RemainingSpinsCounter_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D7604",
+    "current": "SlotsMinigame_Play_RemainingSpinsCounter_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutCounter_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D76EC",
+    "current": "SlotsMinigame_Play_BonusPayoutCounter_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutCounter_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D7754",
+    "current": "SlotsMinigame_Play_BonusPayoutCounter_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutCounter_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D776C",
+    "current": "SlotsMinigame_Play_BonusPayoutCounter_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplay_Init": {
+    "changeType": "rename",
+    "original": "ov101_021D7810",
+    "current": "SlotsMinigame_Play_NumberDisplay_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplay_Exit": {
+    "changeType": "rename",
+    "original": "ov101_021D7984",
+    "current": "SlotsMinigame_Play_NumberDisplay_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplay_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D79A8",
+    "current": "SlotsMinigame_Play_NumberDisplay_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumber_Init": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinLineAnimation_Init",
+    "current": "SlotsMinigame_Play_BonusPayoutNumber_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumber_Exit": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinLineAnimation_DeleteSprites",
+    "current": "SlotsMinigame_Play_BonusPayoutNumber_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumber_Tick": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinLineAnimation_Free",
+    "current": "SlotsMinigame_Play_BonusPayoutNumber_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "ov101_021D7B34": {
+    "changeType": "rename",
+    "original": "ov101_021D7B34",
+    "current": "SlotsMinigame_Play_WinLineAnimation_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinLineAnimation_Exit": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RenderFunction_FreeSprite",
+    "current": "SlotsMinigame_Play_WinLineAnimation_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinLineAnimation_Tick": {
+    "changeType": "rename",
+    "original": "ov101_021D7BB4",
+    "current": "SlotsMinigame_Play_WinLineAnimation_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ReelSymbolFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D91DC",
+    "current": "sSlotsMinigame_Play_ReelSymbolFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_CoinCounterDigitFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D91F0",
+    "current": "sSlotsMinigame_Play_CoinCounterDigitFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_PayoutCounterDigitFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9204",
+    "current": "sSlotsMinigame_Play_PayoutCounterDigitFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinSymbolPopupFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9218",
+    "current": "sSlotsMinigame_Play_WinSymbolPopupFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_LeverFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9150",
+    "current": "sSlotsMinigame_Play_LeverFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9164",
+    "current": "sSlotsMinigame_Play_ClefairyFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_CurtainFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9178",
+    "current": "sSlotsMinigame_Play_CurtainFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_LeftIndicatorFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D918C",
+    "current": "sSlotsMinigame_Play_LeftIndicatorFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinTextEffectFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D91C8",
+    "current": "sSlotsMinigame_Play_WinTextEffectFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_RightIndicatorFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D922C",
+    "current": "sSlotsMinigame_Play_RightIndicatorFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BonusTextEffectFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9254",
+    "current": "sSlotsMinigame_Play_BonusTextEffectFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_RemainingSpinsCounterFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D913C",
+    "current": "sSlotsMinigame_Play_RemainingSpinsCounterFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BonusPayoutCounterFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D91A0",
+    "current": "sSlotsMinigame_Play_BonusPayoutCounterFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_NumberDisplayFuncs": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9240",
+    "current": "sSlotsMinigame_Play_NumberDisplayFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BonusPayoutNumberFuncs": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinLineAnimationFunctions",
+    "current": "sSlotsMinigame_Play_BonusPayoutNumberFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinLineAnimationFuncs": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RenderFunctions",
+    "current": "sSlotsMinigame_Play_WinLineAnimationFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinSymbolPopupState0": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D911C",
+    "current": "sSlotsMinigame_Play_WinSymbolPopupState0",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinSymbolPopupState1": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D912C",
+    "current": "sSlotsMinigame_Play_WinSymbolPopupState1",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinSymbolPopupState2": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9028",
+    "current": "sSlotsMinigame_Play_WinSymbolPopupState2",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinSymbolPopupState3": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8F38",
+    "current": "sSlotsMinigame_Play_WinSymbolPopupState3",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinSymbolPopupState4": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8FA4",
+    "current": "sSlotsMinigame_Play_WinSymbolPopupState4",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinSymbolPopupState5": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8E90",
+    "current": "sSlotsMinigame_Play_WinSymbolPopupState5",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinSymbolPopupState6": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8E68",
+    "current": "sSlotsMinigame_Play_WinSymbolPopupState6",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinSymbolPopupStateTable": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9294",
+    "current": "sSlotsMinigame_Play_WinSymbolPopupStateTable",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyState0": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8E80",
+    "current": "sSlotsMinigame_Play_ClefairyState0",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyState1": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D910C",
+    "current": "sSlotsMinigame_Play_ClefairyState1",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyState2": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9064",
+    "current": "sSlotsMinigame_Play_ClefairyState2",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyState3": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8E58",
+    "current": "sSlotsMinigame_Play_ClefairyState3",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyState4": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8E88",
+    "current": "sSlotsMinigame_Play_ClefairyState4",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyState5": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8E78",
+    "current": "sSlotsMinigame_Play_ClefairyState5",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyState6": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8E70",
+    "current": "sSlotsMinigame_Play_ClefairyState6",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyState7": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8E60",
+    "current": "sSlotsMinigame_Play_ClefairyState7",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyState8": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D8ED8",
+    "current": "sSlotsMinigame_Play_ClefairyState8",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyStateTable": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9330",
+    "current": "sSlotsMinigame_Play_ClefairyStateTable",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ReelSymbolAnimIndices": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D927C",
+    "current": "sSlotsMinigame_Play_ReelSymbolAnimIndices",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_CoinCounterDigitXOffsets": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D937C",
+    "current": "sSlotsMinigame_Play_CoinCounterDigitXOffsets",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_PayoutCounterDigitXOffsets": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9354",
+    "current": "sSlotsMinigame_Play_PayoutCounterDigitXOffsets",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_SymbolVariantResourceIndices": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D93D4",
+    "current": "sSlotsMinigame_Play_SymbolVariantResourceIndices",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyVariantResourceIndices": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D93A4",
+    "current": "sSlotsMinigame_Play_ClefairyVariantResourceIndices",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_WinLinePositions": {
+    "changeType": "rename",
+    "original": "Unk_ov101_021D9424",
+    "current": "sSlotsMinigame_Play_WinLinePositions",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_WinSymbolPopupContext.vblankStage": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.vblankFlag",
+    "current": "SlotsMinigame_WinSymbolPopupContext.vblankStage",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_WinSymbolPopupContext.rotationAngle": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.moveFrame",
+    "current": "SlotsMinigame_WinSymbolPopupContext.rotationAngle",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_WinSymbolPopupContext.shakeStep": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.unused",
+    "current": "SlotsMinigame_WinSymbolPopupContext.shakeStep",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol.reelSymbol": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5A64.unk_00",
+    "current": "SlotsMinigame_Play_ReelSymbol.reelSymbol",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol.sprite": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5A64.unk_0C",
+    "current": "SlotsMinigame_Play_ReelSymbol.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit.overlayState": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5B9C.unk_00",
+    "current": "SlotsMinigame_Play_CoinCounterDigit.overlayState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit.digitDivisor": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5B9C.unk_04",
+    "current": "SlotsMinigame_Play_CoinCounterDigit.digitDivisor",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit.digitModulus": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5B9C.unk_08",
+    "current": "SlotsMinigame_Play_CoinCounterDigit.digitModulus",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit.sprite": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5B9C.unk_0C",
+    "current": "SlotsMinigame_Play_CoinCounterDigit.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit.overlayState": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5CD4.unk_00",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit.overlayState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit.digitDivisor": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5CD4.unk_04",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit.digitDivisor",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit.digitModulus": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5CD4.unk_08",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit.digitModulus",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit.sprite": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D5CD4.unk_0C",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeverContext.state": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D65F4.unk_00",
+    "current": "SlotsMinigame_Play_LeverContext.state",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeverContext.done": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D65F4.unk_04",
+    "current": "SlotsMinigame_Play_LeverContext.done",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeverContext.frameCounter": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D65F4.unk_08",
+    "current": "SlotsMinigame_Play_LeverContext.frameCounter",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeverContext.vblankStage": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D65F4.unk_0C",
+    "current": "SlotsMinigame_Play_LeverContext.vblankStage",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeverContext.overlayState": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D65F4.unk_10",
+    "current": "SlotsMinigame_Play_LeverContext.overlayState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeverContext.sprite": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D65F4.unk_14",
+    "current": "SlotsMinigame_Play_LeverContext.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.unused": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0.unk_00",
+    "current": "SlotsMinigame_Play_ClefairyContext.unused",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.state": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0.unk_04",
+    "current": "SlotsMinigame_Play_ClefairyContext.state",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.step": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0.unk_08",
+    "current": "SlotsMinigame_Play_ClefairyContext.step",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.done": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0.unk_0C",
+    "current": "SlotsMinigame_Play_ClefairyContext.done",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.vblankStage": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0.unk_10",
+    "current": "SlotsMinigame_Play_ClefairyContext.vblankStage",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.frameCounter": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0.unk_14",
+    "current": "SlotsMinigame_Play_ClefairyContext.frameCounter",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.variant": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0.unk_18",
+    "current": "SlotsMinigame_Play_ClefairyContext.variant",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.unusedPointer": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0.unk_1C",
+    "current": "SlotsMinigame_Play_ClefairyContext.unusedPointer",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.overlayState": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0.unk_20",
+    "current": "SlotsMinigame_Play_ClefairyContext.overlayState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.sprite": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D66D0.unk_24",
+    "current": "SlotsMinigame_Play_ClefairyContext.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext.state": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10.unk_00",
+    "current": "SlotsMinigame_Play_CurtainContext.state",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext.done": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10.unk_04",
+    "current": "SlotsMinigame_Play_CurtainContext.done",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext.frameCounter": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10.unk_08",
+    "current": "SlotsMinigame_Play_CurtainContext.frameCounter",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext.loopCount": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10.unk_0C",
+    "current": "SlotsMinigame_Play_CurtainContext.loopCount",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext.vblankStage": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10.unk_10",
+    "current": "SlotsMinigame_Play_CurtainContext.vblankStage",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext.unusedPosition": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10.unk_14",
+    "current": "SlotsMinigame_Play_CurtainContext.unusedPosition",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext.unusedPosition2": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10.unk_20",
+    "current": "SlotsMinigame_Play_CurtainContext.unusedPosition2",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext.overlayState": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10.unk_2C",
+    "current": "SlotsMinigame_Play_CurtainContext.overlayState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext.leftCurtainSprite": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10.unk_30",
+    "current": "SlotsMinigame_Play_CurtainContext.leftCurtainSprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CurtainContext.rightCurtainSprite": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D6D10.unk_3C",
+    "current": "SlotsMinigame_Play_CurtainContext.rightCurtainSprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeftIndicatorSprite.sprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeftIndicatorSprite.minigameSprite",
+    "current": "SlotsMinigame_Play_LeftIndicatorSprite.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffectSprite.frameCounter": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinTextEffectSprite.unk_00",
+    "current": "SlotsMinigame_Play_WinTextEffectSprite.frameCounter",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffectSprite.sprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinTextEffectSprite.minigameSprite",
+    "current": "SlotsMinigame_Play_WinTextEffectSprite.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RightIndicatorSprite.sprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RightIndicatorSprite.minigameSprite",
+    "current": "SlotsMinigame_Play_RightIndicatorSprite.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffectSprite.frameCounter": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusTextEffectSprite.unk_00",
+    "current": "SlotsMinigame_Play_BonusTextEffectSprite.frameCounter",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffectSprite.sprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusTextEffectSprite.minigameSprite",
+    "current": "SlotsMinigame_Play_BonusTextEffectSprite.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RemainingSpinsCounter.digitSprites": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RemainingSpinsCounter.spriteArray",
+    "current": "SlotsMinigame_Play_RemainingSpinsCounter.digitSprites",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutCounter.digitSprites": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusPayoutCounter.spriteArray",
+    "current": "SlotsMinigame_Play_BonusPayoutCounter.digitSprites",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplayContext.displayType": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7984.unk_00",
+    "current": "SlotsMinigame_Play_NumberDisplayContext.displayType",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplayContext.value": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7984.unk_04",
+    "current": "SlotsMinigame_Play_NumberDisplayContext.value",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplayContext.digitCount": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7984.unk_08",
+    "current": "SlotsMinigame_Play_NumberDisplayContext.digitCount",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplayContext.frameCounter": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7984.unk_0C",
+    "current": "SlotsMinigame_Play_NumberDisplayContext.frameCounter",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplayContext.spriteCount": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7984.unk_10",
+    "current": "SlotsMinigame_Play_NumberDisplayContext.spriteCount",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplayContext.overlayState": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7984.unk_14",
+    "current": "SlotsMinigame_Play_NumberDisplayContext.overlayState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplayContext.digitSprites": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7984.unk_18",
+    "current": "SlotsMinigame_Play_NumberDisplayContext.digitSprites",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumberContext.frameCounter": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7A00.unk_00",
+    "current": "SlotsMinigame_Play_BonusPayoutNumberContext.frameCounter",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumberContext.digitCount": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7A00.unk_04",
+    "current": "SlotsMinigame_Play_BonusPayoutNumberContext.digitCount",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumberContext.overlayState": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7A00.unk_08",
+    "current": "SlotsMinigame_Play_BonusPayoutNumberContext.overlayState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumberContext.digitSprites": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D7A00.unk_0C",
+    "current": "SlotsMinigame_Play_BonusPayoutNumberContext.digitSprites",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinLineAnimationState.animationState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_State.state",
+    "current": "SlotsMinigame_Play_WinLineAnimationState.animationState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinLineAnimationState.lineSprites": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_State.spriteArray",
+    "current": "SlotsMinigame_Play_WinLineAnimationState.lineSprites",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_SpriteResourceIndices.tileIndex": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D93D4.unk_00",
+    "current": "SlotsMinigame_SpriteResourceIndices.tileIndex",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D93D4.h",
+    "enabled": true
+  },
+  "SlotsMinigame_SpriteResourceIndices.paletteIndex": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D93D4.unk_04",
+    "current": "SlotsMinigame_SpriteResourceIndices.paletteIndex",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D93D4.h",
+    "enabled": true
+  },
+  "SlotsMinigame_SpriteResourceIndices.cellIndex": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D93D4.unk_08",
+    "current": "SlotsMinigame_SpriteResourceIndices.cellIndex",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D93D4.h",
+    "enabled": true
+  },
+  "SlotsMinigame_SpriteResourceIndices.animationIndex": {
+    "changeType": "rename",
+    "original": "UnkStruct_ov101_021D93D4.unk_0C",
+    "current": "SlotsMinigame_SpriteResourceIndices.animationIndex",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D93D4.h",
+    "enabled": true
+  },
+  "Overlay101State.inputSequenceVariant": {
+    "changeType": "rename",
+    "original": "Overlay101State.randOf6",
+    "current": "Overlay101State.inputSequenceVariant",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D13C8.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_InitReelSymbolAnimationManagers.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitReelSymbolAnimationManagers.param0",
+    "current": "SlotsMinigame_Play_InitReelSymbolAnimationManagers.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitCoinCounter.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitCoinCounter.param0",
+    "current": "SlotsMinigame_Play_InitCoinCounter.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitPayoutCounter.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitPayoutCounter.param0",
+    "current": "SlotsMinigame_Play_InitPayoutCounter.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitWinSymbolPopupManager.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitWinSymbolPopupManager.param0",
+    "current": "SlotsMinigame_Play_InitWinSymbolPopupManager.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitWinSymbolPopupManager.symbolVariant": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitWinSymbolPopupManager.param1",
+    "current": "SlotsMinigame_Play_InitWinSymbolPopupManager.symbolVariant",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_SetWinSymbolPopupState.winSymbolPopupManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetWinSymbolPopupState.param0",
+    "current": "SlotsMinigame_Play_SetWinSymbolPopupState.winSymbolPopupManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_SetWinSymbolPopupState.state": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetWinSymbolPopupState.param1",
+    "current": "SlotsMinigame_Play_SetWinSymbolPopupState.state",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_SetWinSymbolPopupVisible.winSymbolPopupManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetWinSymbolPopupVisible.param0",
+    "current": "SlotsMinigame_Play_SetWinSymbolPopupVisible.winSymbolPopupManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_SetWinSymbolPopupVisible.hidden": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetWinSymbolPopupVisible.param1",
+    "current": "SlotsMinigame_Play_SetWinSymbolPopupVisible.hidden",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_IsWinSymbolPopupDone.winSymbolPopupManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_IsWinSymbolPopupDone.param0",
+    "current": "SlotsMinigame_Play_IsWinSymbolPopupDone.winSymbolPopupManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitLeverManager.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitLeverManager.param0",
+    "current": "SlotsMinigame_Play_InitLeverManager.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitClefairyManager.clefairyVariant": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitClefairyManager.userInt",
+    "current": "SlotsMinigame_Play_InitClefairyManager.clefairyVariant",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_SetClefairyState.clefairyManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetClefairyState.param0",
+    "current": "SlotsMinigame_Play_SetClefairyState.clefairyManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_SetClefairyState.state": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetClefairyState.param1",
+    "current": "SlotsMinigame_Play_SetClefairyState.state",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_IsClefairyDone.clefairyManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_IsClefairyDone.param0",
+    "current": "SlotsMinigame_Play_IsClefairyDone.clefairyManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitCurtainManager.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitCurtainManager.param0",
+    "current": "SlotsMinigame_Play_InitCurtainManager.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_IsCurtainDone.curtainManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_IsCurtainDone.param0",
+    "current": "SlotsMinigame_Play_IsCurtainDone.curtainManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitLeftIndicatorManager.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitLeftIndicatorManager.param0",
+    "current": "SlotsMinigame_Play_InitLeftIndicatorManager.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitWinTextEffect.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitWinTextEffect.param0",
+    "current": "SlotsMinigame_Play_InitWinTextEffect.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitRightIndicatorManager.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitRightIndicatorManager.param0",
+    "current": "SlotsMinigame_Play_InitRightIndicatorManager.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitBonusTextEffect.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitBonusTextEffect.param0",
+    "current": "SlotsMinigame_Play_InitBonusTextEffect.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitRemainingSpinsCounter.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitRemainingSpinsCounter.param0",
+    "current": "SlotsMinigame_Play_InitRemainingSpinsCounter.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitBonusPayoutCounter.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitBonusPayoutCounter.param0",
+    "current": "SlotsMinigame_Play_InitBonusPayoutCounter.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitNumberDisplay.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitNumberDisplay.param0",
+    "current": "SlotsMinigame_Play_InitNumberDisplay.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitNumberDisplay.displayType": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitNumberDisplay.param1",
+    "current": "SlotsMinigame_Play_InitNumberDisplay.displayType",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitBonusPayoutNumber.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitBonusPayoutNumber.param0",
+    "current": "SlotsMinigame_Play_InitBonusPayoutNumber.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_InitBonusPayoutNumber.value": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitBonusPayoutNumber.param1",
+    "current": "SlotsMinigame_Play_InitBonusPayoutNumber.value",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D59AC.c"
+  },
+  "SlotsMinigame_Play_ReelSymbol_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_ReelSymbol_Init.param0",
+    "current": "SlotsMinigame_Play_ReelSymbol_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_ReelSymbol_Init.param1",
+    "current": "SlotsMinigame_Play_ReelSymbol_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_ReelSymbol_Exit.param0",
+    "current": "SlotsMinigame_Play_ReelSymbol_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_ReelSymbol_Exit.param1",
+    "current": "SlotsMinigame_Play_ReelSymbol_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_ReelSymbol_Tick.param0",
+    "current": "SlotsMinigame_Play_ReelSymbol_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ReelSymbol_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_ReelSymbol_Tick.param1",
+    "current": "SlotsMinigame_Play_ReelSymbol_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CoinCounterDigit_Init.param0",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CoinCounterDigit_Init.param1",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CoinCounterDigit_Exit.unusedAnimationManager",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CoinCounterDigit_Exit.pointerToObjectWithSprite0C",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CoinCounterDigit_Tick.unknownSpriteDataObject",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_DummyRender.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CoinCounterDigit_DummyRender.param0",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_DummyRender.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_CoinCounterDigit_DummyRender.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CoinCounterDigit_DummyRender.param1",
+    "current": "SlotsMinigame_Play_CoinCounterDigit_DummyRender.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_PayoutCounterDigit_Init.param0",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_PayoutCounterDigit_Init.param1",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_PayoutCounterDigit_Exit.param0",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_PayoutCounterDigit_Exit.param1",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_PayoutCounterDigit_Tick.param0",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_PayoutCounterDigit_Tick.param1",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_DummyRender.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_PayoutCounterDigit_DummyRender.param0",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_DummyRender.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PayoutCounterDigit_DummyRender.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_PayoutCounterDigit_DummyRender.param1",
+    "current": "SlotsMinigame_Play_PayoutCounterDigit_DummyRender.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Init.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Init.param1",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Exit.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Exit.param1",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Tick.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Tick.param1",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_DummyRender.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_DummyRender.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_DummyRender.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_DummyRender.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_DummyRender.param1",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_DummyRender.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_LoadResources.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_LoadResources.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_LoadResources.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_WaitForVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_WaitForVBlank.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_WaitForVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_CreateSpriteAndFinish.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_CreateSpriteAndFinish.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_CreateSpriteAndFinish.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_NoOp.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_NoOp.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_NoOp.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginRise.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginRise.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginRise.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Rise.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Rise.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Rise.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_WaitAfterRise.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_WaitAfterRise.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_WaitAfterRise.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginIdleAnimation.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginIdleAnimation.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginIdleAnimation.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_WaitAfterIdleAnimation.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_WaitAfterIdleAnimation.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_WaitAfterIdleAnimation.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginBounce.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginBounce.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginBounce.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Bounce.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Bounce.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Bounce.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginDescend.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginDescend.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginDescend.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Descend.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Descend.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Descend.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginShake.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginShake.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginShake.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_Shake.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Shake.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_Shake.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_BeginSettle.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginSettle.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_BeginSettle.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics.symbolVariant": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics.param1",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics.symbolVariant",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_FreeGraphics.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_FreeGraphics.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_FreeGraphics.overlayState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_OnVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_OnVBlank.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_OnVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_OnVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_OnVBlank.param1",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_OnVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank.param1",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.param0",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.overlayState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.sprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.param1",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.sprite",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.position": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.param2",
+    "current": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.position",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Init.param0",
+    "current": "SlotsMinigame_Play_Lever_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Init.param1",
+    "current": "SlotsMinigame_Play_Lever_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Exit.param0",
+    "current": "SlotsMinigame_Play_Lever_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Exit.param1",
+    "current": "SlotsMinigame_Play_Lever_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Tick.param0",
+    "current": "SlotsMinigame_Play_Lever_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Tick.param1",
+    "current": "SlotsMinigame_Play_Lever_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_DummyRender.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_DummyRender.param0",
+    "current": "SlotsMinigame_Play_Lever_DummyRender.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_DummyRender.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_DummyRender.param1",
+    "current": "SlotsMinigame_Play_Lever_DummyRender.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_OnVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_OnVBlank.param0",
+    "current": "SlotsMinigame_Play_Lever_OnVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_OnVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_OnVBlank.param1",
+    "current": "SlotsMinigame_Play_Lever_OnVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_AfterVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_AfterVBlank.param0",
+    "current": "SlotsMinigame_Play_Lever_AfterVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_AfterVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_AfterVBlank.param1",
+    "current": "SlotsMinigame_Play_Lever_AfterVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Lever_LoadGraphics.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_LoadGraphics.param0",
+    "current": "SlotsMinigame_Play_Lever_LoadGraphics.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_OnVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_OnVBlank.param0",
+    "current": "SlotsMinigame_Play_Clefairy_OnVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_OnVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_OnVBlank.param1",
+    "current": "SlotsMinigame_Play_Clefairy_OnVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_AfterVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_AfterVBlank.param0",
+    "current": "SlotsMinigame_Play_Clefairy_AfterVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_AfterVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_AfterVBlank.param1",
+    "current": "SlotsMinigame_Play_Clefairy_AfterVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_LoadGraphics.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_LoadGraphics.param0",
+    "current": "SlotsMinigame_Play_Clefairy_LoadGraphics.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_Init.param0",
+    "current": "SlotsMinigame_Play_Clefairy_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_Init.param1",
+    "current": "SlotsMinigame_Play_Clefairy_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_Exit.param0",
+    "current": "SlotsMinigame_Play_Clefairy_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_Exit.param1",
+    "current": "SlotsMinigame_Play_Clefairy_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_Tick.param0",
+    "current": "SlotsMinigame_Play_Clefairy_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_Tick.param1",
+    "current": "SlotsMinigame_Play_Clefairy_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_DummyRender.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_DummyRender.param0",
+    "current": "SlotsMinigame_Play_Clefairy_DummyRender.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_DummyRender.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_DummyRender.param1",
+    "current": "SlotsMinigame_Play_Clefairy_DummyRender.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_CreateSprite.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_CreateSprite.param0",
+    "current": "SlotsMinigame_Play_Clefairy_CreateSprite.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_NoOp.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_NoOp.param0",
+    "current": "SlotsMinigame_Play_Clefairy_NoOp.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_BeginGrow.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_BeginGrow.param0",
+    "current": "SlotsMinigame_Play_Clefairy_BeginGrow.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Grow.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_Grow.param0",
+    "current": "SlotsMinigame_Play_Clefairy_Grow.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_WaitAfterGrow.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_WaitAfterGrow.param0",
+    "current": "SlotsMinigame_Play_Clefairy_WaitAfterGrow.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_BeginShrink.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_BeginShrink.param0",
+    "current": "SlotsMinigame_Play_Clefairy_BeginShrink.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_Shrink.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_Shrink.param0",
+    "current": "SlotsMinigame_Play_Clefairy_Shrink.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Clefairy_BeginIdle.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Clefairy_BeginIdle.param0",
+    "current": "SlotsMinigame_Play_Clefairy_BeginIdle.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_OnVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_OnVBlank.param0",
+    "current": "SlotsMinigame_Play_Curtain_OnVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_OnVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_OnVBlank.param1",
+    "current": "SlotsMinigame_Play_Curtain_OnVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_AfterVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_AfterVBlank.param0",
+    "current": "SlotsMinigame_Play_Curtain_AfterVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_AfterVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_AfterVBlank.param1",
+    "current": "SlotsMinigame_Play_Curtain_AfterVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_LoadGraphics.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_LoadGraphics.param0",
+    "current": "SlotsMinigame_Play_Curtain_LoadGraphics.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Init.param0",
+    "current": "SlotsMinigame_Play_Curtain_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Init.param1",
+    "current": "SlotsMinigame_Play_Curtain_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Exit.param0",
+    "current": "SlotsMinigame_Play_Curtain_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Exit.param1",
+    "current": "SlotsMinigame_Play_Curtain_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_MoveSprite.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.param0",
+    "current": "SlotsMinigame_Play_Curtain_MoveSprite.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_MoveSprite.anchorX": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.param1",
+    "current": "SlotsMinigame_Play_Curtain_MoveSprite.anchorX",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_MoveSprite.anchorY": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.param2",
+    "current": "SlotsMinigame_Play_Curtain_MoveSprite.anchorY",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_MoveSprite.deltaX": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.param3",
+    "current": "SlotsMinigame_Play_Curtain_MoveSprite.deltaX",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_MoveSprite.deltaY": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.param4",
+    "current": "SlotsMinigame_Play_Curtain_MoveSprite.deltaY",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_MoveSprite.sprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.param5",
+    "current": "SlotsMinigame_Play_Curtain_MoveSprite.sprite",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_MoveSprite.mirror": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.param6",
+    "current": "SlotsMinigame_Play_Curtain_MoveSprite.mirror",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Tick.param0",
+    "current": "SlotsMinigame_Play_Curtain_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Tick.param1",
+    "current": "SlotsMinigame_Play_Curtain_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_DummyRender.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_DummyRender.param0",
+    "current": "SlotsMinigame_Play_Curtain_DummyRender.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_Curtain_DummyRender.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_DummyRender.param1",
+    "current": "SlotsMinigame_Play_Curtain_DummyRender.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeftIndicator_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeftIndicator_Init.param0",
+    "current": "SlotsMinigame_Play_LeftIndicator_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeftIndicator_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeftIndicator_Init.param1",
+    "current": "SlotsMinigame_Play_LeftIndicator_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeftIndicator_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeftIndicator_Exit.param0",
+    "current": "SlotsMinigame_Play_LeftIndicator_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeftIndicator_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeftIndicator_Exit.param1",
+    "current": "SlotsMinigame_Play_LeftIndicator_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeftIndicator_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeftIndicator_Tick.param0",
+    "current": "SlotsMinigame_Play_LeftIndicator_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_LeftIndicator_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeftIndicator_Tick.param1",
+    "current": "SlotsMinigame_Play_LeftIndicator_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffect_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinTextEffect_Init.param0",
+    "current": "SlotsMinigame_Play_WinTextEffect_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffect_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinTextEffect_Init.param1",
+    "current": "SlotsMinigame_Play_WinTextEffect_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffect_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinTextEffect_Exit.param0",
+    "current": "SlotsMinigame_Play_WinTextEffect_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffect_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinTextEffect_Exit.param1",
+    "current": "SlotsMinigame_Play_WinTextEffect_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffect_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinTextEffect_Tick.param0",
+    "current": "SlotsMinigame_Play_WinTextEffect_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinTextEffect_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinTextEffect_Tick.param1",
+    "current": "SlotsMinigame_Play_WinTextEffect_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RightIndicator_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RightIndicator_Init.param1",
+    "current": "SlotsMinigame_Play_RightIndicator_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RightIndicator_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RightIndicator_Exit.param0",
+    "current": "SlotsMinigame_Play_RightIndicator_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RightIndicator_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RightIndicator_Exit.param1",
+    "current": "SlotsMinigame_Play_RightIndicator_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RightIndicator_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RightIndicator_Tick.param0",
+    "current": "SlotsMinigame_Play_RightIndicator_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RightIndicator_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RightIndicator_Tick.param1",
+    "current": "SlotsMinigame_Play_RightIndicator_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffect_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusTextEffect_Init.param0",
+    "current": "SlotsMinigame_Play_BonusTextEffect_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffect_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusTextEffect_Init.param1",
+    "current": "SlotsMinigame_Play_BonusTextEffect_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffect_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusTextEffect_Exit.param0",
+    "current": "SlotsMinigame_Play_BonusTextEffect_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffect_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusTextEffect_Exit.param1",
+    "current": "SlotsMinigame_Play_BonusTextEffect_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffect_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusTextEffect_Tick.param0",
+    "current": "SlotsMinigame_Play_BonusTextEffect_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusTextEffect_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusTextEffect_Tick.param1",
+    "current": "SlotsMinigame_Play_BonusTextEffect_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RemainingSpinsCounter_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RemainingSpinsCounter_Init.param0",
+    "current": "SlotsMinigame_Play_RemainingSpinsCounter_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RemainingSpinsCounter_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RemainingSpinsCounter_Init.param1",
+    "current": "SlotsMinigame_Play_RemainingSpinsCounter_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RemainingSpinsCounter_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RemainingSpinsCounter_Exit.param0",
+    "current": "SlotsMinigame_Play_RemainingSpinsCounter_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RemainingSpinsCounter_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RemainingSpinsCounter_Exit.param1",
+    "current": "SlotsMinigame_Play_RemainingSpinsCounter_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RemainingSpinsCounter_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RemainingSpinsCounter_Tick.param0",
+    "current": "SlotsMinigame_Play_RemainingSpinsCounter_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_RemainingSpinsCounter_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_RemainingSpinsCounter_Tick.param1",
+    "current": "SlotsMinigame_Play_RemainingSpinsCounter_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutCounter_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusPayoutCounter_Init.param0",
+    "current": "SlotsMinigame_Play_BonusPayoutCounter_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutCounter_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusPayoutCounter_Init.param1",
+    "current": "SlotsMinigame_Play_BonusPayoutCounter_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutCounter_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusPayoutCounter_Exit.param0",
+    "current": "SlotsMinigame_Play_BonusPayoutCounter_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutCounter_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusPayoutCounter_Exit.param1",
+    "current": "SlotsMinigame_Play_BonusPayoutCounter_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutCounter_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusPayoutCounter_Tick.param0",
+    "current": "SlotsMinigame_Play_BonusPayoutCounter_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutCounter_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusPayoutCounter_Tick.param1",
+    "current": "SlotsMinigame_Play_BonusPayoutCounter_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplay_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_NumberDisplay_Init.param0",
+    "current": "SlotsMinigame_Play_NumberDisplay_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplay_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_NumberDisplay_Init.param1",
+    "current": "SlotsMinigame_Play_NumberDisplay_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplay_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_NumberDisplay_Exit.param0",
+    "current": "SlotsMinigame_Play_NumberDisplay_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplay_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_NumberDisplay_Exit.param1",
+    "current": "SlotsMinigame_Play_NumberDisplay_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplay_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_NumberDisplay_Tick.param0",
+    "current": "SlotsMinigame_Play_NumberDisplay_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_NumberDisplay_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_NumberDisplay_Tick.param1",
+    "current": "SlotsMinigame_Play_NumberDisplay_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumber_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusPayoutNumber_Init.param1",
+    "current": "SlotsMinigame_Play_BonusPayoutNumber_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumber_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusPayoutNumber_Exit.param1",
+    "current": "SlotsMinigame_Play_BonusPayoutNumber_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BonusPayoutNumber_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_BonusPayoutNumber_Tick.param1",
+    "current": "SlotsMinigame_Play_BonusPayoutNumber_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinLineAnimation_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinLineAnimation_Init.param0",
+    "current": "SlotsMinigame_Play_WinLineAnimation_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinLineAnimation_Init.playState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinLineAnimation_Init.param1",
+    "current": "SlotsMinigame_Play_WinLineAnimation_Init.playState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinLineAnimation_Exit.playState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinLineAnimation_Exit.playStatePointer",
+    "current": "SlotsMinigame_Play_WinLineAnimation_Exit.playState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinLineAnimation_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinLineAnimation_Tick.param0",
+    "current": "SlotsMinigame_Play_WinLineAnimation_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_WinLineAnimation_Tick.playState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinLineAnimation_Tick.param1",
+    "current": "SlotsMinigame_Play_WinLineAnimation_Tick.playState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_OnVBlankTaskCallback.playState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_OnVBlankTaskCallback.param1",
+    "current": "SlotsMinigame_Play_OnVBlankTaskCallback.playState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_AfterVBlankTaskCallback.playState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_AfterVBlankTaskCallback.param1",
+    "current": "SlotsMinigame_Play_AfterVBlankTaskCallback.playState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_InitVBlankCallbacks.playState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitVBlankCallbacks.param0",
+    "current": "SlotsMinigame_Play_InitVBlankCallbacks.playState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "ov101_021D1A28.overlayState": {
+    "changeType": "rename",
+    "original": "ov101_021D1A28.param0",
+    "current": "ov101_021D1A28.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D1A28.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D1A28.c"
+  },
+  "ov101_021D1A4C.overlayState": {
+    "changeType": "rename",
+    "original": "ov101_021D1A4C.param0",
+    "current": "ov101_021D1A4C.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D1A28.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D1A28.c"
+  },
+  "ov101_021D1AAC.overlayState": {
+    "changeType": "rename",
+    "original": "ov101_021D1AAC.param0",
+    "current": "ov101_021D1AAC.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D1A28.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D1A28.c"
+  },
+  "SlotsMinigame_GetReelSymbolAtOffset.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_GetReelSymbolAtOffset.param0",
+    "current": "SlotsMinigame_GetReelSymbolAtOffset.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D1A28.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D1A28.c"
+  },
+  "SlotsMinigame_GetReelSymbolAtOffset.reelIndex": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_GetReelSymbolAtOffset.param1",
+    "current": "SlotsMinigame_GetReelSymbolAtOffset.reelIndex",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D1A28.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D1A28.c"
+  },
+  "SlotsMinigame_GetReelSymbolAtOffset.offset": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_GetReelSymbolAtOffset.param2",
+    "current": "SlotsMinigame_GetReelSymbolAtOffset.offset",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D1A28.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D1A28.c"
+  },
+  "SlotsMinigame_GetVisibleReelSymbol.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_GetVisibleReelSymbol.param0",
+    "current": "SlotsMinigame_GetVisibleReelSymbol.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D1A28.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D1A28.c"
+  },
+  "SlotsMinigame_GetVisibleReelSymbol.reelIndex": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_GetVisibleReelSymbol.param1",
+    "current": "SlotsMinigame_GetVisibleReelSymbol.reelIndex",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D1A28.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D1A28.c"
+  },
+  "SlotsMinigame_GetVisibleReelSymbol.offset": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_GetVisibleReelSymbol.param2",
+    "current": "SlotsMinigame_GetVisibleReelSymbol.offset",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D1A28.h",
+    "enabled": true,
+    "definedIn": "src/overlay101/ov101_021D1A28.c"
   }
 }

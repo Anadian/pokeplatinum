@@ -42,7 +42,6 @@
 #include "sys_task_manager.h"
 #include "system.h"
 
-
 #include "cno_debug.h"
 
 typedef struct {
@@ -205,28 +204,28 @@ static int (*const Unk_ov101_021D8838[64])(Overlay101State *);
 static int (*const Unk_ov101_021D86C4[5])(UnkStruct_ov101_021D2D88 *, Overlay101State *);
 static int (*const *const SlotsMinigame_PointerToPointerToAnimationFunction[13])(Overlay101_AnimationManager *);
 
-void ov101_021D1A28(Overlay101State *param0)
+void ov101_021D1A28(Overlay101State *overlayState)
 {
-	LOG("%s/StartReelAnimation?: %u", __func__, param0);
-    ov101_021D1A68(param0);
-    SlotsMinigame_InitReelTasks(param0);
-    SlotsMinigame_PlayTask_StartTask(param0);
-    SlotsMinigame_InitAnimationManagerTask(param0);
-    ov101_021D4D38(param0);
+    LOG("%s/StartReelAnimation?: %u", __func__, overlayState);
+    ov101_021D1A68(overlayState);
+    SlotsMinigame_InitReelTasks(overlayState);
+    SlotsMinigame_PlayTask_StartTask(overlayState);
+    SlotsMinigame_InitAnimationManagerTask(overlayState);
+    ov101_021D4D38(overlayState);
 }
 
-void ov101_021D1A4C(Overlay101State *param0)
+void ov101_021D1A4C(Overlay101State *overlayState)
 {
-	LOG("%s/FinishReelAnimation?: %u", __func__, param0);
-    SlotsMinigame_DoneReelTasks(param0);
-    SlotsMinigame_PlayTask_DoneTask(param0);
-    SlotsMinigame_DoneAnimationManagerTask(param0);
-    ov101_021D4EA4(param0);
+    LOG("%s/FinishReelAnimation?: %u", __func__, overlayState);
+    SlotsMinigame_DoneReelTasks(overlayState);
+    SlotsMinigame_PlayTask_DoneTask(overlayState);
+    SlotsMinigame_DoneAnimationManagerTask(overlayState);
+    ov101_021D4EA4(overlayState);
 }
 
 static void ov101_021D1A68(Overlay101State *param0)
 {
-	LOG("%s/LCRNGOffset?: %u", __func__, param0);
+    LOG("%s/LCRNGOffset?: %u", __func__, param0);
     int v0, v1;
     fx32 v2;
 
@@ -238,27 +237,27 @@ static void ov101_021D1A68(Overlay101State *param0)
     }
 }
 
-int ov101_021D1AAC(Overlay101State *param0)
+int ov101_021D1AAC(Overlay101State *overlayState)
 {
-	LOG("%s/ReelSpinMain?: %u", __func__, param0);
+    LOG("%s/ReelSpinMain?: %u", __func__, overlayState);
     int v0;
 
     do {
-        v0 = Unk_ov101_021D8838[param0->state](param0);
+        v0 = Unk_ov101_021D8838[overlayState->state](overlayState);
     } while (v0 == 1);
 
     if (v0 == 2) {
-		RET_LOG1(1);
+        RET_LOG1(1);
         return 1;
     }
 
-	RET_LOG1(0);
+    RET_LOG1(0);
     return 0;
 }
 
 static int ov101_021D1AD0(Overlay101State *param0)
 {
-	LOG("%s/ReelState?: %u", __func__, param0);
+    LOG("%s/ReelState?: %u", __func__, param0);
     param0->currentPayout = 0;
     param0->unused_68 = 0;
     param0->reelSpeed = (FX32_ONE * 16);
@@ -283,13 +282,13 @@ static int ov101_021D1AD0(Overlay101State *param0)
         param0->nextState = 1;
     }
 
-	RET_LOG1(1);
+    RET_LOG1(1);
     return 1;
 }
 
 static int ov101_021D1B40(Overlay101State *param0)
 {
-	LOG("%s/Input received %u", __func__, param0);
+    LOG("%s/Input received %u", __func__, param0);
     if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_START) != 0) {
         ov101_021D5244(param0);
         param0->state = 63;
@@ -2747,100 +2746,100 @@ static fx32 ov101_021D4024(Overlay101State *param0, SlotsMinigame_ReelIndex para
 
 static u32 SlotsMinigame_RandMod100(Overlay101State *param0)
 {
-	REC_LOG1(param0);
+    REC_LOG1(param0);
     u32 v0 = ((u32)LCRNG_Next()) % 100;
-	RET_LOG1(v0);
+    RET_LOG1(v0);
     return v0;
 }
 
-static int SlotsMinigame_UnderflowRandByWeight(u32 weight, u32 *randPointer) //Some sort of countdown function maybe?
+static int SlotsMinigame_UnderflowRandByWeight(u32 weight, u32 *randPointer) // Some sort of countdown function maybe?
 {
-	REC_LOG2(weight,*randPointer);
+    REC_LOG2(weight, *randPointer);
     u32 v0 = *randPointer;
 
-    (*randPointer) -= weight; //Subtract weight from value stored at Param1
+    (*randPointer) -= weight; // Subtract weight from value stored at Param1
 
-    if ((int)(*randPointer) < 0) { //Underflow check?
+    if ((int)(*randPointer) < 0) { // Underflow check?
         (*randPointer) = 0; // Set value at randPointer to 0 if an underflow occurred.
     }
 
-    if (v0 < weight) { //If original value is less than decrease magnitude, return 1.
-		RET_LOG1(1);
+    if (v0 < weight) { // If original value is less than decrease magnitude, return 1.
+        RET_LOG1(1);
         return 1;
     }
-	RET_LOG1(0);
-    return 0; //Else, return 0?
+    RET_LOG1(0);
+    return 0; // Else, return 0?
 }
 
 static int SlotsMinigame_IsVariantChanceHit(Overlay101State *param0)
 {
-	REC_LOG1(param0);
+    REC_LOG1(param0);
     u32 v0 = SlotsMinigame_RandMod100(param0);
     u32 v1 = sSlotsMinigame_VariantChanceThresholds[param0->slotMachineVariant];
 
     if (v1 > v0) {
-		RET_LOG1(1);
+        RET_LOG1(1);
         return 1;
     }
 
-	RET_LOG1(0);
+    RET_LOG1(0);
     return 0;
 }
 
 static int SlotsMinigame_SelectSymbolFlagsFromLCRNG(Overlay101State *overlayState)
 {
-	REC_LOG1(overlayState);
+    REC_LOG1(overlayState);
     overlayState->symbolSelectionFlags = 0;
 
     if (SlotsMinigame_IsVariantChanceHit(overlayState) == 1) {
-        u32 rand_u32 = SlotsMinigame_RandMod100(overlayState); //Decreased by the weights in sSlotsMinigame_SymbolFlagPairs
+        u32 rand_u32 = SlotsMinigame_RandMod100(overlayState); // Decreased by the weights in sSlotsMinigame_SymbolFlagPairs
         const Struct_u16x2x4 *v1 = &sSlotsMinigame_SymbolFlagPairs[overlayState->slotMachineVariant];
 
         overlayState->symbolFlagRollCount++;
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->unk_00.unk_00, &rand_u32)) {
-            overlayState->symbolSelectionFlags |= (1 << 3); //Set bit 3
+            overlayState->symbolSelectionFlags |= (1 << 3); // Set bit 3
             overlayState->symbolFlagBit3Count++;
             return 1;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->unk_00.unk_02, &rand_u32)) {
-            overlayState->symbolSelectionFlags |= (1 << 2); //Set bit 2
+            overlayState->symbolSelectionFlags |= (1 << 2); // Set bit 2
             overlayState->symbolFlagBit2Count++;
             return 1;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->unk_04.unk_00, &rand_u32)) {
-            overlayState->symbolSelectionFlags |= (1 << 7); //Set bit 7
+            overlayState->symbolSelectionFlags |= (1 << 7); // Set bit 7
             overlayState->symbolFlagBit7Count++;
             return 1;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->unk_04.unk_02, &rand_u32)) {
-            overlayState->symbolSelectionFlags |= (1 << 6); //Set bit 6
+            overlayState->symbolSelectionFlags |= (1 << 6); // Set bit 6
             overlayState->symbolFlagBit6Count++;
             return 1;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->unk_08.unk_00, &rand_u32)) {
-            overlayState->symbolSelectionFlags |= (1 << 5); //Set bit 5
+            overlayState->symbolSelectionFlags |= (1 << 5); // Set bit 5
             overlayState->symbolFlagBit5Count++;
             return 1;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->unk_08.unk_02, &rand_u32)) {
-            overlayState->symbolSelectionFlags |= (1 << 4); //Set bit 4
+            overlayState->symbolSelectionFlags |= (1 << 4); // Set bit 4
             overlayState->symbolFlagBit4Count++;
             return 1;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->unk_0C.unk_00, &rand_u32)) {
-            overlayState->symbolSelectionFlags |= (1 << 1); //Set bit 1
+            overlayState->symbolSelectionFlags |= (1 << 1); // Set bit 1
             overlayState->symbolFlagBit1Count++;
             return 1;
         }
 
-        overlayState->symbolSelectionFlags |= (1 << 0); //Set bit 0
+        overlayState->symbolSelectionFlags |= (1 << 0); // Set bit 0
         overlayState->symbolFlagBit0Count++;
 
         return 1;
@@ -3081,19 +3080,19 @@ static SlotsMinigame_RandUnderflowedByWeight SlotsMinigame_SelectProbabilityOutc
 
 static void Overlay101State_SetNextRandOf6(Overlay101State *overlayState)
 {
-    overlayState->randOf6 = LCRNG_Next() % 6;
+    overlayState->inputSequenceVariant = LCRNG_Next() % 6;
 }
 
 static void SlotsMinigame_PlayTask_StartTask(Overlay101State *overlayState)
 {
-	REC_LOG1(overlayState);
+    REC_LOG1(overlayState);
     SlotsMinigame_Play_TaskArgs *v0 = &overlayState->playTaskArgs;
 
     v0->state = 0;
     v0->payoutCollected = 0;
     v0->overlayState = overlayState;
     v0->task = SysTask_Start(SlotsMinigame_Play_TaskCallback, v0, 138);
-	RET_LOG0();
+    RET_LOG0();
 }
 
 static void SlotsMinigame_PlayTask_DoneTask(Overlay101State *param0)
@@ -3211,70 +3210,70 @@ static void SlotsMinigame_PlayTask_InitAnimationManagers(SlotsMinigame_Play_Task
 
 static void SlotsMinigame_InitAnimationManagerTask(Overlay101State *param0)
 {
-	REC_LOG1(param0);
+    REC_LOG1(param0);
     Overlay101_AnimationManager *v0 = &param0->animationManager;
 
     v0->animationState = 0;
     v0->step = 0;
     v0->overlayState = param0;
     v0->task = SysTask_Start(ov101_021D4824, v0, 132);
-	RET_LOG0();
+    RET_LOG0();
 }
 
 static void SlotsMinigame_DoneAnimationManagerTask(Overlay101State *param0)
 {
-	REC_LOG1(param0);
+    REC_LOG1(param0);
     Overlay101_AnimationManager *v0 = &param0->animationManager;
     SysTask_Done(v0->task);
-	RET_LOG0();
+    RET_LOG0();
 }
 
 static void SlotsMinigame_SetAnimationState(Overlay101State *param0, u32 param1)
 {
-	REC_LOG2(param0,param1);
+    REC_LOG2(param0, param1);
     Overlay101_AnimationManager *v0 = &param0->animationManager;
 
     v0->animationState = param1;
     v0->step = 0;
     v0->done = 0;
     v0->frameCounter = 0;
-	RET_LOG0();
+    RET_LOG0();
 }
 
 static int SlotsMinigame_IsAnimationDone(Overlay101State *param0)
 {
-	REC_LOG1(param0);
+    REC_LOG1(param0);
     Overlay101_AnimationManager *v0 = &param0->animationManager;
-	RET_LOG1(v0->done);
+    RET_LOG1(v0->done);
     return v0->done;
 }
 
 static void SlotsMinigame_InitBonusDisplays(Overlay101State *param0)
 {
-	REC_LOG1(param0);
+    REC_LOG1(param0);
     param0->animationManager.hideDisplays = 0;
     param0->animationManager.leftIndicatorManager = SlotsMinigame_Play_InitLeftIndicatorManager(param0);
     param0->animationManager.rightIndicatorManager = SlotsMinigame_Play_InitRightIndicatorManager(param0);
     param0->animationManager.remainingSpinsCounter = SlotsMinigame_Play_InitRemainingSpinsCounter(param0);
     param0->animationManager.bonusPayoutCounter = SlotsMinigame_Play_InitBonusPayoutCounter(param0);
-	RET_LOG0();
+    RET_LOG0();
 }
 
 static void SlotsMinigame_FinishBonusDisplays(Overlay101State *param0)
 {
-	REC_LOG1(param0);
+    REC_LOG1(param0);
     param0->animationManager.hideDisplays = 1;
 
     OverworldAnimManager_Finish(param0->animationManager.leftIndicatorManager);
     OverworldAnimManager_Finish(param0->animationManager.rightIndicatorManager);
     OverworldAnimManager_Finish(param0->animationManager.remainingSpinsCounter);
     OverworldAnimManager_Finish(param0->animationManager.bonusPayoutCounter);
-	RET_LOG0();
+    RET_LOG0();
 }
 
 static void ov101_021D4824(SysTask *param0, void *param1)
 {
-	REC_LOG2(param0,param1);
+    REC_LOG2(param0, param1);
     int v0;
     Overlay101_AnimationManager *v1 = param1;
 
@@ -3284,22 +3283,22 @@ static void ov101_021D4824(SysTask *param0, void *param1)
         v2 = SlotsMinigame_PointerToPointerToAnimationFunction[v1->animationState];
         v0 = v2[v1->step](v1);
     } while (v0 == 1);
-	RET_LOG0();
+    RET_LOG0();
 }
 
 static int ov101_021D4844(Overlay101_AnimationManager *param0)
 {
-	REC_LOG1(param0);
+    REC_LOG1(param0);
     param0->winSymbolPopupManager = SlotsMinigame_Play_InitWinSymbolPopupManager(param0->overlayState, param0->symbolVariant);
     param0->step++;
 
-	RET_LOG1(0);
+    RET_LOG1(0);
     return 0;
 }
 
 static int ov101_021D485C(Overlay101_AnimationManager *param0)
 {
-	REC_LOG1(param0);
+    REC_LOG1(param0);
     if (SlotsMinigame_Play_IsWinSymbolPopupDone(param0->winSymbolPopupManager) == 0) {
         return 0;
     }
@@ -3307,13 +3306,13 @@ static int ov101_021D485C(Overlay101_AnimationManager *param0)
     SlotsMinigame_Play_SetWinSymbolPopupState(param0->winSymbolPopupManager, SLOTSMINIGAME_WIN_SYMBOL_POPUP_STATE_01);
     param0->step++;
 
-	RET_LOG1(0);
+    RET_LOG1(0);
     return 0;
 }
 
 static int ov101_021D4880(Overlay101_AnimationManager *param0)
 {
-	REC_LOG1(param0);
+    REC_LOG1(param0);
     if (SlotsMinigame_Play_IsWinSymbolPopupDone(param0->winSymbolPopupManager) == 0) {
         return 0;
     }
@@ -3322,14 +3321,14 @@ static int ov101_021D4880(Overlay101_AnimationManager *param0)
     param0->done = 1;
     param0->step++;
 
-	RET_LOG1(0);
+    RET_LOG1(0);
     return 0;
 }
 
 static int ov101_021D48A8(Overlay101_AnimationManager *param0)
 {
-	REC_LOG1(param0);
-	RET_LOG1(0);
+    REC_LOG1(param0);
+    RET_LOG1(0);
     return 0;
 }
 
@@ -3511,7 +3510,7 @@ static int (*const Unk_ov101_021D86A0[])(Overlay101_AnimationManager *) = {
 
 static int ov101_021D4A8C(Overlay101_AnimationManager *param0)
 {
-    const UnkStruct_ov101_021D87A8 *v0 = &Unk_ov101_021D87A8[param0->overlayState->randOf6];
+    const UnkStruct_ov101_021D87A8 *v0 = &Unk_ov101_021D87A8[param0->overlayState->inputSequenceVariant];
 
     param0->step++;
     param0->inputIndex = 0;
@@ -3532,7 +3531,7 @@ static int ov101_021D4AB8(Overlay101_AnimationManager *param0)
     }
 
     if ((param0->inputIndex < 2) && (param0->inputIndex != v1)) {
-        const UnkStruct_ov101_021D87A8 *v2 = &Unk_ov101_021D87A8[param0->overlayState->randOf6];
+        const UnkStruct_ov101_021D87A8 *v2 = &Unk_ov101_021D87A8[param0->overlayState->inputSequenceVariant];
 
         param0->inputIndex = v1;
         SlotsMinigame_Play_SetClefairyState(param0->clefairyManager, v2->unk_0C[param0->inputIndex]);
@@ -3856,7 +3855,7 @@ static void ov101_021D4F18(const u16 *param0, const u16 *param1, u16 param2, u16
 
 static void ov101_021D4F40(Overlay101State *param0, u32 param1, int param2, u16 *param3)
 {
-	LOG("%s/LoadPalette?", __func__);
+    LOG("%s/LoadPalette?", __func__);
     Bg_LoadPalette(param1, param3, PALETTE_SIZE_BYTES, PLTT_OFFSET(param2));
 }
 
@@ -3870,7 +3869,7 @@ static int Unk_ov101_021D9E60[SLOTSMINIGAME_PAYLINE_05] = {
 
 static void ov101_021D4F58(Overlay101State *param0, SlotsMinigame_Payline param1)
 {
-	LOG("%s/PaletteData?");
+    LOG("%s/PaletteData?");
     SlotsMinigame_RawPalletData *v0 = &param0->rawPaletteData;
     int v1 = Unk_ov101_021D9E60[param1];
 
@@ -3903,7 +3902,7 @@ static void ov101_021D4FB8(Overlay101State *param0, SlotsMinigame_Payline param1
 
 static void ov101_021D4FF8(Overlay101State *param0)
 {
-	LOG("%s/PayoutLoop");
+    LOG("%s/PayoutLoop");
     int v0 = SLOTSMINIGAME_PAYLINE_00;
 
     do {
@@ -4076,7 +4075,7 @@ static void ov101_021D5200(Overlay101State *param0)
 
 static void ov101_021D5244(Overlay101State *param0)
 {
-	LOG("%s/ExitOnStartPressed", __func__);
+    LOG("%s/ExitOnStartPressed", __func__);
     if (param0->playTaskArgs.overworldAnimationManager1 != NULL) {
         OverworldAnimManager_Finish(param0->playTaskArgs.overworldAnimationManager1);
         param0->playTaskArgs.overworldAnimationManager1 = NULL;
@@ -4406,26 +4405,26 @@ static void ov101_021D54EC(SysTask *param0, void *param1)
     }
 }
 
-SlotsMinigame_ReelSymbol SlotsMinigame_GetReelSymbolAtOffset(Overlay101State *param0, SlotsMinigame_ReelIndex param1, int param2)
+SlotsMinigame_ReelSymbol SlotsMinigame_GetReelSymbolAtOffset(Overlay101State *overlayState, SlotsMinigame_ReelIndex reelIndex, int offset)
 {
-    int v0 = (param0->reelOffsets[param1] + param2) % 21;
+    int v0 = (overlayState->reelOffsets[reelIndex] + offset) % 21;
 
     if (v0 < 0) {
         v0 = 21 + v0;
     }
 
-    return sSlotsMinigame_ReelStrips[param1][v0];
+    return sSlotsMinigame_ReelStrips[reelIndex][v0];
 }
 
-SlotsMinigame_ReelSymbol SlotsMinigame_GetVisibleReelSymbol(Overlay101State *param0, SlotsMinigame_ReelIndex param1, int param2)
+SlotsMinigame_ReelSymbol SlotsMinigame_GetVisibleReelSymbol(Overlay101State *overlayState, SlotsMinigame_ReelIndex reelIndex, int offset)
 {
     int v0 = 0;
 
-    if (param0->reelPositions[param1] % (FX32_ONE * 32)) {
+    if (overlayState->reelPositions[reelIndex] % (FX32_ONE * 32)) {
         v0--;
     }
 
-    return SlotsMinigame_GetReelSymbolAtOffset(param0, param1, param2 + v0);
+    return SlotsMinigame_GetReelSymbolAtOffset(overlayState, reelIndex, offset + v0);
 }
 
 static int SlotsMinigame_GetButtonPressState(u32 param0)
@@ -4664,7 +4663,7 @@ static int SlotsMinigame_IsInputSequenceCorrect(Overlay101State *param0)
 static int SlotsMinigame_IsInputSequenceCorrectForRandom(Overlay101State *param0)
 {
     int v0 = 0;
-    const UnkStruct_ov101_021D87A8 *v1 = &Unk_ov101_021D87A8[param0->randOf6];
+    const UnkStruct_ov101_021D87A8 *v1 = &Unk_ov101_021D87A8[param0->inputSequenceVariant];
 
     do {
         if ((param0->inputSequence[v0] != 0) && (param0->inputSequence[v0] != v1->unk_00[v0])) {

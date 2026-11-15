@@ -5,10 +5,10 @@
 
 #include "enums.h"
 
-void ov101_021D1A28(Overlay101State *param0);
-void ov101_021D1A4C(Overlay101State *param0);
-int ov101_021D1AAC(Overlay101State *param0);
-SlotsMinigame_ReelSymbol SlotsMinigame_GetReelSymbolAtOffset(Overlay101State *param0, SlotsMinigame_ReelIndex param1, int param2);
-SlotsMinigame_ReelSymbol SlotsMinigame_GetVisibleReelSymbol(Overlay101State *param0, SlotsMinigame_ReelIndex param1, int param2);
+void ov101_021D1A28(Overlay101State *overlayState);
+void ov101_021D1A4C(Overlay101State *overlayState);
+int ov101_021D1AAC(Overlay101State *overlayState);
+SlotsMinigame_ReelSymbol SlotsMinigame_GetReelSymbolAtOffset(Overlay101State *overlayState, SlotsMinigame_ReelIndex reelIndex, int offset);
+SlotsMinigame_ReelSymbol SlotsMinigame_GetVisibleReelSymbol(Overlay101State *overlayState, SlotsMinigame_ReelIndex reelIndex, int offset);
 
 #endif // POKEPLATINUM_OV101_021D1A28_H

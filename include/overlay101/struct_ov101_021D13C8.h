@@ -30,7 +30,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 bonusWinFlag; // if( 2 ) chance_50_70_90 -= 10;
     u32 bonusChanceFailed;
     u32 skillStopActive;
-    u32 randOf6; // randOf6
+    u32 inputSequenceVariant; // inputSequenceVariant
     u32 reserved_38;
     u32 reserved_3C;
     u32 reserved_40;
@@ -55,7 +55,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     UnkStruct_ov101_021D2D88 reelTasks[3];
     SlotsMinigame_Play_TaskArgs playTaskArgs;
     Overlay101_AnimationManager animationManager;
-    SlotsMinigame_RawPalletData rawPaletteData; //Pallet Data
+    SlotsMinigame_RawPalletData rawPaletteData; // Pallet Data
     UnkStruct_ov101_021D148C messageBox;
     SlotsMinigame_SoundSequenceController soundSequenceController;
     NARC *narc;
