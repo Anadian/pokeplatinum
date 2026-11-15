@@ -8,8 +8,8 @@
 
 typedef struct {
     u32 state;
-    u32 unk_04;
-    int unk_08;
+    u32 payoutCollected;
+    int payoutFrameCounter;
     Overlay101State *overlayState;
     SysTask *task;
     OverworldAnimManager *overworldAnimationManager1;

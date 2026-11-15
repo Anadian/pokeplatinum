@@ -6,27 +6,27 @@
 #include "enums.h"
 #include "overworld_anim_manager.h"
 
-void ov101_021D59AC(Overlay101State *param0);
-void ov101_021D5AF0(Overlay101State *param0);
-void ov101_021D5C28(Overlay101State *param0);
-OverworldAnimManager *ov101_021D5D58(Overlay101State *param0, UnkEnum_ov101_021D5814 param1);
-void ov101_021D5D90(OverworldAnimManager *param0, UnkEnum_ov101_021D5D90 param1);
-void ov101_021D5DA4(OverworldAnimManager *param0, int param1);
-int ov101_021D5DC4(OverworldAnimManager *param0);
-OverworldAnimManager *ov101_021D6484(Overlay101State *param0);
-OverworldAnimManager *SlotsMinigame_InitAnimationListManager(Overlay101State *overlayState, SlotsMinigame_Literal0To3Enum6764 userInt);
-void ov101_021D679C(OverworldAnimManager *param0, UnkEnum_ov101_021D679C param1);
-int ov101_021D67B0(OverworldAnimManager *param0);
-OverworldAnimManager *ov101_021D6DF0(Overlay101State *param0);
-int ov101_021D6E1C(OverworldAnimManager *param0);
-OverworldAnimManager *ov101_021D7228(Overlay101State *param0);
-OverworldAnimManager *ov101_021D72D4(Overlay101State *param0);
-OverworldAnimManager *ov101_021D73B4(Overlay101State *param0);
-OverworldAnimManager *ov101_021D7460(Overlay101State *param0);
-OverworldAnimManager *ov101_021D7550(Overlay101State *param0);
-OverworldAnimManager *ov101_021D76B4(Overlay101State *param0);
-OverworldAnimManager *ov101_021D77E4(Overlay101State *param0, UnkEnum_ov101_021D77E4 param1);
-OverworldAnimManager *ov101_021D79BC(Overlay101State *param0, u32 param1);
-OverworldAnimManager *SlotsMinigame_Play_Init_91B4_AnimationManager(Overlay101State *overlayState);
+void SlotsMinigame_Play_InitReelSymbolAnimationManagers(Overlay101State *param0);
+void SlotsMinigame_Play_InitCoinCounter(Overlay101State *param0);
+void SlotsMinigame_Play_InitPayoutCounter(Overlay101State *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitWinSymbolPopupManager(Overlay101State *param0, SlotsMinigame_SymbolVariant param1);
+void SlotsMinigame_Play_SetWinSymbolPopupState(OverworldAnimManager *param0, SlotsMinigame_WinSymbolPopupState param1);
+void SlotsMinigame_Play_SetWinSymbolPopupVisible(OverworldAnimManager *param0, int param1);
+int SlotsMinigame_Play_IsWinSymbolPopupDone(OverworldAnimManager *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitLeverManager(Overlay101State *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitClefairyManager(Overlay101State *overlayState, SlotsMinigame_ClefairyVariant userInt);
+void SlotsMinigame_Play_SetClefairyState(OverworldAnimManager *param0, SlotsMinigame_ClefairyState param1);
+int SlotsMinigame_Play_IsClefairyDone(OverworldAnimManager *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitCurtainManager(Overlay101State *param0);
+int SlotsMinigame_Play_IsCurtainDone(OverworldAnimManager *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitLeftIndicatorManager(Overlay101State *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitWinTextEffect(Overlay101State *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitRightIndicatorManager(Overlay101State *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitBonusTextEffect(Overlay101State *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitRemainingSpinsCounter(Overlay101State *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitBonusPayoutCounter(Overlay101State *param0);
+OverworldAnimManager *SlotsMinigame_Play_InitNumberDisplay(Overlay101State *param0, SlotsMinigame_NumberDisplayType param1);
+OverworldAnimManager *SlotsMinigame_Play_InitBonusPayoutNumber(Overlay101State *param0, u32 param1);
+OverworldAnimManager *SlotsMinigame_Play_InitWinLineAnimationManager(Overlay101State *overlayState);
 
 #endif // POKEPLATINUM_OV101_021D59AC_H

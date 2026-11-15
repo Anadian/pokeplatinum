@@ -17,82 +17,82 @@
 #include "overworld_anim_manager.h"
 
 typedef struct UnkStruct_ov101_021D13C8_t {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 chance_50_70_90; // 50, 70, or 90 RNG threshold
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28; // if( 2 ) chance_50_70_90 -= 10;
-    u32 unk_2C;
-    u32 unk_30;
+    u32 state;
+    u32 nextState;
+    u32 isBonusSpin;
+    u32 bonusSpinCount;
+    u32 remainingBonusSpins;
+    u32 bonusPayout;
+    u32 winChanceThreshold; // 50, 70, or 90 RNG threshold
+    u32 bonusPayoutCounter;
+    u32 bonusRounds;
+    u32 bonusMissFlag;
+    u32 bonusWinFlag; // if( 2 ) chance_50_70_90 -= 10;
+    u32 bonusChanceFailed;
+    u32 skillStopActive;
     u32 randOf6; // randOf6
-    u32 unk_38;
-    u32 unk_3C;
-    u32 unk_40;
-    UnkEnum_ov101_021D9688 unk_44;
-    u32 unk_48; // Crashes if 0
-    SlotsMinigame_Literal0To3Enum unk_4C; // [0,3]
-    SlotsMinigame_Literal0To6Enum unk_50; // [0,6]
-    u32 unk_54[3];
+    u32 reserved_38;
+    u32 reserved_3C;
+    u32 reserved_40;
+    SlotsMinigame_ReelSymbol winningSymbol;
+    u32 winningLines; // Crashes if 0
+    SlotsMinigame_ReelStopPattern reelStopPattern; // [0,3]
+    SlotsMinigame_Symbol winningSymbolIndex; // [0,6]
+    u32 inputSequence[3];
     int coins;
-    int unk_64; // Passed to InitOverworldAnimationManager
-    int unk_68;
-    fx32 unk_6C;
-    int unk_70;
-    u32 unk_74; // Some bit flags for slot machine randomisation.
-    u32 unk_78;
-    UnkEnum_ov101_021D394C unk_7C[3];
+    int currentPayout; // Passed to InitOverworldAnimationManager
+    int unused_68;
+    fx32 stateTimer;
+    int hasWin;
+    u32 symbolSelectionFlags; // Some bit flags for slot machine randomisation.
+    u32 reserved_78;
+    SlotsMinigame_ButtonState buttonStates[3];
     int slotMachineVariant;
-    fx32 unk_8C;
-    fx32 unk_90[3];
-    fx32 unk_9C[3];
-    int unk_A8[3];
-    UnkStruct_ov101_021D2D88 unk_B4[3];
-    SlotsMinigame_Play_TaskArgs unk_120;
-    Overlay101_AnimationManager overlay101AnimationManager;
-    SlotsMinigame_RawPalletData unk_184; //Pallet Data
-    UnkStruct_ov101_021D148C unk_408;
+    fx32 reelSpeed;
+    fx32 reelPositions[3];
+    fx32 reelYOffsets[3];
+    int reelOffsets[3];
+    UnkStruct_ov101_021D2D88 reelTasks[3];
+    SlotsMinigame_Play_TaskArgs playTaskArgs;
+    Overlay101_AnimationManager animationManager;
+    SlotsMinigame_RawPalletData rawPaletteData; //Pallet Data
+    UnkStruct_ov101_021D148C messageBox;
     SlotsMinigame_SoundSequenceController soundSequenceController;
-    NARC *unk_438;
-    BgConfig *unk_43C;
-    NNSG2dScreenData *unk_440;
-    NNSG2dCharacterData *unk_444;
-    NNSG2dPaletteData *unk_448;
+    NARC *narc;
+    BgConfig *bgConfig;
+    NNSG2dScreenData *screenData;
+    NNSG2dCharacterData *characterData;
+    NNSG2dPaletteData *paletteData;
     OverworldAnimManagerList *overworldAnimationManagerList;
-    SlotsMinigame_SpriteResourceManager *unk_450;
+    SlotsMinigame_SpriteResourceManager *spriteResourceManager;
     OverworldAnimManager *overworldAnimationManager;
-    u32 unk_458;
-    u32 unk_45C;
-    u32 unk_460;
-    u32 unk_464;
-    u32 unk_468;
-    u32 unk_46C;
-    u32 unk_470;
-    u32 unk_474; // if( LCRNG >= (variant < 2 ? 25 : (variant < 4 ? 30 : 35 ) ) ) ++;
-    u32 unk_478; // Incremented if 4C is 0
-    u32 unk_47C; // Incremented if 4C is 1
-    u32 unk_480; // Incremented if 4C is 2
-    u32 unk_484; //
-    u32 unk_488; //
-    u32 unk_48C; //
-    u32 unk_490;
-    u32 unk_494; // if( !474 && bitflag74 & 1 ) ++;
-    u32 unk_498;
-    u32 unk_49C; // if( !474 && bitflag74 & (1 << 2) ) ++;
-    u32 unk_4A0;
-    u32 unk_4A4; // if( !474 && bitflag74 & (1 << 4) ) ++;
-    u32 unk_4A8;
-    u32 unk_4AC; // if( !474 && bitflag74 & (1 << 6) ) ++;
-    u32 unk_4B0;
-    u32 unk_4B4; // if( 474 && variant > 2 ) ++;
-    u32 unk_4B8; // if( 474 && variant < 3 ) ++;
-    u32 unk_4BC;
-    u32 unk_4C0;
+    u32 totalPayout;
+    u32 coinsSpent;
+    u32 spinCount;
+    u32 singleCoinSpinCount;
+    u32 threeCoinSpinCount;
+    u32 bonusSpinStatCount;
+    u32 symbolFlagRollCount;
+    u32 lowThresholdMissCount; // if( LCRNG >= (variant < 2 ? 25 : (variant < 4 ? 30 : 35 ) ) ) ++;
+    u32 reelStopPatternCount0; // Incremented if 4C is 0
+    u32 reelStopPatternCount1; // Incremented if 4C is 1
+    u32 reelStopPatternCount2; // Incremented if 4C is 2
+    u32 animationVariantCount1; //
+    u32 animationVariantCount0; //
+    u32 animationVariantCount2; //
+    u32 symbolVariantRollCount;
+    u32 symbolFlagBit0Count; // if( !474 && bitflag74 & 1 ) ++;
+    u32 symbolFlagBit1Count;
+    u32 symbolFlagBit2Count; // if( !474 && bitflag74 & (1 << 2) ) ++;
+    u32 symbolFlagBit3Count;
+    u32 symbolFlagBit4Count; // if( !474 && bitflag74 & (1 << 4) ) ++;
+    u32 symbolFlagBit5Count;
+    u32 symbolFlagBit6Count; // if( !474 && bitflag74 & (1 << 6) ) ++;
+    u32 symbolFlagBit7Count;
+    u32 symbolFlagBit8Count; // if( 474 && variant > 2 ) ++;
+    u32 symbolFlagBit9Count; // if( 474 && variant < 3 ) ++;
+    u32 bonusMissFlagCount;
+    u32 bonusWinFlagCount;
     int msgBoxFrame;
 } Overlay101State;
 

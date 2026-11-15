@@ -7,15 +7,15 @@
 #include "sys_task_manager.h"
 
 typedef struct {
-    u32 unk_00;
-    int unk_04;
-    fx32 unk_08;
-    int unk_0C;
-    UnkEnum_ov101_021D2BDC unk_10;
-    int unk_14;
-    int unk_18;
-    SysTask *unk_1C;
-    Overlay101State *unk_20;
+    u32 state;
+    int done;
+    fx32 bounceOffset;
+    int bounceFrame;
+    SlotsMinigame_ReelIndex reelIndex;
+    int targetOffset;
+    int remainingSteps;
+    SysTask *task;
+    Overlay101State *overlayState;
 } UnkStruct_ov101_021D2D88;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D2D88_H

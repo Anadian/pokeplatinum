@@ -1,6 +1,6 @@
 #ifndef POKEPLATINUM_CONST_OV101_021D9520_H
 #define POKEPLATINUM_CONST_OV101_021D9520_H
 
-extern const u32 SlotMachineLookupTable[6];
+extern const u32 sSlotsMinigame_VariantChanceThresholds[6];
 
 #endif // POKEPLATINUM_CONST_OV101_021D9520_H

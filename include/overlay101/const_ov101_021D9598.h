@@ -1,6 +1,6 @@
 #ifndef POKEPLATINUM_CONST_OV101_021D9598_H
 #define POKEPLATINUM_CONST_OV101_021D9598_H
 
-extern const u32 Const_SlotsMinigame_6x2xu32_5To25[6][2];
+extern const u32 sSlotsMinigame_ChanceReductionWeights[6][2];
 
 #endif // POKEPLATINUM_CONST_OV101_021D9598_H

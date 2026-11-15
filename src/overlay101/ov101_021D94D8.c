@@ -23,7 +23,7 @@
 
 #include "enums.h"
 
-const UnkEnum_ov101_021D9688 Unk_ov101_021D9688[3][21] = {
+const SlotsMinigame_ReelSymbol sSlotsMinigame_ReelStrips[3][21] = {
     {
         0x5,
         0x3,
@@ -95,7 +95,7 @@ const UnkEnum_ov101_021D9688 Unk_ov101_021D9688[3][21] = {
     },
 };
 
-const int Unk_ov101_021D9550[6] = {
+const int sSlotsMinigame_NormalLinePayouts[6] = {
     0x64,
     0x64,
     0x0,
@@ -104,7 +104,7 @@ const int Unk_ov101_021D9550[6] = {
     0xF
 };
 
-const int Unk_ov101_021D94F0[6] = {
+const int sSlotsMinigame_BonusLinePayouts[6] = {
     0x64,
     0x64,
     0xF,
@@ -113,7 +113,7 @@ const int Unk_ov101_021D94F0[6] = {
     0xF
 };
 
-const u32 SlotMachineLookupTable[6] = {
+const u32 sSlotsMinigame_VariantChanceThresholds[6] = {
     0x19,
     0x19,
     0x1E,
@@ -122,7 +122,7 @@ const u32 SlotMachineLookupTable[6] = {
     0x23
 };
 
-const Struct_u16x2x4 Const_u16x2x4x6[6] = {
+const Struct_u16x2x4 sSlotsMinigame_SymbolFlagPairs[6] = {
     {
         { 0x1, 0x4 },
         { 0x2, 0xD },
@@ -161,7 +161,7 @@ const Struct_u16x2x4 Const_u16x2x4x6[6] = {
     },
 };
 
-const u32 Const_5_80_1_70[6] = {
+const u32 sSlotsMinigame_VariantThresholds[6] = {
     0x50,
     0x50,
     0x50,
@@ -170,58 +170,58 @@ const u32 Const_5_80_1_70[6] = {
     0x46
 };
 
-const SlotsMinigame_5To50x7x4 SlotsMinigame_5To50x7x4x6x6[6][UnkEnum_ov101_021D9934_06] = {
+const SlotsMinigame_5To50x7x4 sSlotsMinigame_SymbolCombinationWeights[6][SLOTSMINIGAME_SYMBOL_06] = {
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0xA, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xA, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0xA, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xF, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x32, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, SLOTSMINIGAME_SYMBOL_03, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
+        { 0xA, SLOTSMINIGAME_SYMBOL_01, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0xA, SLOTSMINIGAME_SYMBOL_05, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0xA, SLOTSMINIGAME_SYMBOL_02, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0xF, SLOTSMINIGAME_SYMBOL_04, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0x32, SLOTSMINIGAME_SYMBOL_00, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
     },
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0xA, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xA, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0xA, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xF, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x32, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, SLOTSMINIGAME_SYMBOL_03, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
+        { 0xA, SLOTSMINIGAME_SYMBOL_01, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0xA, SLOTSMINIGAME_SYMBOL_05, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0xA, SLOTSMINIGAME_SYMBOL_02, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0xF, SLOTSMINIGAME_SYMBOL_04, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0x32, SLOTSMINIGAME_SYMBOL_00, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
     },
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0xF, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xA, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0xF, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xF, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x28, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, SLOTSMINIGAME_SYMBOL_03, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
+        { 0xF, SLOTSMINIGAME_SYMBOL_01, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0xA, SLOTSMINIGAME_SYMBOL_05, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0xF, SLOTSMINIGAME_SYMBOL_02, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0xF, SLOTSMINIGAME_SYMBOL_04, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0x28, SLOTSMINIGAME_SYMBOL_00, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
     },
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0xF, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xF, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0xF, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xA, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x28, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, SLOTSMINIGAME_SYMBOL_03, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
+        { 0xF, SLOTSMINIGAME_SYMBOL_01, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0xF, SLOTSMINIGAME_SYMBOL_05, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0xF, SLOTSMINIGAME_SYMBOL_02, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0xA, SLOTSMINIGAME_SYMBOL_04, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0x28, SLOTSMINIGAME_SYMBOL_00, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
     },
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0x14, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xF, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0x14, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xA, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x1E, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, SLOTSMINIGAME_SYMBOL_03, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
+        { 0x14, SLOTSMINIGAME_SYMBOL_01, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0xF, SLOTSMINIGAME_SYMBOL_05, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0x14, SLOTSMINIGAME_SYMBOL_02, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0xA, SLOTSMINIGAME_SYMBOL_04, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0x1E, SLOTSMINIGAME_SYMBOL_00, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
     },
     {
-        { 0x5, UnkEnum_ov101_021D9934_03, UnkEnum_ov101_021D9934_1_00 },
-        { 0x14, UnkEnum_ov101_021D9934_01, UnkEnum_ov101_021D9934_1_01 },
-        { 0xF, UnkEnum_ov101_021D9934_05, UnkEnum_ov101_021D9934_1_02 },
-        { 0x14, UnkEnum_ov101_021D9934_02, UnkEnum_ov101_021D9934_1_02 },
-        { 0xA, UnkEnum_ov101_021D9934_04, UnkEnum_ov101_021D9934_1_01 },
-        { 0x1E, UnkEnum_ov101_021D9934_00, UnkEnum_ov101_021D9934_1_00 },
+        { 0x5, SLOTSMINIGAME_SYMBOL_03, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
+        { 0x14, SLOTSMINIGAME_SYMBOL_01, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0xF, SLOTSMINIGAME_SYMBOL_05, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0x14, SLOTSMINIGAME_SYMBOL_02, SLOTSMINIGAME_REEL_STOP_PATTERN_02 },
+        { 0xA, SLOTSMINIGAME_SYMBOL_04, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },
+        { 0x1E, SLOTSMINIGAME_SYMBOL_00, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
     },
 };
 
-const u32 SlotsMinigame_50_70_90_Twice[UnkEnum_ov101_021D9934_06] = {
+const u32 sSlotsMinigame_CombinationChances[SLOTSMINIGAME_SYMBOL_06] = {
     0x32,
     0x46,
     0x5A,
@@ -230,112 +230,112 @@ const u32 SlotsMinigame_50_70_90_Twice[UnkEnum_ov101_021D9934_06] = {
     0x5A
 };
 
-const UnkStruct_ov101_021D9784 Const_SlotsMinigame_6x3x3[6][UnkEnum_ov101_021D9934_1_03][UnkEnum_ov101_021D6764_03] = {
+const UnkStruct_ov101_021D9784 sSlotsMinigame_AnimationVariants[6][SLOTSMINIGAME_REEL_STOP_PATTERN_03][SLOTSMINIGAME_CLEFAIRY_VARIANT_03] = {
     {
         {
-            { 0x5, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x4B, UnkEnum_ov101_021D6764_01 },
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
         {
-            { 0x14, UnkEnum_ov101_021D6764_02 },
-            { 0x3C, UnkEnum_ov101_021D6764_00 },
-            { 0x14, UnkEnum_ov101_021D6764_01 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x3C, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
         {
-            { 0x4B, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x5, UnkEnum_ov101_021D6764_01 },
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
     },
     {
         {
-            { 0x5, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x4B, UnkEnum_ov101_021D6764_01 },
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
         {
-            { 0x14, UnkEnum_ov101_021D6764_02 },
-            { 0x3C, UnkEnum_ov101_021D6764_00 },
-            { 0x14, UnkEnum_ov101_021D6764_01 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x3C, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
         {
-            { 0x4B, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x5, UnkEnum_ov101_021D6764_01 },
-        },
-    },
-    {
-        {
-            { 0x5, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x4B, UnkEnum_ov101_021D6764_01 },
-        },
-        {
-            { 0x14, UnkEnum_ov101_021D6764_02 },
-            { 0x3C, UnkEnum_ov101_021D6764_00 },
-            { 0x14, UnkEnum_ov101_021D6764_01 },
-        },
-        {
-            { 0x4B, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x5, UnkEnum_ov101_021D6764_01 },
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
     },
     {
         {
-            { 0x5, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x4B, UnkEnum_ov101_021D6764_01 },
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
         {
-            { 0x14, UnkEnum_ov101_021D6764_02 },
-            { 0x3C, UnkEnum_ov101_021D6764_00 },
-            { 0x14, UnkEnum_ov101_021D6764_01 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x3C, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
         {
-            { 0x4B, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x5, UnkEnum_ov101_021D6764_01 },
-        },
-    },
-    {
-        {
-            { 0x5, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x4B, UnkEnum_ov101_021D6764_01 },
-        },
-        {
-            { 0x14, UnkEnum_ov101_021D6764_02 },
-            { 0x3C, UnkEnum_ov101_021D6764_00 },
-            { 0x14, UnkEnum_ov101_021D6764_01 },
-        },
-        {
-            { 0x4B, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x5, UnkEnum_ov101_021D6764_01 },
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
     },
     {
         {
-            { 0x5, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x4B, UnkEnum_ov101_021D6764_01 },
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
         {
-            { 0x14, UnkEnum_ov101_021D6764_02 },
-            { 0x3C, UnkEnum_ov101_021D6764_00 },
-            { 0x14, UnkEnum_ov101_021D6764_01 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x3C, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
         {
-            { 0x4B, UnkEnum_ov101_021D6764_02 },
-            { 0x14, UnkEnum_ov101_021D6764_00 },
-            { 0x5, UnkEnum_ov101_021D6764_01 },
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
+        },
+    },
+    {
+        {
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
+        },
+        {
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x3C, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
+        },
+        {
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
+        },
+    },
+    {
+        {
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
+        },
+        {
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x3C, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
+        },
+        {
+            { 0x4B, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },
+            { 0x14, SLOTSMINIGAME_CLEFAIRY_VARIANT_00 },
+            { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_01 },
         },
     },
 };
 
-const u32 Const_SlotsMinigame_25_25_30_30_35_35[6] = {
+const u32 sSlotsMinigame_VariantChances[6] = {
     0x19, // 25
     0x19,
     0x1E, // 30
@@ -344,7 +344,7 @@ const u32 Const_SlotsMinigame_25_25_30_30_35_35[6] = {
     0x23
 };
 
-const u32 Const_SlotsMinigame_9628_6x5_15_30_50[6][4] = {
+const u32 sSlotsMinigame_SymbolFlagWeights[6][4] = {
     { 0x5, 0xF, 0x1E, 0x32 },
     { 0x5, 0xF, 0x1E, 0x32 },
     { 0x5, 0xF, 0x1E, 0x32 },
@@ -353,7 +353,7 @@ const u32 Const_SlotsMinigame_9628_6x5_15_30_50[6][4] = {
     { 0x5, 0xF, 0x1E, 0x32 }
 };
 
-const u32 Const_SlotsMinigame_1_1_3_3_5_5[6] = {
+const u32 sSlotsMinigame_MissChanceThresholds[6] = {
     0x1,
     0x1,
     0x3,
@@ -362,7 +362,7 @@ const u32 Const_SlotsMinigame_1_1_3_3_5_5[6] = {
     0x5
 };
 
-const u32 Const_SlotsMinigame_3_3_5_5_7_7[6] = {
+const u32 sSlotsMinigame_WinChanceThresholds[6] = {
     0x3,
     0x3,
     0x5,
@@ -371,7 +371,7 @@ const u32 Const_SlotsMinigame_3_3_5_5_7_7[6] = {
     0x7
 };
 
-const u32 Const_SlotsMinigame_6x2xu32_5To25[6][2] = {
+const u32 sSlotsMinigame_ChanceReductionWeights[6][2] = {
     { 0x19, 0x14 },
     { 0x14, 0xF },
     { 0xF, 0xF },
@@ -380,7 +380,7 @@ const u32 Const_SlotsMinigame_6x2xu32_5To25[6][2] = {
     { 0x5, 0xA }
 };
 
-const SlotsMinigame_ProbEnum_ProbVec3D Const_SlotsMinigame_ProbTable_Variant_xProbabilityEnumx4[6][SLOTSMINIGAME_PROBABILITY_COUNT] = {
+const SlotsMinigame_ProbEnum_ProbVec3D sSlotsMinigame_ProbabilityOutcomeTable[6][SLOTSMINIGAME_PROBABILITY_COUNT] = {
     {
         { SLOTSMINIGAME_PROBABILITY_75, 0xA, 0xA, 0x50 },
         { SLOTSMINIGAME_PROBABILITY_65, 0xA, 0x1E, 0x3C },

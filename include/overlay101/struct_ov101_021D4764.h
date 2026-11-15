@@ -8,24 +8,24 @@
 #include "sys_task_manager.h"
 
 typedef struct {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0C;
-    int unk_10;
-    int unk_14;
-    UnkEnum_ov101_021D5814 unk_18;
-    SlotsMinigame_Literal0To3Enum6764 enum0To3v6764;
+    u32 animationState;
+    u32 step;
+    u32 done;
+    u32 hideDisplays;
+    int frameCounter;
+    int inputIndex;
+    SlotsMinigame_SymbolVariant symbolVariant;
+    SlotsMinigame_ClefairyVariant clefairyVariant;
     Overlay101State *overlayState;
     SysTask *task;
-    OverworldAnimManager *unk_28;
-    OverworldAnimManager *unk_2C;
-    OverworldAnimManager *unk_30;
-    OverworldAnimManager *unk_34;
-    OverworldAnimManager *unk_38;
-    OverworldAnimManager *unk_3C;
-    OverworldAnimManager *unk_40;
-    OverworldAnimManager *unk_44;
+    OverworldAnimManager *winSymbolPopupManager;
+    OverworldAnimManager *leverManager;
+    OverworldAnimManager *clefairyManager;
+    OverworldAnimManager *curtainManager;
+    OverworldAnimManager *leftIndicatorManager;
+    OverworldAnimManager *rightIndicatorManager;
+    OverworldAnimManager *remainingSpinsCounter;
+    OverworldAnimManager *bonusPayoutCounter;
 } Overlay101_AnimationManager;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D4764_H
