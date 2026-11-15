@@ -11,6 +11,7 @@
 #define RET_LOG0(a) LOG("%s: returned", __func__)
 #define RET_LOG1(a) LOG("%s: returned %u", __func__, a)
 #else
+#define LOG(...) 
 #define REC_LOG0() 
 #define REC_LOG1(a) 
 #define REC_LOG2(a, b) 
