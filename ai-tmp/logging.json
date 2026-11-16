@@ -1,0 +1,828 @@
+[
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 344,
+    "function": "SlotsMinigame_Play_InitPayoutCounter",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 351,
+    "function": "SlotsMinigame_Play_InitPayoutCounter",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 420,
+    "function": "SlotsMinigame_Play_InitWinSymbolPopupManager",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 425,
+    "function": "SlotsMinigame_Play_InitWinSymbolPopupManager",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 431,
+    "function": "SlotsMinigame_Play_SetWinSymbolPopupState",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 438,
+    "function": "SlotsMinigame_Play_SetWinSymbolPopupState",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 443,
+    "function": "SlotsMinigame_Play_SetWinSymbolPopupVisible",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 451,
+    "function": "SlotsMinigame_Play_SetWinSymbolPopupVisible",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 462,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 468,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 474,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 481,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 815,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 833,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 838,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_FreeGraphics",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 840,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_FreeGraphics",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 845,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_OnVBlank",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 855,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_OnVBlank",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 860,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 869,
+    "function": "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 890,
+    "function": "SlotsMinigame_Play_InitLeverManager",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 895,
+    "function": "SlotsMinigame_Play_InitLeverManager",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 901,
+    "function": "SlotsMinigame_Play_Lever_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 907,
+    "function": "SlotsMinigame_Play_Lever_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 913,
+    "function": "SlotsMinigame_Play_Lever_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 920,
+    "function": "SlotsMinigame_Play_Lever_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 976,
+    "function": "SlotsMinigame_Play_Lever_OnVBlank",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 986,
+    "function": "SlotsMinigame_Play_Lever_OnVBlank",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 991,
+    "function": "SlotsMinigame_Play_Lever_AfterVBlank",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1000,
+    "function": "SlotsMinigame_Play_Lever_AfterVBlank",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1005,
+    "function": "SlotsMinigame_Play_Lever_LoadGraphics",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1019,
+    "function": "SlotsMinigame_Play_Lever_LoadGraphics",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1027,
+    "function": "SlotsMinigame_Play_Clefairy_OnVBlank",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1036,
+    "function": "SlotsMinigame_Play_Clefairy_OnVBlank",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1041,
+    "function": "SlotsMinigame_Play_Clefairy_AfterVBlank",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1051,
+    "function": "SlotsMinigame_Play_Clefairy_AfterVBlank",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1056,
+    "function": "SlotsMinigame_Play_Clefairy_LoadGraphics",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1071,
+    "function": "SlotsMinigame_Play_Clefairy_LoadGraphics",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1076,
+    "function": "SlotsMinigame_Play_InitClefairyManager",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1082,
+    "function": "SlotsMinigame_Play_InitClefairyManager",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1088,
+    "function": "SlotsMinigame_Play_SetClefairyState",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1095,
+    "function": "SlotsMinigame_Play_SetClefairyState",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1106,
+    "function": "SlotsMinigame_Play_Clefairy_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1114,
+    "function": "SlotsMinigame_Play_Clefairy_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1120,
+    "function": "SlotsMinigame_Play_Clefairy_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1129,
+    "function": "SlotsMinigame_Play_Clefairy_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1455,
+    "function": "SlotsMinigame_Play_Curtain_OnVBlank",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1465,
+    "function": "SlotsMinigame_Play_Curtain_OnVBlank",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1470,
+    "function": "SlotsMinigame_Play_Curtain_AfterVBlank",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1479,
+    "function": "SlotsMinigame_Play_Curtain_AfterVBlank",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1484,
+    "function": "SlotsMinigame_Play_Curtain_LoadGraphics",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1497,
+    "function": "SlotsMinigame_Play_Curtain_LoadGraphics",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1502,
+    "function": "SlotsMinigame_Play_InitCurtainManager",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1507,
+    "function": "SlotsMinigame_Play_InitCurtainManager",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1520,
+    "function": "SlotsMinigame_Play_Curtain_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1525,
+    "function": "SlotsMinigame_Play_Curtain_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1531,
+    "function": "SlotsMinigame_Play_Curtain_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1542,
+    "function": "SlotsMinigame_Play_Curtain_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1747,
+    "function": "SlotsMinigame_Play_InitLeftIndicatorManager",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1752,
+    "function": "SlotsMinigame_Play_InitLeftIndicatorManager",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1758,
+    "function": "SlotsMinigame_Play_LeftIndicator_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1768,
+    "function": "SlotsMinigame_Play_LeftIndicator_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1774,
+    "function": "SlotsMinigame_Play_LeftIndicator_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1777,
+    "function": "SlotsMinigame_Play_LeftIndicator_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1805,
+    "function": "SlotsMinigame_Play_InitWinTextEffect",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1813,
+    "function": "SlotsMinigame_Play_InitWinTextEffect",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1819,
+    "function": "SlotsMinigame_Play_WinTextEffect_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1836,
+    "function": "SlotsMinigame_Play_WinTextEffect_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1842,
+    "function": "SlotsMinigame_Play_WinTextEffect_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1845,
+    "function": "SlotsMinigame_Play_WinTextEffect_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1872,
+    "function": "SlotsMinigame_Play_InitRightIndicatorManager",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1877,
+    "function": "SlotsMinigame_Play_InitRightIndicatorManager",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1883,
+    "function": "SlotsMinigame_Play_RightIndicator_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1893,
+    "function": "SlotsMinigame_Play_RightIndicator_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1899,
+    "function": "SlotsMinigame_Play_RightIndicator_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1902,
+    "function": "SlotsMinigame_Play_RightIndicator_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1930,
+    "function": "SlotsMinigame_Play_InitBonusTextEffect",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1938,
+    "function": "SlotsMinigame_Play_InitBonusTextEffect",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1944,
+    "function": "SlotsMinigame_Play_BonusTextEffect_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1961,
+    "function": "SlotsMinigame_Play_BonusTextEffect_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1967,
+    "function": "SlotsMinigame_Play_BonusTextEffect_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1970,
+    "function": "SlotsMinigame_Play_BonusTextEffect_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 1997,
+    "function": "SlotsMinigame_Play_InitRemainingSpinsCounter",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2002,
+    "function": "SlotsMinigame_Play_InitRemainingSpinsCounter",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2008,
+    "function": "SlotsMinigame_Play_RemainingSpinsCounter_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2022,
+    "function": "SlotsMinigame_Play_RemainingSpinsCounter_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2028,
+    "function": "SlotsMinigame_Play_RemainingSpinsCounter_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2033,
+    "function": "SlotsMinigame_Play_RemainingSpinsCounter_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2090,
+    "function": "SlotsMinigame_Play_InitBonusPayoutCounter",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2095,
+    "function": "SlotsMinigame_Play_InitBonusPayoutCounter",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2101,
+    "function": "SlotsMinigame_Play_BonusPayoutCounter_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2112,
+    "function": "SlotsMinigame_Play_BonusPayoutCounter_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2118,
+    "function": "SlotsMinigame_Play_BonusPayoutCounter_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2125,
+    "function": "SlotsMinigame_Play_BonusPayoutCounter_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2180,
+    "function": "SlotsMinigame_Play_InitNumberDisplay",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2187,
+    "function": "SlotsMinigame_Play_InitNumberDisplay",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2193,
+    "function": "SlotsMinigame_Play_NumberDisplay_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2259,
+    "function": "SlotsMinigame_Play_NumberDisplay_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2265,
+    "function": "SlotsMinigame_Play_NumberDisplay_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2272,
+    "function": "SlotsMinigame_Play_NumberDisplay_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2299,
+    "function": "SlotsMinigame_Play_InitBonusPayoutNumber",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2308,
+    "function": "SlotsMinigame_Play_InitBonusPayoutNumber",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2314,
+    "function": "SlotsMinigame_Play_BonusPayoutNumber_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2345,
+    "function": "SlotsMinigame_Play_BonusPayoutNumber_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2351,
+    "function": "SlotsMinigame_Play_BonusPayoutNumber_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2358,
+    "function": "SlotsMinigame_Play_BonusPayoutNumber_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2385,
+    "function": "SlotsMinigame_Play_InitWinLineAnimationManager",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2389,
+    "function": "SlotsMinigame_Play_InitWinLineAnimationManager",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2423,
+    "function": "SlotsMinigame_Play_WinLineAnimation_Init",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2444,
+    "function": "SlotsMinigame_Play_WinLineAnimation_Init",
+    "macro": "RET_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2450,
+    "function": "SlotsMinigame_Play_WinLineAnimation_Exit",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2463,
+    "function": "SlotsMinigame_Play_WinLineAnimation_Exit",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2566,
+    "function": "SlotsMinigame_Play_OnVBlankTaskCallback",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2573,
+    "function": "SlotsMinigame_Play_OnVBlankTaskCallback",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2578,
+    "function": "SlotsMinigame_Play_AfterVBlankTaskCallback",
+    "macro": "REC_LOG2",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2587,
+    "function": "SlotsMinigame_Play_AfterVBlankTaskCallback",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2592,
+    "function": "SlotsMinigame_Play_InitVBlankCallbacks",
+    "macro": "REC_LOG1",
+    "added": "2026-11-16T00:54:49Z"
+  },
+  {
+    "file": "src/overlay101/ov101_021D59AC.c",
+    "line": 2610,
+    "function": "SlotsMinigame_Play_InitVBlankCallbacks",
+    "macro": "RET_LOG0",
+    "added": "2026-11-16T00:54:49Z"
+  }
+]

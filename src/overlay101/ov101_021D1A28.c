@@ -3273,7 +3273,6 @@ static void SlotsMinigame_FinishBonusDisplays(Overlay101State *param0)
 
 static void ov101_021D4824(SysTask *param0, void *param1)
 {
-    REC_LOG2(param0, param1);
     int v0;
     Overlay101_AnimationManager *v1 = param1;
 
@@ -3283,7 +3282,6 @@ static void ov101_021D4824(SysTask *param0, void *param1)
         v2 = SlotsMinigame_PointerToPointerToAnimationFunction[v1->animationState];
         v0 = v2[v1->step](v1);
     } while (v0 == 1);
-    RET_LOG0();
 }
 
 static int ov101_021D4844(Overlay101_AnimationManager *param0)

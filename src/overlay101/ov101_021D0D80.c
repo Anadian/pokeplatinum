@@ -39,25 +39,7 @@
 #include "text.h"
 #include "vram_transfer.h"
 
-#if !defined(DEBUG_SLOTS_MINIGAME_DEFINED)
-#if DEBUG_SLOTS_MINIGAME
-#include "debug.h"
-#define LOG(...) EmulatorLog( __VA_ARGS__ )
-#define REC_LOG0() LOG("%s: received", __func__)
-#define REC_LOG1(a) LOG("%s: received %u", __func__, a)
-#define REC_LOG2(a, b) LOG("%s: received %u %u", __func__, a, b)
-#define RET_LOG0(a) LOG("%s: returned", __func__)
-#define RET_LOG1(a) LOG("%s: returned %u", __func__, a)
-#else
-#define LOG(...) 
-#define REC_LOG0() 
-#define REC_LOG1(a) 
-#define REC_LOG2(a, b) 
-#define RET_LOG0(a) 
-#define RET_LOG1(a) 
-#endif //defined(DEBUG_SLOTS_MINIGAME)
-#define DEBUG_SLOTS_MINIGAME_DEFINED 1
-#endif //!defined(DEBUG_SLOTS_MINIGAME_DEFINED)
+#include "cno_debug.h"
 
 typedef struct {
     SlotsMinigameDTO *slotMachineDTO;
@@ -94,7 +76,6 @@ static void SlotsMinigame_FreeWindow(Overlay101State *param0);
 
 int SlotsMinigame_Init(ApplicationManager *appMan, int *param1)
 {
-	LOG("%s: %d %d %d", __func__, LOGGING_ENABLED, DEBUG_SLOTS_MINIGAME, DEBUG_SLOTS_MINIGAME_DEFINED);
 	REC_LOG2(appMan,param1);
     SlotsMinigame_ApplicationData *v0;
     Overlay101State *v1;
@@ -134,7 +115,6 @@ int SlotsMinigame_Init(ApplicationManager *appMan, int *param1)
 
 int SlotsMinigame_Main(ApplicationManager *appMan, int *param1)
 {
-	REC_LOG2(appMan,param1);
     SlotsMinigame_ApplicationData *v0 = ApplicationManager_Data(appMan);
     Overlay101State *v1 = v0->overlayState;
 
@@ -165,12 +145,12 @@ int SlotsMinigame_Main(ApplicationManager *appMan, int *param1)
     OverworldAnimManagerList_Render(v1->overworldAnimationManagerList);
     SlotsMinigame_SpriteResourceManager_Update(v1->spriteResourceManager);
 
-	REC_LOG1(1);
     return 0;
 }
 
 int SlotsMinigame_Exit(ApplicationManager *appMan, int *param1)
 {
+	REC_LOG2(appMan,param1);
     SlotsMinigame_ApplicationData *v0 = ApplicationManager_Data(appMan);
     Overlay101State *v1 = v0->overlayState;
 
@@ -191,6 +171,7 @@ int SlotsMinigame_Exit(ApplicationManager *appMan, int *param1)
     ApplicationManager_FreeData(appMan);
     Heap_Destroy(HEAP_ID_79);
 
+	RET_LOG1(1);
     return 1;
 }
 
