@@ -1,0 +1,212 @@
+  207 ov101_021D1A28                                                         | void ov101_021D1A28(Overlay101State *overlayState) {
+  217 ov101_021D1A4C                                                         | void ov101_021D1A4C(Overlay101State *overlayState) {
+  226 ov101_021D1A68                                                         | static void ov101_021D1A68(Overlay101State *param0) {
+  240 ov101_021D1AAC                                                         | int ov101_021D1AAC(Overlay101State *overlayState) {
+  258 ov101_021D1AD0                                                         | static int ov101_021D1AD0(Overlay101State *param0) {
+  289 ov101_021D1B40                                                         | static int ov101_021D1B40(Overlay101State *param0) {
+  313 ov101_021D1B9C                                                         | static int ov101_021D1B9C(Overlay101State *param0) {
+  329 ov101_021D1BD0                                                         | static int ov101_021D1BD0(Overlay101State *param0) {
+  376 ov101_021D1C9C                                                         | static int ov101_021D1C9C(Overlay101State *param0) {
+  389 ov101_021D1CBC                                                         | static int ov101_021D1CBC(Overlay101State *param0) {
+  436 ov101_021D1DB4                                                         | static int ov101_021D1DB4(Overlay101State *param0) {
+  447 ov101_021D1DEC                                                         | static int ov101_021D1DEC(Overlay101State *param0) {
+  487 ov101_021D1E54                                                         | static int ov101_021D1E54(Overlay101State *param0) {
+  497 ov101_021D1E68                                                         | static int ov101_021D1E68(Overlay101State *param0) {
+  509 ov101_021D1E84                                                         | static int ov101_021D1E84(Overlay101State *param0) {
+  518 ov101_021D1E9C                                                         | static int ov101_021D1E9C(Overlay101State *param0) {
+  529 ov101_021D1EBC                                                         | static int ov101_021D1EBC(Overlay101State *param0) {
+  542 ov101_021D1EEC                                                         | static int ov101_021D1EEC(Overlay101State *param0) {
+  560 ov101_021D1F34                                                         | static int ov101_021D1F34(Overlay101State *param0) {
+  572 ov101_021D1F54                                                         | static int ov101_021D1F54(Overlay101State *param0) {
+  590 ov101_021D1FA0                                                         | static int ov101_021D1FA0(Overlay101State *param0) {
+  603 ov101_021D1FC8                                                         | static int ov101_021D1FC8(Overlay101State *param0) {
+  616 ov101_021D1FF4                                                         | static int ov101_021D1FF4(Overlay101State *param0) {
+  626 ov101_021D200C                                                         | static int ov101_021D200C(Overlay101State *param0) {
+  640 ov101_021D203C                                                         | static int ov101_021D203C(Overlay101State *param0) {
+  658 ov101_021D2088                                                         | static int ov101_021D2088(Overlay101State *param0) {
+  671 ov101_021D20B0                                                         | static int ov101_021D20B0(Overlay101State *param0) {
+  689 ov101_021D20FC                                                         | static int ov101_021D20FC(Overlay101State *param0) {
+  696 ov101_021D2114                                                         | static int ov101_021D2114(Overlay101State *param0) {
+  704 ov101_021D212C                                                         | static int ov101_021D212C(Overlay101State *param0) {
+  732 ov101_021D2198                                                         | static int ov101_021D2198(Overlay101State *param0) {
+  755 ov101_021D21F4                                                         | static int ov101_021D21F4(Overlay101State *param0) {
+  771 ov101_021D2228                                                         | static int ov101_021D2228(Overlay101State *param0) {
+  812 ov101_021D22D0                                                         | static int ov101_021D22D0(Overlay101State *param0) {
+  826 ov101_021D22F0                                                         | static int ov101_021D22F0(Overlay101State *param0) {
+  873 ov101_021D23E8                                                         | static int ov101_021D23E8(Overlay101State *param0) {
+  884 ov101_021D2420                                                         | static int ov101_021D2420(Overlay101State *param0) {
+  909 ov101_021D2464                                                         | static int ov101_021D2464(Overlay101State *param0) {
+  920 ov101_021D2480                                                         | static int ov101_021D2480(Overlay101State *param0) {
+  934 ov101_021D24A0                                                         | static int ov101_021D24A0(Overlay101State *param0) {
+  947 ov101_021D24D0                                                         | static int ov101_021D24D0(Overlay101State *param0) {
+  958 ov101_021D24F0                                                         | static int ov101_021D24F0(Overlay101State *param0) {
+  970 ov101_021D2510                                                         | static int ov101_021D2510(Overlay101State *param0) {
+  989 ov101_021D254C                                                         | static int ov101_021D254C(Overlay101State *param0) {
+ 1006 ov101_021D2598                                                         | static int ov101_021D2598(Overlay101State *param0) {
+ 1018 ov101_021D25C4                                                         | static int ov101_021D25C4(Overlay101State *param0) {
+ 1030 ov101_021D25DC                                                         | static int ov101_021D25DC(Overlay101State *param0) {
+ 1055 ov101_021D2628                                                         | static int ov101_021D2628(Overlay101State *param0) {
+ 1083 ov101_021D269C                                                         | static int ov101_021D269C(Overlay101State *param0) {
+ 1111 ov101_021D2704                                                         | static int ov101_021D2704(Overlay101State *param0) {
+ 1127 ov101_021D2738                                                         | static int ov101_021D2738(Overlay101State *param0) {
+ 1179 ov101_021D2828                                                         | static int ov101_021D2828(Overlay101State *param0) {
+ 1193 ov101_021D2850                                                         | static int ov101_021D2850(Overlay101State *param0) {
+ 1242 ov101_021D2950                                                         | static int ov101_021D2950(Overlay101State *param0) {
+ 1253 ov101_021D2988                                                         | static int ov101_021D2988(Overlay101State *param0) {
+ 1277 ov101_021D29C0                                                         | static int ov101_021D29C0(Overlay101State *param0) {
+ 1291 ov101_021D29E4                                                         | static int ov101_021D29E4(Overlay101State *param0) {
+ 1305 ov101_021D2A18                                                         | static int ov101_021D2A18(Overlay101State *param0) {
+ 1322 ov101_021D2A44                                                         | static int ov101_021D2A44(Overlay101State *param0) {
+ 1337 ov101_021D2A78                                                         | static int ov101_021D2A78(Overlay101State *param0) {
+ 1365 ov101_021D2AC8                                                         | static int ov101_021D2AC8(Overlay101State *param0) {
+ 1375 ov101_021D2AE0                                                         | static int ov101_021D2AE0(Overlay101State *param0) {
+ 1385 ov101_021D2AF8                                                         | static int ov101_021D2AF8(Overlay101State *param0) {
+ 1402 ov101_021D2B28                                                         | static int ov101_021D2B28(Overlay101State *param0) {
+ 1409 ov101_021D2B3C                                                         | static int ov101_021D2B3C(Overlay101State *param0) {
+ 1416 ov101_021D2B50                                                         | static int ov101_021D2B50(Overlay101State *param0) {
+ 1423 ov101_021D2B64                                                         | static int ov101_021D2B64(Overlay101State *param0) {
+ 1433 SlotsMinigame_Play_Exit                                                | static int SlotsMinigame_Play_Exit(Overlay101State *param0) {
+ 1506 SlotsMinigame_InitReelTasks                                            | static void SlotsMinigame_InitReelTasks(Overlay101State *param0) {
+ 1521 SlotsMinigame_DoneReelTasks                                            | static void SlotsMinigame_DoneReelTasks(Overlay101State *param0) {
+ 1531 SlotsMinigame_StartReelStop                                            | static void SlotsMinigame_StartReelStop(Overlay101State *param0, SlotsMinigame_ReelIndex param1) {
+ 1537 SlotsMinigame_SetReelTaskState                                         | static void SlotsMinigame_SetReelTaskState(Overlay101State *param0, SlotsMinigame_ReelIndex param1) {
+ 1542 SlotsMinigame_IsReelTaskDone                                           | static int SlotsMinigame_IsReelTaskDone(Overlay101State *param0, SlotsMinigame_ReelIndex param1) {
+ 1547 SlotsMinigame_ReelTaskCallback                                         | static void SlotsMinigame_ReelTaskCallback(SysTask *param0, void *param1) {
+ 1557 SlotsMinigame_ReelTask_Idle                                            | static int SlotsMinigame_ReelTask_Idle(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 1562 SlotsMinigame_ReelTask_Spin                                            | static int SlotsMinigame_ReelTask_Spin(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 1568 SlotsMinigame_ReelTask_Stop                                            | static int SlotsMinigame_ReelTask_Stop(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 1597 SlotsMinigame_ReelTask_Bounce                                          | static int SlotsMinigame_ReelTask_Bounce(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 1641 SlotsMinigame_ReelTask_Done                                            | static int SlotsMinigame_ReelTask_Done(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 1670 ov101_021D2D88                                                         | static int ov101_021D2D88(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 1689 ov101_021D2DC0                                                         | static int ov101_021D2DC0(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 1701 ov101_021D2DE0                                                         | static int ov101_021D2DE0(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 1716 ov101_021D2E1C                                                         | static int ov101_021D2E1C(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 1731 ov101_021D2E58                                                         | static int ov101_021D2E58(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 1746 ov101_021D2E94                                                         | static int ov101_021D2E94(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, SlotsMinigame_ReelSymbol param2) {
+ 1804 ov101_021D2FAC                                                         | static int ov101_021D2FAC(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, SlotsMinigame_ReelSymbol param2) {
+ 1966 ov101_021D32EC                                                         | static int ov101_021D32EC(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, SlotsMinigame_ReelSymbol param2) {
+ 2010 ov101_021D3394                                                         | static int ov101_021D3394(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, SlotsMinigame_ReelSymbol param2) {
+ 2173 ov101_021D3738                                                         | static int ov101_021D3738(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, SlotsMinigame_ReelSymbol param2) {
+ 2195 ov101_021D3780                                                         | static void ov101_021D3780(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 2254 ov101_021D3830                                                         | static void ov101_021D3830(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 2310 ov101_021D38E4                                                         | static int ov101_021D38E4(Overlay101State *param0) {
+ 2325 ov101_021D38FC                                                         | static int ov101_021D38FC(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1) {
+ 2351 ov101_021D394C                                                         | static int ov101_021D394C(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, int *param2, int *param3, int *param4) {
+ 2488 ov101_021D3AF0                                                         | static int ov101_021D3AF0(Overlay101State *param0, int param1) {
+ 2511 ov101_021D3B34                                                         | static int ov101_021D3B34(Overlay101State *param0, int param1, SlotsMinigame_ReelSymbol param2) {
+ 2524 ov101_021D3B50                                                         | static int ov101_021D3B50(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, int param2) {
+ 2573 ov101_021D3C9C                                                         | static int ov101_021D3C9C(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, int param2) {
+ 2622 ov101_021D3DD4                                                         | static int ov101_021D3DD4(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, int param2) {
+ 2671 ov101_021D3F0C                                                         | static int ov101_021D3F0C(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, int param2) {
+ 2688 ov101_021D3F58                                                         | static int ov101_021D3F58(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, int param2) {
+ 2705 ov101_021D3FA0                                                         | static int ov101_021D3FA0(UnkStruct_ov101_021D2D88 *param0, Overlay101State *param1, int param2) {
+ 2722 ov101_021D3FE8                                                         | static void ov101_021D3FE8(Overlay101State *param0, SlotsMinigame_ReelIndex param1, fx32 param2) {
+ 2729 ov101_021D4024                                                         | static fx32 ov101_021D4024(Overlay101State *param0, SlotsMinigame_ReelIndex param1, fx32 param2) {
+ 2747 SlotsMinigame_RandMod100                                               | static u32 SlotsMinigame_RandMod100(Overlay101State *param0) {
+ 2774 SlotsMinigame_IsVariantChanceHit                                       | static int SlotsMinigame_IsVariantChanceHit(Overlay101State *param0) {
+ 2789 SlotsMinigame_SelectSymbolFlagsFromLCRNG                               | static int SlotsMinigame_SelectSymbolFlagsFromLCRNG(Overlay101State *overlayState) {
+ 2851 SlotsMinigame_LCRNGLessThanSlotMachineVariantThreshold                 | static int SlotsMinigame_LCRNGLessThanSlotMachineVariantThreshold(Overlay101State *overlayState) {
+ 2863 SlotsMinigame_SelectReelStopPattern                                    | static void SlotsMinigame_SelectReelStopPattern(Overlay101State *overlayState) {
+ 2900 SlotsMinigame_SelectClefairyVariant                                    | static void SlotsMinigame_SelectClefairyVariant(Overlay101State *param0) {
+ 2931 SlotsMinigame_IsLowThresholdHit                                        | static int SlotsMinigame_IsLowThresholdHit(Overlay101State *overlayState) {
+ 2943 SlotsMinigame_SelectSymbolFlags                                        | static void SlotsMinigame_SelectSymbolFlags(Overlay101State *overlayState) {
+ 2997 SlotsMinigame_IsChance1_3_5Hit                                         | static int SlotsMinigame_IsChance1_3_5Hit(Overlay101State *overlayState) {
+ 3009 SlotsMinigame_IsChance3_5_7Hit                                         | static int SlotsMinigame_IsChance3_5_7Hit(Overlay101State *overlayState) {
+ 3021 SlotsMinigame_IsChance50_70_90Hit                                      | static int SlotsMinigame_IsChance50_70_90Hit(Overlay101State *overlayState) {
+ 3033 SlotsMinigame_ReduceChanceThreshold                                    | static void SlotsMinigame_ReduceChanceThreshold(Overlay101State *overlayState) {
+ 3056 SlotsMinigame_SelectProbabilityOutcome                                 | static SlotsMinigame_RandUnderflowedByWeight SlotsMinigame_SelectProbabilityOutcome(Overlay101State *overlayState) {
+ 3081 Overlay101State_SetNextRandOf6                                         | static void Overlay101State_SetNextRandOf6(Overlay101State *overlayState) {
+ 3086 SlotsMinigame_PlayTask_StartTask                                       | static void SlotsMinigame_PlayTask_StartTask(Overlay101State *overlayState) {
+ 3098 SlotsMinigame_PlayTask_DoneTask                                        | static void SlotsMinigame_PlayTask_DoneTask(Overlay101State *param0) {
+ 3103 SlotsMinigame_PlayTask_StartPayoutCollection                           | static void SlotsMinigame_PlayTask_StartPayoutCollection(Overlay101State *param0) {
+ 3110 SlotsMinigame_PlayTask_IsPayoutCollected                               | static int SlotsMinigame_PlayTask_IsPayoutCollected(Overlay101State *param0) {
+ 3115 SlotsMinigame_Play_TaskCallback                                        | static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args) {
+ 3190 SlotsMinigame_PlayTask_InitAnimationManagers                           | static void SlotsMinigame_PlayTask_InitAnimationManagers(SlotsMinigame_Play_TaskArgs *taskArgs) {
+ 3211 SlotsMinigame_InitAnimationManagerTask                                 | static void SlotsMinigame_InitAnimationManagerTask(Overlay101State *param0) {
+ 3223 SlotsMinigame_DoneAnimationManagerTask                                 | static void SlotsMinigame_DoneAnimationManagerTask(Overlay101State *param0) {
+ 3231 SlotsMinigame_SetAnimationState                                        | static void SlotsMinigame_SetAnimationState(Overlay101State *param0, u32 param1) {
+ 3243 SlotsMinigame_IsAnimationDone                                          | static int SlotsMinigame_IsAnimationDone(Overlay101State *param0) {
+ 3251 SlotsMinigame_InitBonusDisplays                                        | static void SlotsMinigame_InitBonusDisplays(Overlay101State *param0) {
+ 3262 SlotsMinigame_FinishBonusDisplays                                      | static void SlotsMinigame_FinishBonusDisplays(Overlay101State *param0) {
+ 3274 SlotsMinigame_SystemTask_IterateAnimationFunctions                     | static void SlotsMinigame_SystemTask_IterateAnimationFunctions(SysTask *sysTask, void *aniManPtr) {
+ 3287 ov101_021D4844                                                         | static int ov101_021D4844(Overlay101_AnimationManager *param0) {
+ 3297 ov101_021D485C                                                         | static int ov101_021D485C(Overlay101_AnimationManager *param0) {
+ 3311 ov101_021D4880                                                         | static int ov101_021D4880(Overlay101_AnimationManager *param0) {
+ 3326 SlotsMinigame_ReturnZero                                               | static int SlotsMinigame_ReturnZero(Overlay101_AnimationManager *param0) {
+ 3344 Overlay101_AnimationManager_SetPopupState4                             | static int Overlay101_AnimationManager_SetPopupState4(Overlay101_AnimationManager *param0) {
+ 3351 SlotsMinigame_FinishAnimationManagerOnPopupDone                        | static int SlotsMinigame_FinishAnimationManagerOnPopupDone(Overlay101_AnimationManager *param0) {
+ 3368 ov101_021D48E8                                                         | static int ov101_021D48E8(Overlay101_AnimationManager *param0) {
+ 3375 ov101_021D4900                                                         | static int ov101_021D4900(Overlay101_AnimationManager *param0) {
+ 3386 ov101_021D492C                                                         | static int ov101_021D492C(Overlay101_AnimationManager *param0) {
+ 3397 ov101_021D4954                                                         | static int ov101_021D4954(Overlay101_AnimationManager *param0) {
+ 3416 ov101_021D4978                                                         | static int ov101_021D4978(Overlay101_AnimationManager *param0) {
+ 3424 ov101_021D4998                                                         | static int ov101_021D4998(Overlay101_AnimationManager *param0) {
+ 3437 ov101_021D49CC                                                         | static int ov101_021D49CC(Overlay101_AnimationManager *param0) {
+ 3447 ov101_021D49EC                                                         | static int ov101_021D49EC(Overlay101_AnimationManager *param0) {
+ 3466 ov101_021D4A10                                                         | static int ov101_021D4A10(Overlay101_AnimationManager *param0) {
+ 3475 ov101_021D4A30                                                         | static int ov101_021D4A30(Overlay101_AnimationManager *param0) {
+ 3489 ov101_021D4A5C                                                         | static int ov101_021D4A5C(Overlay101_AnimationManager *param0) {
+ 3509 ov101_021D4A8C                                                         | static int ov101_021D4A8C(Overlay101_AnimationManager *param0) {
+ 3521 ov101_021D4AB8                                                         | static int ov101_021D4AB8(Overlay101_AnimationManager *param0) {
+ 3547 ov101_021D4AFC                                                         | static int ov101_021D4AFC(Overlay101_AnimationManager *param0) {
+ 3559 ov101_021D4B14                                                         | static int ov101_021D4B14(Overlay101_AnimationManager *param0) {
+ 3568 ov101_021D4B38                                                         | static int ov101_021D4B38(Overlay101_AnimationManager *param0) {
+ 3581 ov101_021D4B6C                                                         | static int ov101_021D4B6C(Overlay101_AnimationManager *param0) {
+ 3594 ov101_021D4BA0                                                         | static int ov101_021D4BA0(Overlay101_AnimationManager *param0) {
+ 3607 ov101_021D4BC4                                                         | static int ov101_021D4BC4(Overlay101_AnimationManager *param0) {
+ 3627 ov101_021D4BE8                                                         | static int ov101_021D4BE8(Overlay101_AnimationManager *param0) {
+ 3640 ov101_021D4C04                                                         | static int ov101_021D4C04(Overlay101_AnimationManager *param0) {
+ 3653 ov101_021D4C20                                                         | static int ov101_021D4C20(Overlay101_AnimationManager *param0) {
+ 3666 ov101_021D4C3C                                                         | static int ov101_021D4C3C(Overlay101_AnimationManager *param0) {
+ 3675 ov101_021D4C60                                                         | static int ov101_021D4C60(Overlay101_AnimationManager *param0) {
+ 3689 ov101_021D4C98                                                         | static int ov101_021D4C98(Overlay101_AnimationManager *param0) {
+ 3702 ov101_021D4CBC                                                         | static int ov101_021D4CBC(Overlay101_AnimationManager *param0) {
+ 3714 ov101_021D4CEC                                                         | static int ov101_021D4CEC(Overlay101_AnimationManager *param0) {
+ 3725 ov101_021D4D14                                                         | static int ov101_021D4D14(Overlay101_AnimationManager *param0) {
+ 3762 ov101_021D4D38                                                         | static void ov101_021D4D38(Overlay101State *param0) {
+ 3815 ov101_021D4EA4                                                         | static void ov101_021D4EA4(Overlay101State *param0) {
+ 3820 ov101_021D4EA8                                                         | static void ov101_021D4EA8(NNSG2dPaletteData *param0, int param1, u16 *param2) {
+ 3832 ov101_021D4EC0                                                         | static void ov101_021D4EC0(u16 param0, u16 param1, u16 param2, u16 *param3) {
+ 3844 ov101_021D4F18                                                         | static void ov101_021D4F18(const u16 *param0, const u16 *param1, u16 param2, u16 *param3) {
+ 3854 ov101_021D4F40                                                         | static void ov101_021D4F40(Overlay101State *param0, u32 param1, int param2, u16 *param3) {
+ 3868 ov101_021D4F58                                                         | static void ov101_021D4F58(Overlay101State *param0, SlotsMinigame_Payline param1) {
+ 3877 ov101_021D4F78                                                         | static void ov101_021D4F78(Overlay101State *param0, SlotsMinigame_Payline param1) {
+ 3889 ov101_021D4FB8                                                         | static void ov101_021D4FB8(Overlay101State *param0, SlotsMinigame_Payline param1) {
+ 3901 ov101_021D4FF8                                                         | static void ov101_021D4FF8(Overlay101State *param0) {
+ 3912 ov101_021D5010                                                         | static void ov101_021D5010(Overlay101State *param0) {
+ 3924 SlotsMinigame_PlayTask_InitOverworldAnimationManager                   | static OverworldAnimManager *SlotsMinigame_PlayTask_InitOverworldAnimationManager(Overlay101State *overlayState, SlotsMinigame_Payline play_1_0_state, u32 param2) {
+ 3939 ov101_021D505C                                                         | static int ov101_021D505C(OverworldAnimManager *param0) {
+ 3945 ov101_021D5068                                                         | static int ov101_021D5068(OverworldAnimManager *param0, void *param1) {
+ 3959 ov101_021D508C                                                         | static void ov101_021D508C(OverworldAnimManager *param0, void *param1) {
+ 3965 ov101_021D5098                                                         | static void ov101_021D5098(OverworldAnimManager *param0, void *param1) {
+ 4066 ov101_021D5200                                                         | static void ov101_021D5200(Overlay101State *param0) {
+ 4074 ov101_021D5244                                                         | static void ov101_021D5244(Overlay101State *param0) {
+ 4172 ov101_021D5268                                                         | static void ov101_021D5268(UnkStruct_ov101_021D5388 *param0) {
+ 4241 ov101_021D5388                                                         | static int ov101_021D5388(OverworldAnimManager *param0, void *param1) {
+ 4251 ov101_021D53A0                                                         | static void ov101_021D53A0(OverworldAnimManager *param0, void *param1) {
+ 4256 ov101_021D53A4                                                         | static void ov101_021D53A4(OverworldAnimManager *param0, void *param1) {
+ 4270 ov101_021D53B0                                                         | static void ov101_021D53B0(Overlay101State *param0) {
+ 4281 ov101_021D53D4                                                         | static void ov101_021D53D4(Overlay101State *param0) {
+ 4292 ov101_021D53F8                                                         | static void ov101_021D53F8(Overlay101State *param0, int param1) {
+ 4305 ov101_021D542C                                                         | static void ov101_021D542C(SysTask *param0, void *param1) {
+ 4330 ov101_021D548C                                                         | static void ov101_021D548C(SysTask *param0, void *param1) {
+ 4355 ov101_021D54EC                                                         | static void ov101_021D54EC(SysTask *param0, void *param1) {
+ 4406 SlotsMinigame_GetReelSymbolAtOffset                                    | SlotsMinigame_ReelSymbol SlotsMinigame_GetReelSymbolAtOffset(Overlay101State *overlayState, SlotsMinigame_ReelIndex reelIndex, int offset) {
+ 4417 SlotsMinigame_GetVisibleReelSymbol                                     | SlotsMinigame_ReelSymbol SlotsMinigame_GetVisibleReelSymbol(Overlay101State *overlayState, SlotsMinigame_ReelIndex reelIndex, int offset) {
+ 4428 SlotsMinigame_GetButtonPressState                                      | static int SlotsMinigame_GetButtonPressState(u32 param0) {
+ 4443 SlotsMinigame_GetSymbolFromFlags                                       | static SlotsMinigame_ReelSymbol SlotsMinigame_GetSymbolFromFlags(u32 param0) {
+ 4472 SlotsMinigame_CheckTopPayline                                          | static SlotsMinigame_ReelSymbol SlotsMinigame_CheckTopPayline(Overlay101State *param0) {
+ 4485 SlotsMinigame_CheckMiddlePayline                                       | static SlotsMinigame_ReelSymbol SlotsMinigame_CheckMiddlePayline(Overlay101State *param0) {
+ 4498 SlotsMinigame_CheckBottomPayline                                       | static SlotsMinigame_ReelSymbol SlotsMinigame_CheckBottomPayline(Overlay101State *param0) {
+ 4511 SlotsMinigame_CheckDiagonalDownPayline                                 | static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalDownPayline(Overlay101State *param0) {
+ 4524 SlotsMinigame_CheckDiagonalUpPayline                                   | static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalUpPayline(Overlay101State *param0) {
+ 4537 SlotsMinigame_GetWinningLines                                          | static SlotsMinigame_ReelSymbol SlotsMinigame_GetWinningLines(Overlay101State *param0, u32 param1, u32 *param2) {
+ 4582 SlotsMinigame_GetMiddleLineWin                                         | static SlotsMinigame_ReelSymbol SlotsMinigame_GetMiddleLineWin(Overlay101State *param0, u32 param1, u32 *param2) {
+ 4597 SlotsMinigame_GetSymbolVariantFromFlags                                | static SlotsMinigame_SymbolVariant SlotsMinigame_GetSymbolVariantFromFlags(u32 param0) {
+ 4619 SlotsMinigame_ClearInputSequence                                       | static void SlotsMinigame_ClearInputSequence(Overlay101State *param0) {
+ 4629 SlotsMinigame_AppendInputSequence                                      | static void SlotsMinigame_AppendInputSequence(Overlay101State *param0, u32 param1) {
+ 4645 SlotsMinigame_IsInputSequenceCorrect                                   | static int SlotsMinigame_IsInputSequenceCorrect(Overlay101State *param0) {
+ 4661 SlotsMinigame_IsInputSequenceCorrectForRandom                          | static int SlotsMinigame_IsInputSequenceCorrectForRandom(Overlay101State *param0) {
+ 4677 SlotsMinigame_SetReelWindowHighlighted                                 | static void SlotsMinigame_SetReelWindowHighlighted(Overlay101State *param0, SlotsMinigame_ReelIndex param1) {
+ 4685 SlotsMinigame_SetReelWindowNormal                                      | static void SlotsMinigame_SetReelWindowNormal(Overlay101State *param0, SlotsMinigame_ReelIndex param1) {
+ 4693 SlotsMinigame_GetPayout                                                | static u32 SlotsMinigame_GetPayout(Overlay101State *param0) {
