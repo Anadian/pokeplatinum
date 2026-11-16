@@ -29,6 +29,11 @@
 - Do not use any commands, `git` or otherwise, to change the state of any file outside of `ai-tmp` "thinking" files and possibly another data source which may be added to if given explicit permission.
 - This is a purely probing invocation. You may read any file in the repository to gather context and use git to gather information, but no `git reset` under any condition.
 
+## Timestamp
+- Whenever asked to add a timestamp, the perfered format is a ISO-8601 and RFC-3339 compatible "datetime" string in UTC (zulu) timezone.
+- For example: Unix epoch would be `1970-01-01T00:00:00Z`.
+- If the timestamp is going to appear in a filepath or URL, replace the ':'s with '-'s for a URL-safe variant: e.g. `1970-01-01T00-00-00Z`.
+
 # Operations
 ## Analyse
 - A strictly **non-destructive** operation.
@@ -64,3 +69,18 @@
 - This will most likely involve renaming symbols per the instructions specified in the `Symbol Rename` section.
 - Due to the sensitive and destructive nature of this, stating clearly what actions you plan to take, ensuring that git is in a clean state (all changes committed), and awaiting user confirmation before any action is taken is a necessity.
 - Before you take any action: present your understanding of your synthesised ruleset (combining rules from `symbols.md`, `analyse.md` and this file (`transform-prompt.md`)) and await user confirmation that you understand the task at hand before you do anything else.
+
+## Logging
+- This is a destructive operation but, along with renames, shouldn't actually alter the functionality of any code.
+- You will be asked to add or remove logging (via the macros defined in `include/cno_debug.h`) to functions depending on the function's runtime conditions.
+- Use REC_LOGX macros at the beginning of functions to log the received function arguments (note there are only macros for 0 to 2 arguments).
+- Use RET_LOGX to log a function's return value (or simply that it has returned).
+- Do not contort any of the other code around these macros: for example, if a function, deemed worth logging, has multiple return statements, place a RET_LOG macro before each one; do not modify the code to cache the return value have a single return statement. While usually something like that would be preferrable, remember that our goal here is replicating a legacy codebase, not necessarily writing newer better code.
+- This may take awhile so track which functions logging has been added to, or removed from, in a JSON object at `ai-tmp/logging.json`. The format of this file will resemble `symbols.json` and similarly be a sequential, cumulative log of changes.
+- Each entry in the log will contain the properties: 
+	1. `file` with the name of the file changed.
+	2. `line` with the changed line.
+	3. `function` with the name of the function changed.
+	4. `macro` with the specific REX_LOGX added or removed.
+	5. Either `added` with a timestamp (per `Timestamp`) or removed with the same timestamp format.
+
