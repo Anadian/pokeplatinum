@@ -8612,36 +8612,48 @@
     "changeType": "rename",
     "original": "ov101_021D48A8",
     "current": "SlotsMinigame_ReturnZero",
-    "symbolType": "subroutine"
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_FinishAnimationManagerOnPopupDone": {
     "changeType": "rename",
     "original": "ov101_021D48C4",
     "current": "SlotsMinigame_FinishAnimationManagerOnPopupDone",
-    "symbolType": "subroutine"
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "Overlay101_AnimationManager_SetPopupState4": {
     "changeType": "rename",
     "original": "ov101_021D48AC",
     "current": "Overlay101_AnimationManager_SetPopupState4",
-    "symbolType": "subroutine"
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_SystemTask_IterateAnimationFunctions": {
     "changeType": "rename",
     "original": "ov101_021D4824",
     "current": "SlotsMinigame_SystemTask_IterateAnimationFunctions",
-    "symbolType": "subroutine"
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_SystemTask_IterateAnimationFunctions.sysTask": {
     "changeType": "rename",
     "original": "ov101_021D4824.param0",
     "current": "SlotsMinigame_SystemTask_IterateAnimationFunctions.sysTask",
-    "symbolType": "param"
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   },
   "SlotsMinigame_SystemTask_IterateAnimationFunctions.aniManPtr": {
     "changeType": "rename",
     "original": "ov101_021D4824.param1",
     "current": "SlotsMinigame_SystemTask_IterateAnimationFunctions.aniManPtr",
-    "symbolType": "param"
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   }
 }

@@ -193,7 +193,7 @@ static int SlotsMinigame_IsInputSequenceCorrectForRandom(Overlay101State *param0
 static void SlotsMinigame_SetReelWindowHighlighted(Overlay101State *param0, SlotsMinigame_ReelIndex param1);
 static void SlotsMinigame_SetReelWindowNormal(Overlay101State *param0, SlotsMinigame_ReelIndex param1);
 static u32 SlotsMinigame_GetPayout(Overlay101State *param0);
-static void ov101_021D4824(SysTask *param0, void *param1);
+static void SlotsMinigame_SystemTask_IterateAnimationFunctions(SysTask *sysTask, void *aniManPtr);
 static void ov101_021D542C(SysTask *param0, void *param1);
 static void ov101_021D548C(SysTask *param0, void *param1);
 static void ov101_021D54EC(SysTask *param0, void *param1);
@@ -3216,7 +3216,7 @@ static void SlotsMinigame_InitAnimationManagerTask(Overlay101State *param0)
     v0->animationState = 0;
     v0->step = 0;
     v0->overlayState = param0;
-    v0->task = SysTask_Start(ov101_021D4824, v0, 132);
+    v0->task = SysTask_Start(SlotsMinigame_SystemTask_IterateAnimationFunctions, v0, 132);
     RET_LOG0();
 }
 
@@ -3271,10 +3271,10 @@ static void SlotsMinigame_FinishBonusDisplays(Overlay101State *param0)
     RET_LOG0();
 }
 
-static void ov101_021D4824(SysTask *param0, void *param1)
+static void SlotsMinigame_SystemTask_IterateAnimationFunctions(SysTask *sysTask, void *aniManPtr)
 {
     int v0;
-    Overlay101_AnimationManager *v1 = param1;
+    Overlay101_AnimationManager *v1 = aniManPtr;
 
     int (*const *v2)(Overlay101_AnimationManager *);
 
@@ -3323,7 +3323,7 @@ static int ov101_021D4880(Overlay101_AnimationManager *param0)
     return 0;
 }
 
-static int ov101_021D48A8(Overlay101_AnimationManager *param0)
+static int SlotsMinigame_ReturnZero(Overlay101_AnimationManager *param0)
 {
     REC_LOG1(param0);
     RET_LOG1(0);
@@ -3331,24 +3331,24 @@ static int ov101_021D48A8(Overlay101_AnimationManager *param0)
 }
 
 static int (*const Unk_ov101_021D8648[])(Overlay101_AnimationManager *) = {
-    ov101_021D48A8,
+    SlotsMinigame_ReturnZero,
 };
 
 static int (*const Unk_ov101_021D8690[])(Overlay101_AnimationManager *) = {
     ov101_021D4844,
     ov101_021D485C,
     ov101_021D4880,
-    ov101_021D48A8,
+    SlotsMinigame_ReturnZero,
 };
 
-static int ov101_021D48AC(Overlay101_AnimationManager *param0)
+static int Overlay101_AnimationManager_SetPopupState4(Overlay101_AnimationManager *param0)
 {
     SlotsMinigame_Play_SetWinSymbolPopupState(param0->winSymbolPopupManager, SLOTSMINIGAME_WIN_SYMBOL_POPUP_STATE_04);
     param0->step++;
     return 0;
 }
 
-static int ov101_021D48C4(Overlay101_AnimationManager *param0)
+static int SlotsMinigame_FinishAnimationManagerOnPopupDone(Overlay101_AnimationManager *param0)
 {
     if (SlotsMinigame_Play_IsWinSymbolPopupDone(param0->winSymbolPopupManager) == 1) {
         OverworldAnimManager_Finish(param0->winSymbolPopupManager);
@@ -3360,9 +3360,9 @@ static int ov101_021D48C4(Overlay101_AnimationManager *param0)
 }
 
 static int (*const Unk_ov101_021D8678[])(Overlay101_AnimationManager *work) = {
-    ov101_021D48AC,
-    ov101_021D48C4,
-    ov101_021D48A8,
+    Overlay101_AnimationManager_SetPopupState4,
+    SlotsMinigame_FinishAnimationManagerOnPopupDone,
+    SlotsMinigame_ReturnZero,
 };
 
 static int ov101_021D48E8(Overlay101_AnimationManager *param0)
@@ -3410,7 +3410,7 @@ static int (*const Unk_ov101_021D8714[])(Overlay101_AnimationManager *) = {
     ov101_021D4900,
     ov101_021D492C,
     ov101_021D4954,
-    ov101_021D48A8,
+    SlotsMinigame_ReturnZero,
 };
 
 static int ov101_021D4978(Overlay101_AnimationManager *param0)
@@ -3460,7 +3460,7 @@ static int (*const Unk_ov101_021D86EC[])(Overlay101_AnimationManager *) = {
     ov101_021D4998,
     ov101_021D49CC,
     ov101_021D49EC,
-    ov101_021D48A8,
+    SlotsMinigame_ReturnZero,
 };
 
 static int ov101_021D4A10(Overlay101_AnimationManager *param0)
@@ -3503,7 +3503,7 @@ static int (*const Unk_ov101_021D86A0[])(Overlay101_AnimationManager *) = {
     ov101_021D4A10,
     ov101_021D4A30,
     ov101_021D4A5C,
-    ov101_021D48A8,
+    SlotsMinigame_ReturnZero,
 };
 
 static int ov101_021D4A8C(Overlay101_AnimationManager *param0)
@@ -3541,7 +3541,7 @@ static int ov101_021D4AB8(Overlay101_AnimationManager *param0)
 static int (*const Unk_ov101_021D8684[])(Overlay101_AnimationManager *) = {
     ov101_021D4A8C,
     ov101_021D4AB8,
-    ov101_021D48A8,
+    SlotsMinigame_ReturnZero,
 };
 
 static int ov101_021D4AFC(Overlay101_AnimationManager *param0)
@@ -3553,7 +3553,7 @@ static int ov101_021D4AFC(Overlay101_AnimationManager *param0)
 
 static int (*const Unk_ov101_021D8654[])(Overlay101_AnimationManager *) = {
     ov101_021D4AFC,
-    ov101_021D48A8
+    SlotsMinigame_ReturnZero
 };
 
 static int ov101_021D4B14(Overlay101_AnimationManager *param0)
@@ -3621,7 +3621,7 @@ static int (*const Unk_ov101_021D8728[])(Overlay101_AnimationManager *) = {
     ov101_021D4B6C,
     ov101_021D4BA0,
     ov101_021D4BC4,
-    ov101_021D48A8,
+    SlotsMinigame_ReturnZero,
 };
 
 static int ov101_021D4BE8(Overlay101_AnimationManager *param0)
@@ -3634,7 +3634,7 @@ static int ov101_021D4BE8(Overlay101_AnimationManager *param0)
 
 static int (*const Unk_ov101_021D8664[])(Overlay101_AnimationManager *) = {
     ov101_021D4BE8,
-    ov101_021D48A8
+    SlotsMinigame_ReturnZero
 };
 
 static int ov101_021D4C04(Overlay101_AnimationManager *param0)
@@ -3647,7 +3647,7 @@ static int ov101_021D4C04(Overlay101_AnimationManager *param0)
 
 static int (*const Unk_ov101_021D865C[])(Overlay101_AnimationManager *) = {
     ov101_021D4C04,
-    ov101_021D48A8,
+    SlotsMinigame_ReturnZero,
 };
 
 static int ov101_021D4C20(Overlay101_AnimationManager *param0)
@@ -3660,7 +3660,7 @@ static int ov101_021D4C20(Overlay101_AnimationManager *param0)
 
 static int (*const Unk_ov101_021D864C[])(Overlay101_AnimationManager *) = {
     ov101_021D4C20,
-    ov101_021D48A8
+    SlotsMinigame_ReturnZero
 };
 
 static int ov101_021D4C3C(Overlay101_AnimationManager *param0)
@@ -3740,7 +3740,7 @@ static int (*const Unk_ov101_021D8758[])(Overlay101_AnimationManager *) = {
     ov101_021D4CBC,
     ov101_021D4CEC,
     ov101_021D4D14,
-    ov101_021D48A8
+    SlotsMinigame_ReturnZero
 };
 
 static int (*const *const SlotsMinigame_PointerToPointerToAnimationFunction[13])(Overlay101_AnimationManager *) = {
