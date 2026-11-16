@@ -1,0 +1,1300 @@
+{
+  "entries": [
+    {
+      "current": "ov101_021D1A28",
+      "line": 48,
+      "proposed": "SlotsMinigame_Play_Start",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1A4C",
+      "line": 49,
+      "proposed": "SlotsMinigame_Play_End",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1AAC",
+      "line": 50,
+      "proposed": "SlotsMinigame_Play_Update",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1A68",
+      "line": 51,
+      "proposed": "SlotsMinigame_RandomizeReelPositions",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8838",
+      "line": 52,
+      "proposed": "sSlotsMinigame_PlayStateFuncs",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D86C4",
+      "line": 53,
+      "proposed": "sSlotsMinigame_ReelTaskFuncs",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D87A8",
+      "line": 54,
+      "proposed": "sSlotsMinigame_InputSequenceVariants",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8740",
+      "line": 55,
+      "proposed": "sSlotsMinigame_ReelWindowTilemapCoords",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D9E60",
+      "line": 56,
+      "proposed": "sSlotsMinigame_PaylinePaletteSlots",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D86B0",
+      "line": 57,
+      "proposed": "sSlotsMinigame_PaylinePaletteAnimationFuncs",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8700",
+      "line": 58,
+      "proposed": "sSlotsMinigame_PaylinePaletteKeyframeAnimationFuncs",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8938",
+      "line": 59,
+      "proposed": "sSlotsMinigame_PaylinePaletteKeyframes",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1AD0",
+      "line": 74,
+      "proposed": "SlotsMinigame_PlayState_InitRound",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1B40",
+      "line": 75,
+      "proposed": "SlotsMinigame_PlayState_WaitForWager",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1B9C",
+      "line": 76,
+      "proposed": "SlotsMinigame_PlayState_ConfirmWager",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1BD0",
+      "line": 77,
+      "proposed": "SlotsMinigame_PlayState_StartSpin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1C9C",
+      "line": 78,
+      "proposed": "SlotsMinigame_PlayState_WaitForLuckyStop",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1CBC",
+      "line": 79,
+      "proposed": "SlotsMinigame_PlayState_LuckyStopInput",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1DB4",
+      "line": 80,
+      "proposed": "SlotsMinigame_PlayState_WaitForReels",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1DEC",
+      "line": 81,
+      "proposed": "SlotsMinigame_PlayState_EvaluatePaylines",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1E54",
+      "line": 82,
+      "proposed": "SlotsMinigame_PlayState_NoWin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1E68",
+      "line": 83,
+      "proposed": "SlotsMinigame_PlayState_WaitForNoWin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1E84",
+      "line": 84,
+      "proposed": "SlotsMinigame_PlayState_NoWinWithSymbolFlags",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D1E9C",
+      "line": 85,
+      "proposed": "SlotsMinigame_PlayState_WaitForNoWinAnimation",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1EBC",
+      "line": 86,
+      "proposed": "SlotsMinigame_PlayState_Win",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1EEC",
+      "line": 87,
+      "proposed": "SlotsMinigame_PlayState_WaitForWinPayout",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1F34",
+      "line": 88,
+      "proposed": "SlotsMinigame_PlayState_ClefairyWin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1F54",
+      "line": 89,
+      "proposed": "SlotsMinigame_PlayState_WaitForClefairyBonusSpin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D1FA0",
+      "line": 90,
+      "proposed": "SlotsMinigame_PlayState_NoPaylineWinWithWinFlags",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D1FC8",
+      "line": 91,
+      "proposed": "SlotsMinigame_PlayState_StartWinFlagsAnimation",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D1FF4",
+      "line": 92,
+      "proposed": "SlotsMinigame_PlayState_WaitForWinFlagsAnimation",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D200C",
+      "line": 93,
+      "proposed": "SlotsMinigame_PlayState_ClefairyFlagWin",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D203C",
+      "line": 94,
+      "proposed": "SlotsMinigame_PlayState_WaitForClefairyFlagWin",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D2088",
+      "line": 95,
+      "proposed": "SlotsMinigame_PlayState_SymbolFlagWin",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D20B0",
+      "line": 96,
+      "proposed": "SlotsMinigame_PlayState_WaitForSymbolFlagWin",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D20FC",
+      "line": 97,
+      "proposed": "SlotsMinigame_PlayState_EnterThreeCoinMode",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2114",
+      "line": 98,
+      "proposed": "SlotsMinigame_PlayState_StartFreeThreeCoinSpin",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D212C",
+      "line": 99,
+      "proposed": "SlotsMinigame_PlayState_InitThreeCoinRound",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2198",
+      "line": 100,
+      "proposed": "SlotsMinigame_PlayState_WaitForThreeCoinWager",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D21F4",
+      "line": 101,
+      "proposed": "SlotsMinigame_PlayState_ConfirmThreeCoinWager",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2228",
+      "line": 102,
+      "proposed": "SlotsMinigame_PlayState_StartThreeCoinSpin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D22D0",
+      "line": 103,
+      "proposed": "SlotsMinigame_PlayState_WaitForThreeCoinLuckyStop",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D22F0",
+      "line": 104,
+      "proposed": "SlotsMinigame_PlayState_ThreeCoinLuckyStopInput",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D23E8",
+      "line": 105,
+      "proposed": "SlotsMinigame_PlayState_WaitForThreeCoinReels",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2420",
+      "line": 106,
+      "proposed": "SlotsMinigame_PlayState_EvaluateThreeCoinPaylines",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2464",
+      "line": 107,
+      "proposed": "SlotsMinigame_PlayState_ThreeCoinNoWin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2480",
+      "line": 108,
+      "proposed": "SlotsMinigame_PlayState_WaitForThreeCoinNoWin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D24A0",
+      "line": 109,
+      "proposed": "SlotsMinigame_PlayState_ThreeCoinWin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D24D0",
+      "line": 110,
+      "proposed": "SlotsMinigame_PlayState_WaitForThreeCoinWinPayout",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D24F0",
+      "line": 111,
+      "proposed": "SlotsMinigame_PlayState_ThreeCoinClefairyWin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2510",
+      "line": 112,
+      "proposed": "SlotsMinigame_PlayState_WaitForThreeCoinClefairyBonusSpin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D254C",
+      "line": 113,
+      "proposed": "SlotsMinigame_PlayState_ThreeCoinBigWin",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D2598",
+      "line": 114,
+      "proposed": "SlotsMinigame_PlayState_WaitForThreeCoinBigWinPayout",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D25C4",
+      "line": 115,
+      "proposed": "SlotsMinigame_PlayState_StartBonus",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D25DC",
+      "line": 116,
+      "proposed": "SlotsMinigame_PlayState_InitBonusRound",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2628",
+      "line": 117,
+      "proposed": "SlotsMinigame_PlayState_InitBonusSpin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D269C",
+      "line": 118,
+      "proposed": "SlotsMinigame_PlayState_WaitForBonusWager",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2704",
+      "line": 119,
+      "proposed": "SlotsMinigame_PlayState_ConfirmBonusWager",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2738",
+      "line": 120,
+      "proposed": "SlotsMinigame_PlayState_StartBonusSpin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2828",
+      "line": 121,
+      "proposed": "SlotsMinigame_PlayState_WaitForBonusLuckyStop",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2850",
+      "line": 122,
+      "proposed": "SlotsMinigame_PlayState_BonusLuckyStopInput",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2950",
+      "line": 123,
+      "proposed": "SlotsMinigame_PlayState_WaitForBonusReels",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2988",
+      "line": 124,
+      "proposed": "SlotsMinigame_PlayState_EvaluateBonusPayline",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D29C0",
+      "line": 125,
+      "proposed": "SlotsMinigame_PlayState_BonusNoWin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D29E4",
+      "line": 126,
+      "proposed": "SlotsMinigame_PlayState_BonusWin",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2A18",
+      "line": 127,
+      "proposed": "SlotsMinigame_PlayState_WaitForBonusPayout",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2A44",
+      "line": 128,
+      "proposed": "SlotsMinigame_PlayState_EndBonusSpins",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2A78",
+      "line": 129,
+      "proposed": "SlotsMinigame_PlayState_ResolveBonusChance",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D2AC8",
+      "line": 130,
+      "proposed": "SlotsMinigame_PlayState_WaitForBonusChanceFailure",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D2AE0",
+      "line": 131,
+      "proposed": "SlotsMinigame_PlayState_WaitForBonusChanceSuccess",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D2AF8",
+      "line": 132,
+      "proposed": "SlotsMinigame_PlayState_FinishBonus",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2B28",
+      "line": 133,
+      "proposed": "SlotsMinigame_PlayState_ShowNeedThreeCoinsMessage",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D2B3C",
+      "line": 134,
+      "proposed": "SlotsMinigame_PlayState_ShowNoCoinsMessage",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D2B50",
+      "line": 135,
+      "proposed": "SlotsMinigame_PlayState_ShowCoinLimitMessage",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D2B64",
+      "line": 136,
+      "proposed": "SlotsMinigame_PlayState_WaitForMessageDismiss",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D2D88",
+      "line": 163,
+      "proposed": "SlotsMinigame_ReelTask",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2D88",
+      "line": 169,
+      "proposed": "SlotsMinigame_ReelTask_SelectLuckyStopTarget",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2DC0",
+      "line": 170,
+      "proposed": "SlotsMinigame_ReelTask_SelectBonusLuckyStopTarget",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2DE0",
+      "line": 171,
+      "proposed": "SlotsMinigame_ReelTask_SelectLuckyStopTargetForReel0",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2E1C",
+      "line": 172,
+      "proposed": "SlotsMinigame_ReelTask_SelectLuckyStopTargetForReel1",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2E58",
+      "line": 173,
+      "proposed": "SlotsMinigame_ReelTask_SelectLuckyStopTargetForReel2",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D2E94",
+      "line": 174,
+      "proposed": "SlotsMinigame_ReelTask_FindTargetSymbolForReel0",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D2FAC",
+      "line": 175,
+      "proposed": "SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel0",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D32EC",
+      "line": 176,
+      "proposed": "SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D3394",
+      "line": 177,
+      "proposed": "SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D3738",
+      "line": 178,
+      "proposed": "SlotsMinigame_ReelTask_FindBonusTargetSymbol",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D3780",
+      "line": 179,
+      "proposed": "SlotsMinigame_ReelTask_SelectNonWinningStop",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D3830",
+      "line": 180,
+      "proposed": "SlotsMinigame_ReelTask_SelectNonWinningBonusStop",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D38E4",
+      "line": 181,
+      "proposed": "SlotsMinigame_CountStoppedReels",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D38FC",
+      "line": 182,
+      "proposed": "SlotsMinigame_ReelTask_AreOtherReelsSpinning",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D394C",
+      "line": 183,
+      "proposed": "SlotsMinigame_ReelTask_GetCandidateTargetOffsets",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D3AF0",
+      "line": 184,
+      "proposed": "SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D3B34",
+      "line": 185,
+      "proposed": "SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D3B50",
+      "line": 186,
+      "proposed": "SlotsMinigame_ReelTask_WouldReel0StopWin",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D3C9C",
+      "line": 187,
+      "proposed": "SlotsMinigame_ReelTask_WouldReel1StopWin",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D3DD4",
+      "line": 188,
+      "proposed": "SlotsMinigame_ReelTask_WouldReel2StopWin",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D3F0C",
+      "line": 189,
+      "proposed": "SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D3F58",
+      "line": 190,
+      "proposed": "SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D3FA0",
+      "line": 191,
+      "proposed": "SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D3FE8",
+      "line": 192,
+      "proposed": "SlotsMinigame_AdvanceReelPosition",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4024",
+      "line": 193,
+      "proposed": "SlotsMinigame_AdvanceReelToSymbolBoundary",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8648",
+      "line": 218,
+      "proposed": "sSlotsMinigame_Animation_IdleSteps",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8690",
+      "line": 219,
+      "proposed": "sSlotsMinigame_Animation_StartSpinSteps",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "Unk_ov101_021D8678",
+      "line": 220,
+      "proposed": "sSlotsMinigame_Animation_HideWinPopupSteps",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8714",
+      "line": 221,
+      "proposed": "sSlotsMinigame_Animation_WinSteps",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D86A0",
+      "line": 223,
+      "proposed": "sSlotsMinigame_Animation_BonusChanceFailedSteps",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8684",
+      "line": 224,
+      "proposed": "sSlotsMinigame_Animation_BonusInputSequenceSteps",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8654",
+      "line": 225,
+      "proposed": "sSlotsMinigame_Animation_IdleClefairySteps",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8728",
+      "line": 226,
+      "proposed": "sSlotsMinigame_Animation_FinishBonusSteps",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "Unk_ov101_021D8664",
+      "line": 227,
+      "proposed": "sSlotsMinigame_Animation_ThreeCoinSpinStartSteps",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D865C",
+      "line": 228,
+      "proposed": "sSlotsMinigame_Animation_ThreeCoinWinSteps",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D864C",
+      "line": 229,
+      "proposed": "sSlotsMinigame_Animation_WinSymbolPopupSteps",
+      "confidence": "high"
+    },
+    {
+      "current": "Unk_ov101_021D8758",
+      "line": 230,
+      "proposed": "sSlotsMinigame_Animation_BonusChanceSuccessSteps",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D4844",
+      "line": 236,
+      "proposed": "SlotsMinigame_Animation_StartSpin_InitWinSymbolPopup",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D485C",
+      "line": 237,
+      "proposed": "SlotsMinigame_Animation_StartSpin_SetPopupState1",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4880",
+      "line": 238,
+      "proposed": "SlotsMinigame_Animation_StartSpin_SetPopupState5",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D48E8",
+      "line": 239,
+      "proposed": "SlotsMinigame_Animation_Win_SetPopupState2",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4900",
+      "line": 240,
+      "proposed": "SlotsMinigame_Animation_Win_InitLeverAndClefairy",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D492C",
+      "line": 241,
+      "proposed": "SlotsMinigame_Animation_Win_SetClefairyState1",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4954",
+      "line": 242,
+      "proposed": "SlotsMinigame_Animation_Win_Finish",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4978",
+      "line": 243,
+      "proposed": "SlotsMinigame_Animation_WinNoPopup_InitLever",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D4998",
+      "line": 244,
+      "proposed": "SlotsMinigame_Animation_WinNoPopup_FinishLeverAndClefairy",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D49CC",
+      "line": 245,
+      "proposed": "SlotsMinigame_Animation_WinNoPopup_SetPopupState4",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D49EC",
+      "line": 246,
+      "proposed": "SlotsMinigame_Animation_WinNoPopup_FinishPopup",
+      "confidence": "medium"
+    },
+    {
+      "current": "ov101_021D4A10",
+      "line": 247,
+      "proposed": "SlotsMinigame_Animation_BonusChanceFailed_InitCurtain",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4A30",
+      "line": 248,
+      "proposed": "SlotsMinigame_Animation_BonusChanceFailed_WaitForCry",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4A5C",
+      "line": 249,
+      "proposed": "SlotsMinigame_Animation_BonusChanceFailed_FinishCurtain",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4A8C",
+      "line": 250,
+      "proposed": "SlotsMinigame_Animation_BonusInputSequence_Init",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4AB8",
+      "line": 251,
+      "proposed": "SlotsMinigame_Animation_BonusInputSequence_Update",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4AFC",
+      "line": 252,
+      "proposed": "SlotsMinigame_Animation_IdleClefairy_SetClefairyState3",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4B14",
+      "line": 253,
+      "proposed": "SlotsMinigame_Animation_FinishBonus_FinishDisplays",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4B38",
+      "line": 254,
+      "proposed": "SlotsMinigame_Animation_FinishBonus_FinishLeverAndClefairy",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4B6C",
+      "line": 255,
+      "proposed": "SlotsMinigame_Animation_FinishBonus_InitTextAndDisplays",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4BA0",
+      "line": 256,
+      "proposed": "SlotsMinigame_Animation_FinishBonus_WaitForPopup",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4BC4",
+      "line": 257,
+      "proposed": "SlotsMinigame_Animation_FinishBonus_FinishPopup",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4BE8",
+      "line": 258,
+      "proposed": "SlotsMinigame_Animation_ThreeCoinSpinStart_SetClefairyState4",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4C04",
+      "line": 259,
+      "proposed": "SlotsMinigame_Animation_ThreeCoinWin_SetClefairyState8",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4C20",
+      "line": 260,
+      "proposed": "SlotsMinigame_Animation_WinSymbolPopup_SetPopupState6",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4C3C",
+      "line": 261,
+      "proposed": "SlotsMinigame_Animation_BonusChanceSuccess_InitLeverAndClefairy",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D4C60",
+      "line": 262,
+      "proposed": "SlotsMinigame_Animation_BonusChanceSuccess_FinishLeverAndClefairy",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D4C98",
+      "line": 263,
+      "proposed": "SlotsMinigame_Animation_BonusChanceSuccess_WaitForPopup",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D4CBC",
+      "line": 264,
+      "proposed": "SlotsMinigame_Animation_BonusChanceSuccess_InitLeverAndClefairyAgain",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D4CEC",
+      "line": 265,
+      "proposed": "SlotsMinigame_Animation_BonusChanceSuccess_SetClefairyState1",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D4D14",
+      "line": 266,
+      "proposed": "SlotsMinigame_Animation_BonusChanceSuccess_Finish",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D4EC0",
+      "line": 293,
+      "proposed": "SlotsMinigame_Color555",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D4EC0.unk_00_0",
+      "line": 294,
+      "proposed": "red",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D4EC0.unk_00_5",
+      "line": 295,
+      "proposed": "green",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D4EC0.unk_00_10",
+      "line": 296,
+      "proposed": "blue",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D4EC0.unk_00_15",
+      "line": 297,
+      "proposed": "unused",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D5388",
+      "line": 298,
+      "proposed": "SlotsMinigame_PaylinePaletteAnimationContext",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D5388.unk_00",
+      "line": 299,
+      "proposed": "unused_00",
+      "confidence": "medium"
+    },
+    {
+      "current": "UnkStruct_ov101_021D5388.unk_04",
+      "line": 300,
+      "proposed": "keyframeIndex",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D5388.unk_08",
+      "line": 301,
+      "proposed": "initialized",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D5388.unk_0C",
+      "line": 302,
+      "proposed": "waitTimer",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D5388.unk_10",
+      "line": 303,
+      "proposed": "unusedPayline",
+      "confidence": "medium"
+    },
+    {
+      "current": "UnkStruct_ov101_021D5388.unk_14",
+      "line": 304,
+      "proposed": "blendAmounts[5]",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D5388.unk_28",
+      "line": 305,
+      "proposed": "overlayState",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D5388.unk_2C",
+      "line": 306,
+      "proposed": "rawPaletteData",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D8938",
+      "line": 307,
+      "proposed": "SlotsMinigame_PaylinePaletteKeyframe",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D8938.unk_00",
+      "line": 308,
+      "proposed": "paylineMask",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D8938.unk_04",
+      "line": 309,
+      "proposed": "startValue",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D8938.unk_08",
+      "line": 310,
+      "proposed": "endValue",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D8938.unk_0C",
+      "line": 311,
+      "proposed": "step",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D53B0",
+      "line": 312,
+      "proposed": "SlotsMinigame_PaletteFadeTask",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D53B0.unk_00",
+      "line": 313,
+      "proposed": "state",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D53B0.unk_04",
+      "line": 314,
+      "proposed": "blendAmount",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D53B0.unk_08",
+      "line": 315,
+      "proposed": "flashPaletteIndex",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D53B0.unk_0C",
+      "line": 316,
+      "proposed": "overlayState",
+      "confidence": "high"
+    },
+    {
+      "current": "SlotsMinigame_RawPalletData.unk_04",
+      "line": 322,
+      "proposed": "reelWindowNormalPalette",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "SlotsMinigame_RawPalletData.unk_24",
+      "line": 323,
+      "proposed": "reelWindowHighlightedPalette",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "SlotsMinigame_RawPalletData.unk_44",
+      "line": 324,
+      "proposed": "bonusMissPalette",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "SlotsMinigame_RawPalletData.unk_64",
+      "line": 325,
+      "proposed": "bonusWinPalette",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "SlotsMinigame_RawPalletData.unk_84",
+      "line": 326,
+      "proposed": "reelWindowBlendedPalette",
+      "confidence": "high"
+    },
+    {
+      "current": "SlotsMinigame_RawPalletData.unk_A4",
+      "line": 327,
+      "proposed": "paylineNormalPalettes",
+      "confidence": "high"
+    },
+    {
+      "current": "SlotsMinigame_RawPalletData.unk_144",
+      "line": 328,
+      "proposed": "paylineHighlightedPalettes",
+      "confidence": "high"
+    },
+    {
+      "current": "SlotsMinigame_RawPalletData.unk_1E4",
+      "line": 329,
+      "proposed": "paylineBlendedPalettes",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4D38",
+      "line": 335,
+      "proposed": "SlotsMinigame_LoadRawPaletteData",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4EA8",
+      "line": 337,
+      "proposed": "SlotsMinigame_CopyPaletteBank",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4EC0",
+      "line": 338,
+      "proposed": "SlotsMinigame_BlendColor555",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4F18",
+      "line": 339,
+      "proposed": "SlotsMinigame_BlendPalette",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4F40",
+      "line": 340,
+      "proposed": "SlotsMinigame_LoadPalette",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4F58",
+      "line": 341,
+      "proposed": "SlotsMinigame_LoadPaylinePaletteNormal",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4F78",
+      "line": 342,
+      "proposed": "SlotsMinigame_LoadPaylinePaletteHighlighted",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D4FB8",
+      "line": 343,
+      "proposed": "SlotsMinigame_LoadPaylinePaletteBonus",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "ov101_021D4FF8",
+      "line": 344,
+      "proposed": "SlotsMinigame_LoadAllPaylinePalettesNormal",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D5010",
+      "line": 345,
+      "proposed": "SlotsMinigame_LoadAllPaylinePalettesHighlighted",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D505C",
+      "line": 346,
+      "proposed": "SlotsMinigame_PaylinePaletteAnimation_IsDone",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D5068",
+      "line": 347,
+      "proposed": "SlotsMinigame_PaylinePaletteAnimation_Init",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D508C",
+      "line": 348,
+      "proposed": "SlotsMinigame_PaylinePaletteAnimation_Exit",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D5098",
+      "line": 349,
+      "proposed": "SlotsMinigame_PaylinePaletteAnimation_Tick",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D5200",
+      "line": 350,
+      "proposed": "SlotsMinigame_StartPaylinePaletteKeyframeAnimation",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D5244",
+      "line": 351,
+      "proposed": "SlotsMinigame_StopPaylinePaletteKeyframeAnimation",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D5268",
+      "line": 352,
+      "proposed": "SlotsMinigame_PaylinePaletteKeyframeAnimation_Update",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D5388",
+      "line": 353,
+      "proposed": "SlotsMinigame_PaylinePaletteKeyframeAnimation_Init",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D53A0",
+      "line": 354,
+      "proposed": "SlotsMinigame_PaylinePaletteKeyframeAnimation_Exit",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D53A4",
+      "line": 355,
+      "proposed": "SlotsMinigame_PaylinePaletteKeyframeAnimation_Tick",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D53B0",
+      "line": 356,
+      "proposed": "SlotsMinigame_StartReelWindowPaletteFadeIn",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D53D4",
+      "line": 357,
+      "proposed": "SlotsMinigame_StartReelWindowPaletteFadeOut",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D53F8",
+      "line": 358,
+      "proposed": "SlotsMinigame_StartReelWindowPaletteFlash",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D542C",
+      "line": 359,
+      "proposed": "SlotsMinigame_ReelWindowPaletteFadeInTask",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D548C",
+      "line": 360,
+      "proposed": "SlotsMinigame_ReelWindowPaletteFadeOutTask",
+      "confidence": "high"
+    },
+    {
+      "current": "ov101_021D54EC",
+      "line": 361,
+      "proposed": "SlotsMinigame_ReelWindowPaletteFlashTask",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D87A8",
+      "line": 367,
+      "proposed": "SlotsMinigame_InputSequenceVariant",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D87A8.unk_00",
+      "line": 368,
+      "proposed": "buttons[3]",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D87A8.unk_0C",
+      "line": 369,
+      "proposed": "clefairyStates[3]",
+      "confidence": "high"
+    },
+    {
+      "current": "Struct_u16x2x4",
+      "line": 455,
+      "proposed": "SlotsMinigame_SymbolFlagWeights",
+      "confidence": "medium"
+    },
+    {
+      "current": "Struct_u16x2x4.unk_00",
+      "line": 456,
+      "proposed": "symbol2Weights",
+      "confidence": "medium"
+    },
+    {
+      "current": "Struct_u16x2x4.unk_04",
+      "line": 457,
+      "proposed": "symbol3Weights",
+      "confidence": "medium"
+    },
+    {
+      "current": "Struct_u16x2x4.unk_08",
+      "line": 458,
+      "proposed": "symbol4Weights",
+      "confidence": "medium"
+    },
+    {
+      "current": "Struct_u16x2x4.unk_0C",
+      "line": 459,
+      "proposed": "symbol5Weights",
+      "confidence": "medium"
+    },
+    {
+      "current": "Struct_u16x2",
+      "line": 460,
+      "proposed": "SlotsMinigame_WeightPair",
+      "confidence": "medium"
+    },
+    {
+      "current": "Struct_u16x2.unk_00",
+      "line": 461,
+      "proposed": "highBitWeight",
+      "confidence": "medium"
+    },
+    {
+      "current": "Struct_u16x2.unk_02",
+      "line": 462,
+      "proposed": "lowBitWeight",
+      "confidence": "medium"
+    },
+    {
+      "current": "UnkStruct_ov101_021D9784",
+      "line": 463,
+      "proposed": "SlotsMinigame_ClefairyVariantWeight",
+      "confidence": "medium-high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D9784.unk_00",
+      "line": 464,
+      "proposed": "weight",
+      "confidence": "high"
+    },
+    {
+      "current": "UnkStruct_ov101_021D9784.unk_04",
+      "line": 465,
+      "proposed": "clefairyVariant",
+      "confidence": "high"
+    }
+  ]
+}
