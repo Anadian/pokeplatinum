@@ -14,8 +14,8 @@
 
 # Enum Descriptions
 - The following are crude TSV tables, matching the raw values (first ) to suggested enum names (last column).
-- The names of an individual field should be concattenated with the name of the table and, of course, SLOTS_MINIGAME.
-- For example, per the following table for the enum name of reel symbol 4, I'd recommend it be called `SLOTS_MINIGAME_SYMBOL_PIKACHU.
+- The names of an individual field should be concattenated with the name of the table and, of course, SLOTSMINIGAME.
+- For example, per the following table for the enum name of reel symbol 4, I'd recommend it be called `SLOTSMINIGAME_SYMBOL_PIKACHU.
 
 SymbolID	name	SYMBOL
 0 Red7	RED7
@@ -25,12 +25,13 @@ SymbolID	name	SYMBOL
 4 Pikachu	PIKACHU
 5 Rupee	RUPEE
 
-SymbolDebugState    name	ROUND_STATE
-7	NormalSlots	NORMAL
-32	ClefairyClapping	BONUS_CLAPPING
-50	ClefairyPointingBonus	BONUS_POINTING
+# PLAYSTATE_
+SymbolDebugState    name
+7	NormalSlots	ROUND_NORMAL
+32	ClefairyClapping	ROUND_BONUS_CLAPPING
+50	ClefairyPointingBonus	ROUND_BONUS_POINTING
 
-ClefairyPlayState   name	CLEFAIRY_PLAY_STATE
+ClefairyPlayState   name	CLEFAIRY_
 20	Initialising Clefairy	INIT
 22	SkipWaitingToClapFromReplay	CLAPPING_WAIT_SKIP
 26	WaitingToClap	CLAPPING_WAIT
@@ -97,3 +98,5 @@ state=32 flags=0x4 lucky=1 hasWin=0 bonus=0
 3 Rupee = 15 +Premier=Clefairy
 3 Pikachu = 10 +Safari=Clefairy
 3 Replay = Free Round in normal play. 15 during ClefairyPointing
+
+#
