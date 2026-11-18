@@ -5,14 +5,14 @@
 
 typedef struct {
     Overlay101State *overlayState;
-    u16 unk_04[16];
-    u16 unk_24[16];
-    u16 unk_44[16];
-    u16 unk_64[16];
-    u16 unk_84[16];
-    u16 unk_A4[5][16];
-    u16 unk_144[5][16];
-    u16 unk_1E4[5][16];
+    u16 reelWindowNormalPalette[16];
+    u16 reelWindowHighlightedPalette[16];
+    u16 bonusMissPalette[16];
+    u16 bonusWinPalette[16];
+    u16 reelWindowBlendedPalette[16];
+    u16 paylineNormalPalettes[5][16];
+    u16 paylineHighlightedPalettes[5][16];
+    u16 paylineBlendedPalettes[5][16];
 } SlotsMinigame_RawPalletData;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D4F58_H

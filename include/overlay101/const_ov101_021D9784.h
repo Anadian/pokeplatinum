@@ -5,6 +5,6 @@
 
 #include "enums.h"
 
-extern const UnkStruct_ov101_021D9784 sSlotsMinigame_AnimationVariants[6][SLOTSMINIGAME_REEL_STOP_PATTERN_03][SLOTSMINIGAME_CLEFAIRY_VARIANT_03];
+extern const SlotsMinigame_ClefairyVariantWeight sSlotsMinigame_AnimationVariants[6][SLOTSMINIGAME_REEL_STOP_PATTERN_03][SLOTSMINIGAME_CLEFAIRY_VARIANT_03];
 
 #endif // POKEPLATINUM_CONST_OV101_021D9784_H

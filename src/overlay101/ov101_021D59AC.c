@@ -12,6 +12,7 @@
 #include "overlay101/struct_ov101_021D8544.h"
 #include "overlay101/struct_ov101_021D93D4.h"
 
+#include "cno_debug.h"
 #include "enums.h"
 #include "math_util.h"
 #include "overworld_anim_manager.h"
@@ -19,8 +20,6 @@
 #include "sprite.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
-
-#include "cno_debug.h"
 
 typedef struct {
     SlotsMinigame_WinSymbolPopupState state;
@@ -1085,6 +1084,15 @@ void SlotsMinigame_Play_SetClefairyState(OverworldAnimManager *clefairyManager, 
 {
     REC_LOG2(clefairyManager, state);
     SlotsMinigame_Play_ClefairyContext *v0 = OverworldAnimManager_GetFuncsContext(clefairyManager);
+
+    LOG("CLEFAIRYDBG TRANSITION old=%u new=%u variant=%u playState=%u bonusSpin=%u bonusWin=%u bonusMiss=%u",
+        v0->state,
+        state,
+        v0->variant,
+        v0->overlayState ? v0->overlayState->state : 0,
+        v0->overlayState ? v0->overlayState->isBonusSpin : 0,
+        v0->overlayState ? v0->overlayState->bonusWinFlag : 0,
+        v0->overlayState ? v0->overlayState->bonusMissFlag : 0);
 
     v0->state = state;
     v0->step = 0;

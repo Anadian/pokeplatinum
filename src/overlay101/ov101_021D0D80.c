@@ -16,6 +16,7 @@
 
 #include "bg_window.h"
 #include "char_transfer.h"
+#include "cno_debug.h"
 #include "enums.h"
 #include "font.h"
 #include "game_records.h"
@@ -38,8 +39,6 @@
 #include "system.h"
 #include "text.h"
 #include "vram_transfer.h"
-
-#include "cno_debug.h"
 
 typedef struct {
     SlotsMinigameDTO *slotMachineDTO;
@@ -76,7 +75,7 @@ static void SlotsMinigame_FreeWindow(Overlay101State *param0);
 
 int SlotsMinigame_Init(ApplicationManager *appMan, int *param1)
 {
-	REC_LOG2(appMan,param1);
+    REC_LOG2(appMan, param1);
     SlotsMinigame_ApplicationData *v0;
     Overlay101State *v1;
     SlotsMinigameDTO *v2;
@@ -101,7 +100,7 @@ int SlotsMinigame_Init(ApplicationManager *appMan, int *param1)
     SlotsMinigame_LoadWindow(v1);
     SlotsMinigame_InitCharacter();
     SlotsMinigame_InitRenderer(v1);
-    ov101_021D1A28(v1);
+    SlotsMinigame_Play_Start(v1);
     SlotsMinigame_Play_InitReelSymbolAnimationManagers(v1);
     SlotsMinigame_Play_InitCoinCounter(v1);
     SlotsMinigame_Play_InitPayoutCounter(v1);
@@ -109,7 +108,7 @@ int SlotsMinigame_Init(ApplicationManager *appMan, int *param1)
     SlotsMinigame_StartSoundTask(v1);
     StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 8, 1, HEAP_ID_79);
 
-	RET_LOG1(1);
+    RET_LOG1(1);
     return 1;
 }
 
@@ -125,7 +124,7 @@ int SlotsMinigame_Main(ApplicationManager *appMan, int *param1)
         }
         break;
     case 1:
-        if (ov101_021D1AAC(v1) == 1) {
+        if (SlotsMinigame_Play_Update(v1) == 1) {
             (*param1)++;
             StartScreenFade(FADE_SUB_THEN_MAIN, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 8, 1, HEAP_ID_79);
             SlotsMinigame_SoundSequence_StartChange(v1, BGM_FIELD);
@@ -150,7 +149,7 @@ int SlotsMinigame_Main(ApplicationManager *appMan, int *param1)
 
 int SlotsMinigame_Exit(ApplicationManager *appMan, int *param1)
 {
-	REC_LOG2(appMan,param1);
+    REC_LOG2(appMan, param1);
     SlotsMinigame_ApplicationData *v0 = ApplicationManager_Data(appMan);
     Overlay101State *v1 = v0->overlayState;
 
@@ -162,7 +161,7 @@ int SlotsMinigame_Exit(ApplicationManager *appMan, int *param1)
     SlotsMinigame_FreeGraphics(v1);
     SlotsMinigame_FreeWindow(v1);
 
-    ov101_021D1A4C(v1);
+    SlotsMinigame_Play_End(v1);
     SlotsMinigame_StopSoundTask(v1);
 
     SlotsMinigame_FreeArchive(v1);
@@ -171,7 +170,7 @@ int SlotsMinigame_Exit(ApplicationManager *appMan, int *param1)
     ApplicationManager_FreeData(appMan);
     Heap_Destroy(HEAP_ID_79);
 
-	RET_LOG1(1);
+    RET_LOG1(1);
     return 1;
 }
 

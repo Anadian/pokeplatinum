@@ -4,8 +4,8 @@
 #include "enums.h"
 
 typedef struct {
-    u32 unk_00;
-    SlotsMinigame_ClefairyVariant unk_04;
-} UnkStruct_ov101_021D9784;
+    u32 weight;
+    SlotsMinigame_ClefairyVariant clefairyVariant;
+} SlotsMinigame_ClefairyVariantWeight;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D9784_H

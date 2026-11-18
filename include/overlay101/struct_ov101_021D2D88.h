@@ -16,6 +16,6 @@ typedef struct {
     int remainingSteps;
     SysTask *task;
     Overlay101State *overlayState;
-} UnkStruct_ov101_021D2D88;
+} SlotsMinigame_ReelTask;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D2D88_H

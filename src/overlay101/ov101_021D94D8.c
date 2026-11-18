@@ -122,7 +122,7 @@ const u32 sSlotsMinigame_VariantChanceThresholds[6] = {
     0x23
 };
 
-const Struct_u16x2x4 sSlotsMinigame_SymbolFlagPairs[6] = {
+const SlotsMinigame_SymbolFlagWeights sSlotsMinigame_SymbolFlagPairs[6] = {
     {
         { 0x1, 0x4 },
         { 0x2, 0xD },
@@ -230,7 +230,7 @@ const u32 sSlotsMinigame_CombinationChances[SLOTSMINIGAME_SYMBOL_06] = {
     0x5A
 };
 
-const UnkStruct_ov101_021D9784 sSlotsMinigame_AnimationVariants[6][SLOTSMINIGAME_REEL_STOP_PATTERN_03][SLOTSMINIGAME_CLEFAIRY_VARIANT_03] = {
+const SlotsMinigame_ClefairyVariantWeight sSlotsMinigame_AnimationVariants[6][SLOTSMINIGAME_REEL_STOP_PATTERN_03][SLOTSMINIGAME_CLEFAIRY_VARIANT_03] = {
     {
         {
             { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_02 },

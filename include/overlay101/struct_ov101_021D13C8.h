@@ -29,7 +29,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 bonusMissFlag;
     u32 bonusWinFlag; // if( 2 ) chance_50_70_90 -= 10;
     u32 bonusChanceFailed;
-    u32 skillStopActive;
+    u32 luckyStopActive;
     u32 inputSequenceVariant; // inputSequenceVariant
     u32 reserved_38;
     u32 reserved_3C;
@@ -52,7 +52,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     fx32 reelPositions[3];
     fx32 reelYOffsets[3];
     int reelOffsets[3];
-    UnkStruct_ov101_021D2D88 reelTasks[3];
+    SlotsMinigame_ReelTask reelTasks[3];
     SlotsMinigame_Play_TaskArgs playTaskArgs;
     Overlay101_AnimationManager animationManager;
     SlotsMinigame_RawPalletData rawPaletteData; // Pallet Data

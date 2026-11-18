@@ -1,2 +1,2 @@
 #!/bin/bash
-vim $(grep -irle SlotsMinigame src include)
+nvim $(grep -irle SlotsMinigame src include)
