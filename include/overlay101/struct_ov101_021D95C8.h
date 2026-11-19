@@ -4,10 +4,10 @@
 #include "overlay101/struct_ov101_021D95C8_sub1.h"
 
 typedef struct {
-    SlotsMinigame_WeightPair symbol2Weights;
-    SlotsMinigame_WeightPair symbol3Weights;
-    SlotsMinigame_WeightPair symbol4Weights;
-    SlotsMinigame_WeightPair symbol5Weights;
+    SlotsMinigame_WeightPair cherryWeights;
+    SlotsMinigame_WeightPair rupeeWeights;
+    SlotsMinigame_WeightPair pikachuWeights;
+    SlotsMinigame_WeightPair replayWeights;
 } SlotsMinigame_SymbolFlagWeights;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D95C8_H

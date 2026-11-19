@@ -24,18 +24,18 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 remainingBonusSpins;
     u32 bonusPayout;
     u32 winChanceThreshold; // 50, 70, or 90 RNG threshold
-    u32 bonusPayoutCounter;
-    u32 bonusRounds;
+    u32 bonusStreak;
+    u32 bestBonusStreak;
     u32 bonusMissFlag;
     u32 bonusWinFlag; // if( 2 ) chance_50_70_90 -= 10;
     u32 bonusChanceFailed;
     u32 luckyStopActive;
-    u32 inputSequenceVariant; // inputSequenceVariant
+    u32 desiredSequence; // desiredSequence
     u32 reserved_38;
     u32 reserved_3C;
     u32 reserved_40;
     SlotsMinigame_ReelSymbol winningSymbol;
-    u32 winningLines; // Crashes if 0
+    u32 winningPaylineMask; // Crashes if 0
     SlotsMinigame_ReelStopPattern reelStopPattern; // [0,3]
     SlotsMinigame_Symbol winningSymbolIndex; // [0,6]
     u32 inputSequence[3];
@@ -43,7 +43,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     int currentPayout; // Passed to InitOverworldAnimationManager
     int unused_68;
     fx32 stateTimer;
-    int hasWin;
+    int hasWon;
     u32 symbolSelectionFlags; // Some bit flags for slot machine randomisation.
     u32 reserved_78;
     SlotsMinigame_ButtonState buttonStates[3];
@@ -80,7 +80,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 animationVariantCount1; //
     u32 animationVariantCount0; //
     u32 animationVariantCount2; //
-    u32 symbolVariantRollCount;
+    u32 ballBonusChanceRollCount;
     u32 symbolFlagBit0Count; // if( !474 && bitflag74 & 1 ) ++;
     u32 symbolFlagBit1Count;
     u32 symbolFlagBit2Count; // if( !474 && bitflag74 & (1 << 2) ) ++;

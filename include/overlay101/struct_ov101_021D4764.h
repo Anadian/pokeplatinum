@@ -14,14 +14,14 @@ typedef struct {
     u32 hideDisplays;
     int frameCounter;
     int inputIndex;
-    SlotsMinigame_SymbolVariant symbolVariant;
+    SlotsMinigame_Ball ball;
     SlotsMinigame_ClefairyVariant clefairyVariant;
     Overlay101State *overlayState;
     SysTask *task;
-    OverworldAnimManager *winSymbolPopupManager;
-    OverworldAnimManager *leverManager;
+    OverworldAnimManager *ballBonusChanceManager;
+    OverworldAnimManager *pokeBallEffectManager;
     OverworldAnimManager *clefairyManager;
-    OverworldAnimManager *curtainManager;
+    OverworldAnimManager *pikachuRallyManager;
     OverworldAnimManager *leftIndicatorManager;
     OverworldAnimManager *rightIndicatorManager;
     OverworldAnimManager *remainingSpinsCounter;

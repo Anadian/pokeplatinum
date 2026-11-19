@@ -183,7 +183,7 @@ static void SlotsMinigame_UpdateRecords(SlotsMinigame_ApplicationData *param0, O
     }
 
     (*param0->slotMachineDTO->coinsPointer) = v0;
-    param0->slotMachineDTO->bonusRounds = param1->bonusRounds;
+    param0->slotMachineDTO->bestBonusStreak = param1->bestBonusStreak;
 
     if (param0->slotMachineDTO->records != NULL) {
         GameRecords_AddToRecordValue(param0->slotMachineDTO->records, RECORD_UNK_014, param1->bonusSpinCount);

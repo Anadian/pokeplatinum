@@ -12627,5 +12627,2409 @@
     "symbolType": "param",
     "declaredIn": "src/overlay101/ov101_021D1A28.c",
     "enabled": true
+  },
+  "SlotsMinigameDTO.bestBonusStreak": {
+    "changeType": "rename",
+    "original": "SlotsMinigameDTO.bonusRounds",
+    "current": "SlotsMinigameDTO.bestBonusStreak",
+    "symbolType": "member",
+    "declaredIn": "include/struct_defs/struct_0203E348.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_RED7": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_00",
+    "current": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_RED7",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_GALACTIC": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_01",
+    "current": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_GALACTIC",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_REPLAY": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_02",
+    "current": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_REPLAY",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_CHERRY": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_03",
+    "current": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_CHERRY",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_PIKACHU": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_04",
+    "current": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_PIKACHU",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_RUPEE": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_05",
+    "current": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_RUPEE",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_NONE": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_06",
+    "current": "SlotsMinigame_ReelSymbol.SLOTSMINIGAME_REEL_SYMBOL_NONE",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_PaylineIndex": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Payline",
+    "current": "SlotsMinigame_PaylineIndex",
+    "symbolType": "enum",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_MIDDLE": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Payline.SLOTSMINIGAME_PAYLINE_00",
+    "current": "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_MIDDLE",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_TOP": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Payline.SLOTSMINIGAME_PAYLINE_01",
+    "current": "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_TOP",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_BOTTOM": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Payline.SLOTSMINIGAME_PAYLINE_02",
+    "current": "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_BOTTOM",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_DIAGONAL_DOWN": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Payline.SLOTSMINIGAME_PAYLINE_03",
+    "current": "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_DIAGONAL_DOWN",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_DIAGONAL_UP": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Payline.SLOTSMINIGAME_PAYLINE_04",
+    "current": "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_DIAGONAL_UP",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_COUNT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Payline.SLOTSMINIGAME_PAYLINE_05",
+    "current": "SlotsMinigame_PaylineIndex.SLOTSMINIGAME_PAYLINE_INDEX_COUNT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Ball": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolVariant",
+    "current": "SlotsMinigame_Ball",
+    "symbolType": "enum",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_POKE": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolVariant.SLOTSMINIGAME_SYMBOL_VARIANT_00",
+    "current": "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_POKE",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_GREAT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolVariant.SLOTSMINIGAME_SYMBOL_VARIANT_01",
+    "current": "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_GREAT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_ULTRA": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolVariant.SLOTSMINIGAME_SYMBOL_VARIANT_02",
+    "current": "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_ULTRA",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_SAFARI": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolVariant.SLOTSMINIGAME_SYMBOL_VARIANT_03",
+    "current": "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_SAFARI",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_PREMIER": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolVariant.SLOTSMINIGAME_SYMBOL_VARIANT_04",
+    "current": "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_PREMIER",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_COUNT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolVariant.SLOTSMINIGAME_SYMBOL_VARIANT_05",
+    "current": "SlotsMinigame_Ball.SLOTSMINIGAME_BALL_COUNT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupState",
+    "current": "SlotsMinigame_BallBonusChanceState",
+    "symbolType": "enum",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_INIT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupState.SLOTSMINIGAME_WIN_SYMBOL_POPUP_STATE_00",
+    "current": "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_INIT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_RISE": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupState.SLOTSMINIGAME_WIN_SYMBOL_POPUP_STATE_01",
+    "current": "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_RISE",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_IDLE": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupState.SLOTSMINIGAME_WIN_SYMBOL_POPUP_STATE_02",
+    "current": "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_IDLE",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_BOUNCE": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupState.SLOTSMINIGAME_WIN_SYMBOL_POPUP_STATE_03",
+    "current": "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_BOUNCE",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_DESCEND": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupState.SLOTSMINIGAME_WIN_SYMBOL_POPUP_STATE_04",
+    "current": "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_DESCEND",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_SHAKE": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupState.SLOTSMINIGAME_WIN_SYMBOL_POPUP_STATE_05",
+    "current": "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_SHAKE",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_SETTLE": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupState.SLOTSMINIGAME_WIN_SYMBOL_POPUP_STATE_06",
+    "current": "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_SETTLE",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_COUNT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupState.SLOTSMINIGAME_WIN_SYMBOL_POPUP_STATE_07",
+    "current": "SlotsMinigame_BallBonusChanceState.SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_COUNT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_REGULAR": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_00",
+    "current": "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_REGULAR",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_DITTO": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_01",
+    "current": "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_DITTO",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_SHINY": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_02",
+    "current": "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_SHINY",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_03",
+    "current": "SlotsMinigame_ClefairyVariant.SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState",
+    "current": "SlotsMinigame_ClefairyAnimation",
+    "symbolType": "enum",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_UNSET": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState.SLOTSMINIGAME_CLEFAIRY_STATE_00",
+    "current": "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_UNSET",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_INIT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState.SLOTSMINIGAME_CLEFAIRY_STATE_01",
+    "current": "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_INIT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_EXIT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState.SLOTSMINIGAME_CLEFAIRY_STATE_02",
+    "current": "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_EXIT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_WAITING": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState.SLOTSMINIGAME_CLEFAIRY_STATE_03",
+    "current": "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_WAITING",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_CLAPPING": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState.SLOTSMINIGAME_CLEFAIRY_STATE_04",
+    "current": "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_CLAPPING",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_UP": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState.SLOTSMINIGAME_CLEFAIRY_STATE_05",
+    "current": "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_UP",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_LEFT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState.SLOTSMINIGAME_CLEFAIRY_STATE_06",
+    "current": "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_LEFT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_RIGHT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState.SLOTSMINIGAME_CLEFAIRY_STATE_07",
+    "current": "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_RIGHT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_CELEBRATING": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState.SLOTSMINIGAME_CLEFAIRY_STATE_08",
+    "current": "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_CELEBRATING",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_COUNT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_ClefairyState.SLOTSMINIGAME_CLEFAIRY_STATE_09",
+    "current": "SlotsMinigame_ClefairyAnimation.SLOTSMINIGAME_CLEFAIRY_ANIMATION_COUNT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_RED7": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_00",
+    "current": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_RED7",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_GALACTIC": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_01",
+    "current": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_GALACTIC",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_REPLAY": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_02",
+    "current": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_REPLAY",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_CHERRY": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_03",
+    "current": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_CHERRY",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_PIKACHU": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_04",
+    "current": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_PIKACHU",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_RUPEE": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_05",
+    "current": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_RUPEE",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_COUNT": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_06",
+    "current": "SlotsMinigame_Symbol.SLOTSMINIGAME_SYMBOL_COUNT",
+    "symbolType": "field",
+    "declaredIn": "include/enums.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext",
+    "current": "SlotsMinigame_BallBonusChanceContext",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "Overlay101State.bonusStreak": {
+    "changeType": "rename",
+    "original": "Overlay101State.bonusPayoutCounter",
+    "current": "Overlay101State.bonusStreak",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D13C8.h",
+    "enabled": true
+  },
+  "Overlay101State.bestBonusStreak": {
+    "changeType": "rename",
+    "original": "Overlay101State.bonusRounds",
+    "current": "Overlay101State.bestBonusStreak",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D13C8.h",
+    "enabled": true
+  },
+  "Overlay101State.winningPaylineMask": {
+    "changeType": "rename",
+    "original": "Overlay101State.winningLines",
+    "current": "Overlay101State.winningPaylineMask",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D13C8.h",
+    "enabled": true
+  },
+  "Overlay101State.hasWon": {
+    "changeType": "rename",
+    "original": "Overlay101State.hasWin",
+    "current": "Overlay101State.hasWon",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D13C8.h",
+    "enabled": true
+  },
+  "Overlay101_AnimationManager.ball": {
+    "changeType": "rename",
+    "original": "Overlay101_AnimationManager.symbolVariant",
+    "current": "Overlay101_AnimationManager.ball",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D4764.h",
+    "enabled": true
+  },
+  "Overlay101_AnimationManager.ballBonusChanceManager": {
+    "changeType": "rename",
+    "original": "Overlay101_AnimationManager.winSymbolPopupManager",
+    "current": "Overlay101_AnimationManager.ballBonusChanceManager",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D4764.h",
+    "enabled": true
+  },
+  "Overlay101_AnimationManager.pokeBallEffectManager": {
+    "changeType": "rename",
+    "original": "Overlay101_AnimationManager.leverManager",
+    "current": "Overlay101_AnimationManager.pokeBallEffectManager",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D4764.h",
+    "enabled": true
+  },
+  "Overlay101_AnimationManager.pikachuRallyManager": {
+    "changeType": "rename",
+    "original": "Overlay101_AnimationManager.curtainManager",
+    "current": "Overlay101_AnimationManager.pikachuRallyManager",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D4764.h",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.state": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.state",
+    "current": "SlotsMinigame_BallBonusChanceContext.state",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.step": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.step",
+    "current": "SlotsMinigame_BallBonusChanceContext.step",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.done": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.done",
+    "current": "SlotsMinigame_BallBonusChanceContext.done",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.ball": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.symbolVariant",
+    "current": "SlotsMinigame_BallBonusChanceContext.ball",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.startPosition": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.startPosition",
+    "current": "SlotsMinigame_BallBonusChanceContext.startPosition",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.endPosition": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.endPosition",
+    "current": "SlotsMinigame_BallBonusChanceContext.endPosition",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.frameCounter": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.frameCounter",
+    "current": "SlotsMinigame_BallBonusChanceContext.frameCounter",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.unused": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.unused",
+    "current": "SlotsMinigame_BallBonusChanceContext.unused",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.overlayState",
+    "current": "SlotsMinigame_BallBonusChanceContext.overlayState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.sprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.sprite",
+    "current": "SlotsMinigame_BallBonusChanceContext.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_InitBallBonusChanceManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitWinSymbolPopupManager",
+    "current": "SlotsMinigame_Play_InitBallBonusChanceManager",
+    "symbolType": "subroutine",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_SetBallBonusChanceState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetWinSymbolPopupState",
+    "current": "SlotsMinigame_Play_SetBallBonusChanceState",
+    "symbolType": "subroutine",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_SetBallBonusChanceVisible": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetWinSymbolPopupVisible",
+    "current": "SlotsMinigame_Play_SetBallBonusChanceVisible",
+    "symbolType": "subroutine",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_IsBallBonusChanceDone": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_IsWinSymbolPopupDone",
+    "current": "SlotsMinigame_Play_IsBallBonusChanceDone",
+    "symbolType": "subroutine",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_InitPokeBallEffectManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitLeverManager",
+    "current": "SlotsMinigame_Play_InitPokeBallEffectManager",
+    "symbolType": "subroutine",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_SetClefairyAnimation": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetClefairyState",
+    "current": "SlotsMinigame_Play_SetClefairyAnimation",
+    "symbolType": "subroutine",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_InitPikachuRallyManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitCurtainManager",
+    "current": "SlotsMinigame_Play_InitPikachuRallyManager",
+    "symbolType": "subroutine",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_IsPikachuRallyDone": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_IsCurtainDone",
+    "current": "SlotsMinigame_Play_IsPikachuRallyDone",
+    "symbolType": "subroutine",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_IsBallBonusChanceHit": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_IsVariantChanceHit",
+    "current": "SlotsMinigame_IsBallBonusChanceHit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_IsLowBallBonusChanceHit": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_IsLowThresholdHit",
+    "current": "SlotsMinigame_IsLowBallBonusChanceHit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_GetBallFromFlags": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_GetSymbolVariantFromFlags",
+    "current": "SlotsMinigame_GetBallFromFlags",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_BallBonusChanceThresholds": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_VariantChanceThresholds",
+    "current": "sSlotsMinigame_BallBonusChanceThresholds",
+    "symbolType": "constant",
+    "declaredIn": "include/overlay101/const_ov101_021D9520.h",
+    "definedIn": "src/overlay101/ov101_021D94D8.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_ClefairyVariantWeights": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_AnimationVariants",
+    "current": "sSlotsMinigame_ClefairyVariantWeights",
+    "symbolType": "constant",
+    "declaredIn": "include/overlay101/const_ov101_021D9784.h",
+    "definedIn": "src/overlay101/ov101_021D94D8.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_BallBonusChances": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_VariantChances",
+    "current": "sSlotsMinigame_BallBonusChances",
+    "symbolType": "constant",
+    "declaredIn": "include/overlay101/const_ov101_021D9538.h",
+    "definedIn": "src/overlay101/ov101_021D94D8.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffectContext": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeverContext",
+    "current": "SlotsMinigame_Play_PokeBallEffectContext",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext",
+    "current": "SlotsMinigame_Play_PikachuRallyContext",
+    "symbolType": "struct",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Init": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Init",
+    "current": "SlotsMinigame_Play_BallBonusChance_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Exit": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Exit",
+    "current": "SlotsMinigame_Play_BallBonusChance_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Tick": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Tick",
+    "current": "SlotsMinigame_Play_BallBonusChance_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_DummyRender": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_DummyRender",
+    "current": "SlotsMinigame_Play_BallBonusChance_DummyRender",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_LoadResources": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_LoadResources",
+    "current": "SlotsMinigame_Play_BallBonusChance_LoadResources",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_WaitForVBlank": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_WaitForVBlank",
+    "current": "SlotsMinigame_Play_BallBonusChance_WaitForVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_CreateSpriteAndFinish": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_CreateSpriteAndFinish",
+    "current": "SlotsMinigame_Play_BallBonusChance_CreateSpriteAndFinish",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_NoOp": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_NoOp",
+    "current": "SlotsMinigame_Play_BallBonusChance_NoOp",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginRise": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginRise",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginRise",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Rise": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Rise",
+    "current": "SlotsMinigame_Play_BallBonusChance_Rise",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_WaitAfterRise": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_WaitAfterRise",
+    "current": "SlotsMinigame_Play_BallBonusChance_WaitAfterRise",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginIdleAnimation": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginIdleAnimation",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginIdleAnimation",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_WaitAfterIdleAnimation": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_WaitAfterIdleAnimation",
+    "current": "SlotsMinigame_Play_BallBonusChance_WaitAfterIdleAnimation",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginBounce": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginBounce",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginBounce",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Bounce": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Bounce",
+    "current": "SlotsMinigame_Play_BallBonusChance_Bounce",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginDescend": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginDescend",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginDescend",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Descend": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Descend",
+    "current": "SlotsMinigame_Play_BallBonusChance_Descend",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginShake": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginShake",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginShake",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Shake": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Shake",
+    "current": "SlotsMinigame_Play_BallBonusChance_Shake",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginSettle": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginSettle",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginSettle",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_LoadGraphics": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics",
+    "current": "SlotsMinigame_Play_BallBonusChance_LoadGraphics",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_FreeGraphics": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_FreeGraphics",
+    "current": "SlotsMinigame_Play_BallBonusChance_FreeGraphics",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_OnVBlank": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_OnVBlank",
+    "current": "SlotsMinigame_Play_BallBonusChance_OnVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_AfterVBlank": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank",
+    "current": "SlotsMinigame_Play_BallBonusChance_AfterVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_CreateSprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite",
+    "current": "SlotsMinigame_Play_BallBonusChance_CreateSprite",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_Init": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Init",
+    "current": "SlotsMinigame_Play_PokeBallEffect_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_Exit": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Exit",
+    "current": "SlotsMinigame_Play_PokeBallEffect_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_Tick": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Tick",
+    "current": "SlotsMinigame_Play_PokeBallEffect_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_DummyRender": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_DummyRender",
+    "current": "SlotsMinigame_Play_PokeBallEffect_DummyRender",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_OnVBlank": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_OnVBlank",
+    "current": "SlotsMinigame_Play_PokeBallEffect_OnVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_AfterVBlank": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_AfterVBlank",
+    "current": "SlotsMinigame_Play_PokeBallEffect_AfterVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_LoadGraphics": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_LoadGraphics",
+    "current": "SlotsMinigame_Play_PokeBallEffect_LoadGraphics",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_OnVBlank": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_OnVBlank",
+    "current": "SlotsMinigame_Play_PikachuRally_OnVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_AfterVBlank": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_AfterVBlank",
+    "current": "SlotsMinigame_Play_PikachuRally_AfterVBlank",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_LoadGraphics": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_LoadGraphics",
+    "current": "SlotsMinigame_Play_PikachuRally_LoadGraphics",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_Init": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Init",
+    "current": "SlotsMinigame_Play_PikachuRally_Init",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_Exit": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Exit",
+    "current": "SlotsMinigame_Play_PikachuRally_Exit",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_MoveSprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite",
+    "current": "SlotsMinigame_Play_PikachuRally_MoveSprite",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_Tick": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Tick",
+    "current": "SlotsMinigame_Play_PikachuRally_Tick",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_DummyRender": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_DummyRender",
+    "current": "SlotsMinigame_Play_PikachuRally_DummyRender",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BallBonusChanceFuncs": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_WinSymbolPopupFuncs",
+    "current": "sSlotsMinigame_Play_BallBonusChanceFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_PokeBallEffectFuncs": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_LeverFuncs",
+    "current": "sSlotsMinigame_Play_PokeBallEffectFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_PikachuRallyFuncs": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_CurtainFuncs",
+    "current": "sSlotsMinigame_Play_PikachuRallyFuncs",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BallBonusChanceState0": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_WinSymbolPopupState0",
+    "current": "sSlotsMinigame_Play_BallBonusChanceState0",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BallBonusChanceState1": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_WinSymbolPopupState1",
+    "current": "sSlotsMinigame_Play_BallBonusChanceState1",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BallBonusChanceState2": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_WinSymbolPopupState2",
+    "current": "sSlotsMinigame_Play_BallBonusChanceState2",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BallBonusChanceState3": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_WinSymbolPopupState3",
+    "current": "sSlotsMinigame_Play_BallBonusChanceState3",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BallBonusChanceState4": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_WinSymbolPopupState4",
+    "current": "sSlotsMinigame_Play_BallBonusChanceState4",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BallBonusChanceState5": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_WinSymbolPopupState5",
+    "current": "sSlotsMinigame_Play_BallBonusChanceState5",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BallBonusChanceState6": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_WinSymbolPopupState6",
+    "current": "sSlotsMinigame_Play_BallBonusChanceState6",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BallBonusChanceStateTable": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_WinSymbolPopupStateTable",
+    "current": "sSlotsMinigame_Play_BallBonusChanceStateTable",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyAnimation0": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_ClefairyState0",
+    "current": "sSlotsMinigame_Play_ClefairyAnimation0",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyAnimation1": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_ClefairyState1",
+    "current": "sSlotsMinigame_Play_ClefairyAnimation1",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyAnimation2": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_ClefairyState2",
+    "current": "sSlotsMinigame_Play_ClefairyAnimation2",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyAnimation3": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_ClefairyState3",
+    "current": "sSlotsMinigame_Play_ClefairyAnimation3",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyAnimation4": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_ClefairyState4",
+    "current": "sSlotsMinigame_Play_ClefairyAnimation4",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyAnimation5": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_ClefairyState5",
+    "current": "sSlotsMinigame_Play_ClefairyAnimation5",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyAnimation6": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_ClefairyState6",
+    "current": "sSlotsMinigame_Play_ClefairyAnimation6",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyAnimation7": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_ClefairyState7",
+    "current": "sSlotsMinigame_Play_ClefairyAnimation7",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyAnimation8": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_ClefairyState8",
+    "current": "sSlotsMinigame_Play_ClefairyAnimation8",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_ClefairyAnimationTable": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_ClefairyStateTable",
+    "current": "sSlotsMinigame_Play_ClefairyAnimationTable",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Play_BallResourceIndices": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Play_SymbolVariantResourceIndices",
+    "current": "sSlotsMinigame_Play_BallResourceIndices",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.vblankStage": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.vblankStage",
+    "current": "SlotsMinigame_BallBonusChanceContext.vblankStage",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.rotationAngle": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.rotationAngle",
+    "current": "SlotsMinigame_BallBonusChanceContext.rotationAngle",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_BallBonusChanceContext.shakeStep": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_WinSymbolPopupContext.shakeStep",
+    "current": "SlotsMinigame_BallBonusChanceContext.shakeStep",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffectContext.state": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeverContext.state",
+    "current": "SlotsMinigame_Play_PokeBallEffectContext.state",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffectContext.done": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeverContext.done",
+    "current": "SlotsMinigame_Play_PokeBallEffectContext.done",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffectContext.frameCounter": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeverContext.frameCounter",
+    "current": "SlotsMinigame_Play_PokeBallEffectContext.frameCounter",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffectContext.vblankStage": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeverContext.vblankStage",
+    "current": "SlotsMinigame_Play_PokeBallEffectContext.vblankStage",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffectContext.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeverContext.overlayState",
+    "current": "SlotsMinigame_Play_PokeBallEffectContext.overlayState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffectContext.sprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_LeverContext.sprite",
+    "current": "SlotsMinigame_Play_PokeBallEffectContext.sprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_ClefairyContext.animation": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_ClefairyContext.state",
+    "current": "SlotsMinigame_Play_ClefairyContext.animation",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.state": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext.state",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.state",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.done": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext.done",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.done",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.frameCounter": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext.frameCounter",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.frameCounter",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.loopCount": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext.loopCount",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.loopCount",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.vblankStage": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext.vblankStage",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.vblankStage",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.unusedPosition": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext.unusedPosition",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.unusedPosition",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.unusedPosition2": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext.unusedPosition2",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.unusedPosition2",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext.overlayState",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.overlayState",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.leftCurtainSprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext.leftCurtainSprite",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.leftCurtainSprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.rightCurtainSprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_CurtainContext.rightCurtainSprite",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.rightCurtainSprite",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "Overlay101State.desiredSequence": {
+    "changeType": "rename",
+    "original": "Overlay101State.inputSequenceVariant",
+    "current": "Overlay101State.desiredSequence",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D13C8.h",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_InitBallBonusChanceManager.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitWinSymbolPopupManager.overlayState",
+    "current": "SlotsMinigame_Play_InitBallBonusChanceManager.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_InitBallBonusChanceManager.ball": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitWinSymbolPopupManager.symbolVariant",
+    "current": "SlotsMinigame_Play_InitBallBonusChanceManager.ball",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_SetBallBonusChanceState.ballBonusChanceManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetWinSymbolPopupState.winSymbolPopupManager",
+    "current": "SlotsMinigame_Play_SetBallBonusChanceState.ballBonusChanceManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_SetBallBonusChanceState.state": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetWinSymbolPopupState.state",
+    "current": "SlotsMinigame_Play_SetBallBonusChanceState.state",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_SetBallBonusChanceVisible.ballBonusChanceManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetWinSymbolPopupVisible.winSymbolPopupManager",
+    "current": "SlotsMinigame_Play_SetBallBonusChanceVisible.ballBonusChanceManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_SetBallBonusChanceVisible.hidden": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetWinSymbolPopupVisible.hidden",
+    "current": "SlotsMinigame_Play_SetBallBonusChanceVisible.hidden",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_IsBallBonusChanceDone.ballBonusChanceManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_IsWinSymbolPopupDone.winSymbolPopupManager",
+    "current": "SlotsMinigame_Play_IsBallBonusChanceDone.ballBonusChanceManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_InitPokeBallEffectManager.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitLeverManager.overlayState",
+    "current": "SlotsMinigame_Play_InitPokeBallEffectManager.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_SetClefairyAnimation.clefairyManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetClefairyState.clefairyManager",
+    "current": "SlotsMinigame_Play_SetClefairyAnimation.clefairyManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_SetClefairyAnimation.animation": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_SetClefairyState.state",
+    "current": "SlotsMinigame_Play_SetClefairyAnimation.animation",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_InitPikachuRallyManager.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_InitCurtainManager.overlayState",
+    "current": "SlotsMinigame_Play_InitPikachuRallyManager.overlayState",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_IsPikachuRallyDone.pikachuRallyManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_IsCurtainDone.curtainManager",
+    "current": "SlotsMinigame_Play_IsPikachuRallyDone.pikachuRallyManager",
+    "symbolType": "param",
+    "declaredIn": "include/overlay101/ov101_021D59AC.h",
+    "definedIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Init.animationManager",
+    "current": "SlotsMinigame_Play_BallBonusChance_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Init.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Exit.animationManager",
+    "current": "SlotsMinigame_Play_BallBonusChance_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Exit.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Tick.animationManager",
+    "current": "SlotsMinigame_Play_BallBonusChance_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Tick.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_DummyRender.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_DummyRender.animationManager",
+    "current": "SlotsMinigame_Play_BallBonusChance_DummyRender.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_DummyRender.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_DummyRender.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_DummyRender.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_LoadResources.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_LoadResources.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_LoadResources.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_WaitForVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_WaitForVBlank.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_WaitForVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_CreateSpriteAndFinish.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_CreateSpriteAndFinish.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_CreateSpriteAndFinish.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_NoOp.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_NoOp.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_NoOp.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginRise.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginRise.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginRise.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Rise.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Rise.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_Rise.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_WaitAfterRise.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_WaitAfterRise.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_WaitAfterRise.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginIdleAnimation.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginIdleAnimation.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginIdleAnimation.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_WaitAfterIdleAnimation.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_WaitAfterIdleAnimation.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_WaitAfterIdleAnimation.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginBounce.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginBounce.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginBounce.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Bounce.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Bounce.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_Bounce.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginDescend.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginDescend.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginDescend.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Descend.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Descend.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_Descend.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginShake.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginShake.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginShake.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_Shake.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_Shake.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_Shake.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_BeginSettle.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_BeginSettle.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_BeginSettle.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_LoadGraphics.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_LoadGraphics.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_LoadGraphics.ball": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_LoadGraphics.symbolVariant",
+    "current": "SlotsMinigame_Play_BallBonusChance_LoadGraphics.ball",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_FreeGraphics.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_FreeGraphics.overlayState",
+    "current": "SlotsMinigame_Play_BallBonusChance_FreeGraphics.overlayState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_OnVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_OnVBlank.task",
+    "current": "SlotsMinigame_Play_BallBonusChance_OnVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_OnVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_OnVBlank.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_OnVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_AfterVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank.task",
+    "current": "SlotsMinigame_Play_BallBonusChance_AfterVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_AfterVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_AfterVBlank.context",
+    "current": "SlotsMinigame_Play_BallBonusChance_AfterVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_CreateSprite.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.overlayState",
+    "current": "SlotsMinigame_Play_BallBonusChance_CreateSprite.overlayState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_CreateSprite.sprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.sprite",
+    "current": "SlotsMinigame_Play_BallBonusChance_CreateSprite.sprite",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_BallBonusChance_CreateSprite.position": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_WinSymbolPopup_CreateSprite.position",
+    "current": "SlotsMinigame_Play_BallBonusChance_CreateSprite.position",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Init.animationManager",
+    "current": "SlotsMinigame_Play_PokeBallEffect_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Init.context",
+    "current": "SlotsMinigame_Play_PokeBallEffect_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Exit.animationManager",
+    "current": "SlotsMinigame_Play_PokeBallEffect_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Exit.context",
+    "current": "SlotsMinigame_Play_PokeBallEffect_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Tick.animationManager",
+    "current": "SlotsMinigame_Play_PokeBallEffect_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_Tick.context",
+    "current": "SlotsMinigame_Play_PokeBallEffect_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_DummyRender.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_DummyRender.animationManager",
+    "current": "SlotsMinigame_Play_PokeBallEffect_DummyRender.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_DummyRender.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_DummyRender.context",
+    "current": "SlotsMinigame_Play_PokeBallEffect_DummyRender.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_OnVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_OnVBlank.task",
+    "current": "SlotsMinigame_Play_PokeBallEffect_OnVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_OnVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_OnVBlank.context",
+    "current": "SlotsMinigame_Play_PokeBallEffect_OnVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_AfterVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_AfterVBlank.task",
+    "current": "SlotsMinigame_Play_PokeBallEffect_AfterVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_AfterVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_AfterVBlank.context",
+    "current": "SlotsMinigame_Play_PokeBallEffect_AfterVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PokeBallEffect_LoadGraphics.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Lever_LoadGraphics.context",
+    "current": "SlotsMinigame_Play_PokeBallEffect_LoadGraphics.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_OnVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_OnVBlank.task",
+    "current": "SlotsMinigame_Play_PikachuRally_OnVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_OnVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_OnVBlank.context",
+    "current": "SlotsMinigame_Play_PikachuRally_OnVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_AfterVBlank.task": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_AfterVBlank.task",
+    "current": "SlotsMinigame_Play_PikachuRally_AfterVBlank.task",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_AfterVBlank.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_AfterVBlank.context",
+    "current": "SlotsMinigame_Play_PikachuRally_AfterVBlank.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_LoadGraphics.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_LoadGraphics.context",
+    "current": "SlotsMinigame_Play_PikachuRally_LoadGraphics.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_Init.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Init.animationManager",
+    "current": "SlotsMinigame_Play_PikachuRally_Init.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_Init.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Init.context",
+    "current": "SlotsMinigame_Play_PikachuRally_Init.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_Exit.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Exit.animationManager",
+    "current": "SlotsMinigame_Play_PikachuRally_Exit.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_Exit.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Exit.context",
+    "current": "SlotsMinigame_Play_PikachuRally_Exit.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_MoveSprite.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.animationManager",
+    "current": "SlotsMinigame_Play_PikachuRally_MoveSprite.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_MoveSprite.anchorX": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.anchorX",
+    "current": "SlotsMinigame_Play_PikachuRally_MoveSprite.anchorX",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_MoveSprite.anchorY": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.anchorY",
+    "current": "SlotsMinigame_Play_PikachuRally_MoveSprite.anchorY",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_MoveSprite.deltaX": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.deltaX",
+    "current": "SlotsMinigame_Play_PikachuRally_MoveSprite.deltaX",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_MoveSprite.deltaY": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.deltaY",
+    "current": "SlotsMinigame_Play_PikachuRally_MoveSprite.deltaY",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_MoveSprite.sprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.sprite",
+    "current": "SlotsMinigame_Play_PikachuRally_MoveSprite.sprite",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_MoveSprite.mirror": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_MoveSprite.mirror",
+    "current": "SlotsMinigame_Play_PikachuRally_MoveSprite.mirror",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_Tick.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Tick.animationManager",
+    "current": "SlotsMinigame_Play_PikachuRally_Tick.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_Tick.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_Tick.context",
+    "current": "SlotsMinigame_Play_PikachuRally_Tick.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_DummyRender.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_DummyRender.animationManager",
+    "current": "SlotsMinigame_Play_PikachuRally_DummyRender.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Play_PikachuRally_DummyRender.context": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_Curtain_DummyRender.context",
+    "current": "SlotsMinigame_Play_PikachuRally_DummyRender.context",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D59AC.c",
+    "enabled": true
+  },
+  "SlotsMinigame_PlayState_NormalRound": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_PlayState_EvaluatePaylines",
+    "current": "SlotsMinigame_PlayState_NormalRound",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_PlayState_BonusClappingRound": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_PlayState_EvaluateThreeCoinPaylines",
+    "current": "SlotsMinigame_PlayState_BonusClappingRound",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_PlayState_BonusPointingRound": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_PlayState_EvaluateBonusPayline",
+    "current": "SlotsMinigame_PlayState_BonusPointingRound",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "sSlotsMinigame_Animation_BallBonusChanceSteps": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_Animation_WinSymbolPopupSteps",
+    "current": "sSlotsMinigame_Animation_BallBonusChanceSteps",
+    "symbolType": "constant",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_StartSpin_InitBallBonusChance": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_StartSpin_InitWinSymbolPopup",
+    "current": "SlotsMinigame_Animation_StartSpin_InitBallBonusChance",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_Win_InitLeverAndClefairy",
+    "current": "SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_WinNoPopup_InitPokeBallEffect": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_WinNoPopup_InitLever",
+    "current": "SlotsMinigame_Animation_WinNoPopup_InitPokeBallEffect",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_WinNoPopup_FinishPokeBallEffectAndClefairy": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_WinNoPopup_FinishLeverAndClefairy",
+    "current": "SlotsMinigame_Animation_WinNoPopup_FinishPokeBallEffectAndClefairy",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BonusChanceFailed_InitPikachuRally": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_BonusChanceFailed_InitCurtain",
+    "current": "SlotsMinigame_Animation_BonusChanceFailed_InitPikachuRally",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BonusChanceFailed_FinishPikachuRally": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_BonusChanceFailed_FinishCurtain",
+    "current": "SlotsMinigame_Animation_BonusChanceFailed_FinishPikachuRally",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_FinishBonus_FinishPokeBallEffectAndClefairy": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_FinishBonus_FinishLeverAndClefairy",
+    "current": "SlotsMinigame_Animation_FinishBonus_FinishPokeBallEffectAndClefairy",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BallBonusChance_SetPopupState6": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_WinSymbolPopup_SetPopupState6",
+    "current": "SlotsMinigame_Animation_BallBonusChance_SetPopupState6",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BonusChanceSuccess_InitPokeBallEffectAndClefairy": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_BonusChanceSuccess_InitLeverAndClefairy",
+    "current": "SlotsMinigame_Animation_BonusChanceSuccess_InitPokeBallEffectAndClefairy",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BonusChanceSuccess_FinishPokeBallEffectAndClefairy": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_BonusChanceSuccess_FinishLeverAndClefairy",
+    "current": "SlotsMinigame_Animation_BonusChanceSuccess_FinishPokeBallEffectAndClefairy",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BonusChanceSuccess_InitPokeBallEffectAndClefairyAgain": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_BonusChanceSuccess_InitLeverAndClefairyAgain",
+    "current": "SlotsMinigame_Animation_BonusChanceSuccess_InitPokeBallEffectAndClefairyAgain",
+    "symbolType": "subroutine",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "definedIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_InputSequenceVariant.clefairyAnimations": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_InputSequenceVariant.clefairyStates",
+    "current": "SlotsMinigame_InputSequenceVariant.clefairyAnimations",
+    "symbolType": "member",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_SymbolFlagWeights.cherryWeights": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolFlagWeights.symbol2Weights",
+    "current": "SlotsMinigame_SymbolFlagWeights.cherryWeights",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D95C8.h",
+    "enabled": true
+  },
+  "SlotsMinigame_SymbolFlagWeights.rupeeWeights": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolFlagWeights.symbol3Weights",
+    "current": "SlotsMinigame_SymbolFlagWeights.rupeeWeights",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D95C8.h",
+    "enabled": true
+  },
+  "SlotsMinigame_SymbolFlagWeights.pikachuWeights": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolFlagWeights.symbol4Weights",
+    "current": "SlotsMinigame_SymbolFlagWeights.pikachuWeights",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D95C8.h",
+    "enabled": true
+  },
+  "SlotsMinigame_SymbolFlagWeights.replayWeights": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_SymbolFlagWeights.symbol5Weights",
+    "current": "SlotsMinigame_SymbolFlagWeights.replayWeights",
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D95C8.h",
+    "enabled": true
+  },
+  "SlotsMinigame_PlayState_NormalRound.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_PlayState_EvaluatePaylines.overlayState",
+    "current": "SlotsMinigame_PlayState_NormalRound.overlayState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_PlayState_BonusClappingRound.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_PlayState_EvaluateThreeCoinPaylines.overlayState",
+    "current": "SlotsMinigame_PlayState_BonusClappingRound.overlayState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_PlayState_BonusPointingRound.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_PlayState_EvaluateBonusPayline.overlayState",
+    "current": "SlotsMinigame_PlayState_BonusPointingRound.overlayState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_IsBallBonusChanceHit.overlayState": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_IsVariantChanceHit.overlayState",
+    "current": "SlotsMinigame_IsBallBonusChanceHit.overlayState",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_StartSpin_InitBallBonusChance.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_StartSpin_InitWinSymbolPopup.animationManager",
+    "current": "SlotsMinigame_Animation_StartSpin_InitBallBonusChance.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_Win_InitLeverAndClefairy.animationManager",
+    "current": "SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_WinNoPopup_InitPokeBallEffect.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_WinNoPopup_InitLever.animationManager",
+    "current": "SlotsMinigame_Animation_WinNoPopup_InitPokeBallEffect.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_WinNoPopup_FinishPokeBallEffectAndClefairy.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_WinNoPopup_FinishLeverAndClefairy.animationManager",
+    "current": "SlotsMinigame_Animation_WinNoPopup_FinishPokeBallEffectAndClefairy.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BonusChanceFailed_InitPikachuRally.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_BonusChanceFailed_InitCurtain.animationManager",
+    "current": "SlotsMinigame_Animation_BonusChanceFailed_InitPikachuRally.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BonusChanceFailed_FinishPikachuRally.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_BonusChanceFailed_FinishCurtain.animationManager",
+    "current": "SlotsMinigame_Animation_BonusChanceFailed_FinishPikachuRally.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_FinishBonus_FinishPokeBallEffectAndClefairy.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_FinishBonus_FinishLeverAndClefairy.animationManager",
+    "current": "SlotsMinigame_Animation_FinishBonus_FinishPokeBallEffectAndClefairy.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BallBonusChance_SetPopupState6.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_WinSymbolPopup_SetPopupState6.animationManager",
+    "current": "SlotsMinigame_Animation_BallBonusChance_SetPopupState6.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BonusChanceSuccess_InitPokeBallEffectAndClefairy.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_BonusChanceSuccess_InitLeverAndClefairy.animationManager",
+    "current": "SlotsMinigame_Animation_BonusChanceSuccess_InitPokeBallEffectAndClefairy.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BonusChanceSuccess_FinishPokeBallEffectAndClefairy.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_BonusChanceSuccess_FinishLeverAndClefairy.animationManager",
+    "current": "SlotsMinigame_Animation_BonusChanceSuccess_FinishPokeBallEffectAndClefairy.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_Animation_BonusChanceSuccess_InitPokeBallEffectAndClefairyAgain.animationManager": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Animation_BonusChanceSuccess_InitLeverAndClefairyAgain.animationManager",
+    "current": "SlotsMinigame_Animation_BonusChanceSuccess_InitPokeBallEffectAndClefairyAgain.animationManager",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_GetWinningLines.winningPaylineMask": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_GetWinningLines.winningLines",
+    "current": "SlotsMinigame_GetWinningLines.winningPaylineMask",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_GetMiddleLineWin.winningPaylineMask": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_GetMiddleLineWin.winningLines",
+    "current": "SlotsMinigame_GetMiddleLineWin.winningPaylineMask",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
+  },
+  "SlotsMinigame_GetBallFromFlags.symbolFlags": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_GetSymbolVariantFromFlags.symbolFlags",
+    "current": "SlotsMinigame_GetBallFromFlags.symbolFlags",
+    "symbolType": "param",
+    "declaredIn": "src/overlay101/ov101_021D1A28.c",
+    "enabled": true
   }
 }
