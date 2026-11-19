@@ -15031,5 +15031,29 @@
     "symbolType": "param",
     "declaredIn": "src/overlay101/ov101_021D1A28.c",
     "enabled": true
+  },
+  "SlotsMinigame_SymbolStopReelComboChance": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_5To50x7x4",
+    "current": "SlotsMinigame_SymbolStopReelComboChance",
+    "symbolType": "struct"
+  },
+  "SlotsMinigame_SymbolStopReelComboChance.symbol": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_5To50x7x4.enum0To6",
+    "current": "SlotsMinigame_SymbolStopReelComboChance.symbol",
+    "symbolType": "member"
+  },
+  "SlotsMinigame_SymbolStopReelComboChance.stopPattern": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_5To50x7x4.enum0To3",
+    "current": "SlotsMinigame_SymbolStopReelComboChance.stopPattern",
+    "symbolType": "member"
+  },
+  "SlotsMinigame_RawPaletteData": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_RawPalletData",
+    "current": "SlotsMinigame_RawPaletteData",
+    "symbolType": "struct"
   }
 }
