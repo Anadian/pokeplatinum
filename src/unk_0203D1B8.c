@@ -1516,10 +1516,10 @@ static BOOL SlotsMinigame_TaskCallback(FieldTask *taskMan)
             TVSegment_Save_RecordsSlotGameMaster(fieldSystem, Coins_GetValue(coins), v2->coins, TimeElapsed(v2->startTime, timeStamp) / 60);
             Coins_SetValue(SaveData_GetCoins(fieldSystem->saveData), v2->coins);
 
-            int bestBonusStreak = SystemVars_GetConsecutiveBonusRoundWins(v1);
+            int bestPointingRoundStreak = SystemVars_GetConsecutiveBonusRoundWins(v1);
 
-            if (v2->slotsMinigameDTO.bestBonusStreak > bestBonusStreak) {
-                SystemVars_SetConsecutiveBonusRoundWins(v1, v2->slotsMinigameDTO.bestBonusStreak);
+            if (v2->slotsMinigameDTO.bestPointingRoundStreak > bestPointingRoundStreak) {
+                SystemVars_SetConsecutiveBonusRoundWins(v1, v2->slotsMinigameDTO.bestPointingRoundStreak);
             }
 
             Heap_Free(v2);
@@ -1541,7 +1541,7 @@ void SlotsMinigame_RunApplication(FieldTask *task, int slotMachineID)
     v2->coins = Coins_GetValue(SaveData_GetCoins(fieldSystem->saveData));
     v2->startTime = GetTimestamp();
     v2->slotsMinigameDTO.records = SaveData_GetGameRecords(fieldSystem->saveData);
-    v2->slotsMinigameDTO.bestBonusStreak = 0;
+    v2->slotsMinigameDTO.bestPointingRoundStreak = 0;
     v2->slotsMinigameDTO.msgBoxFrame = Options_Frame(options);
     v2->slotsMinigameDTO.slotMachineVariant = SlotsMinigame_GetShuffledMachineVariant(fieldSystem->saveData, slotMachineID);
 

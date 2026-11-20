@@ -3,6 +3,6 @@
 
 #include "enums.h"
 
-extern const u32 sSlotsMinigame_CombinationChances[SLOTSMINIGAME_SYMBOL_COUNT];
+extern const u32 sSlotsMinigame_CombinationChance[SLOTSMINIGAME_SYMBOL_COUNT];
 
 #endif // POKEPLATINUM_CONST_OV101_021D9568_H

@@ -22,11 +22,11 @@ int SlotsMinigame_Play_IsPikachuRallyDone(OverworldAnimManager *pikachuRallyMana
 OverworldAnimManager *SlotsMinigame_Play_InitLeftIndicatorManager(Overlay101State *overlayState);
 OverworldAnimManager *SlotsMinigame_Play_InitWinTextEffect(Overlay101State *overlayState);
 OverworldAnimManager *SlotsMinigame_Play_InitRightIndicatorManager(Overlay101State *overlayState);
-OverworldAnimManager *SlotsMinigame_Play_InitBonusTextEffect(Overlay101State *overlayState);
+OverworldAnimManager *SlotsMinigame_Play_InitPointingRoundTextEffect(Overlay101State *overlayState);
 OverworldAnimManager *SlotsMinigame_Play_InitRemainingSpinsCounter(Overlay101State *overlayState);
-OverworldAnimManager *SlotsMinigame_Play_InitBonusPayoutCounter(Overlay101State *overlayState);
+OverworldAnimManager *SlotsMinigame_Play_InitPointingRoundPayoutCounter(Overlay101State *overlayState);
 OverworldAnimManager *SlotsMinigame_Play_InitNumberDisplay(Overlay101State *overlayState, SlotsMinigame_NumberDisplayType displayType);
-OverworldAnimManager *SlotsMinigame_Play_InitBonusPayoutNumber(Overlay101State *overlayState, u32 value);
+OverworldAnimManager *SlotsMinigame_Play_InitPointingRoundPayoutNumber(Overlay101State *overlayState, u32 value);
 OverworldAnimManager *SlotsMinigame_Play_InitWinLineAnimationManager(Overlay101State *overlayState);
 
 #endif // POKEPLATINUM_OV101_021D59AC_H

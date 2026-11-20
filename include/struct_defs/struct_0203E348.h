@@ -7,7 +7,7 @@ typedef struct {
     int *coinsPointer;
     int slotMachineVariant;
     GameRecords *records;
-    int bestBonusStreak;
+    int bestPointingRoundStreak;
     int msgBoxFrame;
 } SlotsMinigameDTO;
 

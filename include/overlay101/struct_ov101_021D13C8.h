@@ -19,16 +19,16 @@
 typedef struct UnkStruct_ov101_021D13C8_t {
     u32 state;
     u32 nextState;
-    u32 isBonusSpin;
-    u32 bonusSpinCount;
-    u32 remainingBonusSpins;
-    u32 bonusPayout;
-    u32 winChanceThreshold; // 50, 70, or 90 RNG threshold
-    u32 bonusStreak;
-    u32 bestBonusStreak;
-    u32 bonusMissFlag;
-    u32 bonusWinFlag; // if( 2 ) chance_50_70_90 -= 10;
-    u32 bonusChanceFailed;
+    u32 isPointingRoundSpin;
+    u32 pointingRoundSpinCount;
+    u32 remainingPointingRoundSpins;
+    u32 pointingRoundPayout;
+    u32 continueChance; // 50, 70, or 90 continuation chance
+    u32 pointingRoundStreak;
+    u32 bestPointingRoundStreak;
+    u32 backupContinueCheck;
+    u32 pointingRoundWinCheck; // 0 = none, 1 = win roll hit / pending, 2 = payline hit, 3 = payline miss; if (2) continueChance -= 10
+    u32 continueCheckFailed;
     u32 luckyStopActive;
     u32 desiredSequence; // desiredSequence
     u32 reserved_38;
@@ -36,14 +36,14 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 reserved_40;
     SlotsMinigame_ReelSymbol winningSymbol;
     u32 winningPaylineMask; // Crashes if 0
-    SlotsMinigame_ReelStopPattern reelStopPattern; // [0,3]
+    SlotsMinigame_PointingRoundSymbolTier pointingRoundSymbolTier; // [0,3]
     SlotsMinigame_Symbol winningSymbolIndex; // [0,6]
     u32 inputSequence[3];
     int coins;
     int currentPayout; // Passed to InitOverworldAnimationManager
     int unused_68;
     fx32 stateTimer;
-    int hasWon;
+    int fullReelTargetSearch;
     u32 symbolSelectionFlags; // Some bit flags for slot machine randomisation.
     u32 reserved_78;
     SlotsMinigame_ButtonState buttonStates[3];
@@ -70,13 +70,13 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 coinsSpent;
     u32 spinCount;
     u32 singleCoinSpinCount;
-    u32 threeCoinSpinCount;
-    u32 bonusSpinStatCount;
+    u32 clappingRoundSpinCount;
+    u32 pointingRoundSpinStatCount;
     u32 symbolFlagRollCount;
     u32 lowThresholdMissCount; // if( LCRNG >= (variant < 2 ? 25 : (variant < 4 ? 30 : 35 ) ) ) ++;
-    u32 reelStopPatternCount0; // Incremented if 4C is 0
-    u32 reelStopPatternCount1; // Incremented if 4C is 1
-    u32 reelStopPatternCount2; // Incremented if 4C is 2
+    u32 pointingRoundSymbolTierCount0; // Incremented if 4C is 0
+    u32 pointingRoundSymbolTierCount1; // Incremented if 4C is 1
+    u32 pointingRoundSymbolTierCount2; // Incremented if 4C is 2
     u32 animationVariantCount1; //
     u32 animationVariantCount0; //
     u32 animationVariantCount2; //
@@ -91,8 +91,8 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 symbolFlagBit7Count;
     u32 symbolFlagBit8Count; // if( 474 && variant > 2 ) ++;
     u32 symbolFlagBit9Count; // if( 474 && variant < 3 ) ++;
-    u32 bonusMissFlagCount;
-    u32 bonusWinFlagCount;
+    u32 backupContinueCheckCount;
+    u32 pointingRoundWinCheckCount;
     int msgBoxFrame;
 } Overlay101State;
 

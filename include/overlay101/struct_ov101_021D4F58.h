@@ -7,8 +7,8 @@ typedef struct {
     Overlay101State *overlayState;
     u16 reelWindowNormalPalette[16];
     u16 reelWindowHighlightedPalette[16];
-    u16 bonusMissPalette[16];
-    u16 bonusWinPalette[16];
+    u16 pointingRoundMissPalette[16];
+    u16 pointingRoundWinPalette[16];
     u16 reelWindowBlendedPalette[16];
     u16 paylineNormalPalettes[5][16];
     u16 paylineHighlightedPalettes[5][16];

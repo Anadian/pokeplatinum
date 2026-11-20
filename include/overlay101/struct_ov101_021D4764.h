@@ -25,7 +25,7 @@ typedef struct {
     OverworldAnimManager *leftIndicatorManager;
     OverworldAnimManager *rightIndicatorManager;
     OverworldAnimManager *remainingSpinsCounter;
-    OverworldAnimManager *bonusPayoutCounter;
+    OverworldAnimManager *pointingRoundPayoutCounter;
 } Overlay101_AnimationManager;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D4764_H
