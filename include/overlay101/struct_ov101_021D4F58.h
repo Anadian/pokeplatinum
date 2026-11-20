@@ -13,6 +13,6 @@ typedef struct {
     u16 paylineNormalPalettes[5][16];
     u16 paylineHighlightedPalettes[5][16];
     u16 paylineBlendedPalettes[5][16];
-} SlotsMinigame_RawPalletData;
+} SlotsMinigame_RawPaletteData;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D4F58_H

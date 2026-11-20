@@ -70,7 +70,7 @@ typedef struct {
     u32 payout;
     fx32 yOffset;
     Overlay101State *overlayState;
-    SlotsMinigame_RawPalletData *rawPaletteData;
+    SlotsMinigame_RawPaletteData *rawPaletteData;
 } SlotsMinigame_AnimationManager_Context;
 
 typedef struct {
@@ -81,7 +81,7 @@ typedef struct {
     SlotsMinigame_PaylineIndex unusedPayline;
     fx32 blendAmounts[5];
     Overlay101State *overlayState;
-    SlotsMinigame_RawPalletData *rawPaletteData;
+    SlotsMinigame_RawPaletteData *rawPaletteData;
 } SlotsMinigame_PaylinePaletteAnimationContext;
 
 typedef struct {
@@ -2985,12 +2985,12 @@ static void SlotsMinigame_SelectReelStopPattern(Overlay101State *overlayState)
 {
     int v0;
     u32 v1 = SlotsMinigame_RandMod100(overlayState);
-    const SlotsMinigame_5To50x7x4 *v2 = sSlotsMinigame_SymbolCombinationWeights[overlayState->slotMachineVariant];
+    const SlotsMinigame_SymbolStopReelComboChance *v2 = sSlotsMinigame_SymbolCombinationWeights[overlayState->slotMachineVariant];
 
     for (v0 = 0; v0 < SLOTSMINIGAME_SYMBOL_COUNT; v0++) { // [0,6)
         if (SlotsMinigame_UnderflowRandByWeight(v2[v0].probability5To50, &v1) == 1) { // if any of the probability5To50 cause an underflow
-            overlayState->winningSymbolIndex = v2[v0].enum0To6;
-            overlayState->reelStopPattern = v2[v0].enum0To3;
+            overlayState->winningSymbolIndex = v2[v0].symbol;
+            overlayState->reelStopPattern = v2[v0].stopPattern;
             overlayState->winChanceThreshold = sSlotsMinigame_CombinationChances[overlayState->winningSymbolIndex];
 
             switch (overlayState->reelStopPattern) {
@@ -3011,8 +3011,8 @@ static void SlotsMinigame_SelectReelStopPattern(Overlay101State *overlayState)
 
     v0--; // Set it back to 5
 
-    overlayState->winningSymbolIndex = v2[v0].enum0To6;
-    overlayState->reelStopPattern = v2[v0].enum0To3;
+    overlayState->winningSymbolIndex = v2[v0].symbol;
+    overlayState->reelStopPattern = v2[v0].stopPattern;
     overlayState->winChanceThreshold = sSlotsMinigame_CombinationChances[overlayState->winningSymbolIndex];
 
     GF_ASSERT(FALSE); // Error condition?
@@ -3882,7 +3882,7 @@ static void SlotsMinigame_LoadRawPaletteData(Overlay101State *overlayState)
 {
     void *v0;
     NNSG2dPaletteData *v1;
-    SlotsMinigame_RawPalletData *v2 = &overlayState->rawPaletteData;
+    SlotsMinigame_RawPaletteData *v2 = &overlayState->rawPaletteData;
 
     v2->overlayState = overlayState;
     v0 = SlotsMinigame_CopyArchive(overlayState, 3, 0);
@@ -3985,7 +3985,7 @@ static int sSlotsMinigame_PaylinePaletteSlots[SLOTSMINIGAME_PAYLINE_INDEX_COUNT]
 
 static void SlotsMinigame_LoadPaylinePaletteNormal(Overlay101State *overlayState, SlotsMinigame_PaylineIndex payline)
 {
-    SlotsMinigame_RawPalletData *v0 = &overlayState->rawPaletteData;
+    SlotsMinigame_RawPaletteData *v0 = &overlayState->rawPaletteData;
     int v1 = sSlotsMinigame_PaylinePaletteSlots[payline];
 
     SlotsMinigame_LoadPalette(overlayState, 1, v1, v0->paylineNormalPalettes[payline]);
@@ -3993,7 +3993,7 @@ static void SlotsMinigame_LoadPaylinePaletteNormal(Overlay101State *overlayState
 
 static void SlotsMinigame_LoadPaylinePaletteHighlighted(Overlay101State *overlayState, SlotsMinigame_PaylineIndex payline)
 {
-    SlotsMinigame_RawPalletData *v0 = &overlayState->rawPaletteData;
+    SlotsMinigame_RawPaletteData *v0 = &overlayState->rawPaletteData;
     int v1 = sSlotsMinigame_PaylinePaletteSlots[payline];
     const u16 *v2 = v0->paylineNormalPalettes[payline];
     const u16 *v3 = v0->paylineHighlightedPalettes[payline];
@@ -4005,7 +4005,7 @@ static void SlotsMinigame_LoadPaylinePaletteHighlighted(Overlay101State *overlay
 
 static void SlotsMinigame_LoadPaylinePaletteBonus(Overlay101State *overlayState, SlotsMinigame_PaylineIndex payline)
 {
-    SlotsMinigame_RawPalletData *v0 = &overlayState->rawPaletteData;
+    SlotsMinigame_RawPaletteData *v0 = &overlayState->rawPaletteData;
     int v1 = sSlotsMinigame_PaylinePaletteSlots[payline];
     const u16 *v2 = v0->paylineNormalPalettes[payline];
     const u16 *v3 = v0->paylineHighlightedPalettes[payline];
@@ -4422,7 +4422,7 @@ static void SlotsMinigame_StartReelWindowPaletteFlash(Overlay101State *overlaySt
 static void SlotsMinigame_ReelWindowPaletteFadeInTask(SysTask *task, void *context)
 {
     SlotsMinigame_PaletteFadeTask *v0 = context;
-    SlotsMinigame_RawPalletData *v1 = &v0->overlayState->rawPaletteData;
+    SlotsMinigame_RawPaletteData *v1 = &v0->overlayState->rawPaletteData;
     const u16 *v2 = v1->reelWindowNormalPalette;
     const u16 *v3 = v1->reelWindowHighlightedPalette;
     u16 *v4 = v1->reelWindowBlendedPalette;
@@ -4447,7 +4447,7 @@ static void SlotsMinigame_ReelWindowPaletteFadeInTask(SysTask *task, void *conte
 static void SlotsMinigame_ReelWindowPaletteFadeOutTask(SysTask *task, void *context)
 {
     SlotsMinigame_PaletteFadeTask *v0 = context;
-    SlotsMinigame_RawPalletData *v1 = &v0->overlayState->rawPaletteData;
+    SlotsMinigame_RawPaletteData *v1 = &v0->overlayState->rawPaletteData;
     const u16 *v2 = v1->reelWindowHighlightedPalette;
     const u16 *v3 = v1->reelWindowNormalPalette;
     u16 *v4 = v1->reelWindowBlendedPalette;
@@ -4472,7 +4472,7 @@ static void SlotsMinigame_ReelWindowPaletteFadeOutTask(SysTask *task, void *cont
 static void SlotsMinigame_ReelWindowPaletteFlashTask(SysTask *task, void *context)
 {
     SlotsMinigame_PaletteFadeTask *v0 = context;
-    SlotsMinigame_RawPalletData *v1 = &v0->overlayState->rawPaletteData;
+    SlotsMinigame_RawPaletteData *v1 = &v0->overlayState->rawPaletteData;
     const u16 *v2, *v3 = v1->reelWindowHighlightedPalette;
     u16 *v4 = v1->reelWindowBlendedPalette;
     int v5;

@@ -15036,24 +15036,32 @@
     "changeType": "rename",
     "original": "SlotsMinigame_5To50x7x4",
     "current": "SlotsMinigame_SymbolStopReelComboChance",
-    "symbolType": "struct"
+    "symbolType": "struct",
+    "declaredIn": "include/overlay101/struct_ov101_021D9934.h",
+    "enabled": true
   },
   "SlotsMinigame_SymbolStopReelComboChance.symbol": {
     "changeType": "rename",
     "original": "SlotsMinigame_5To50x7x4.enum0To6",
     "current": "SlotsMinigame_SymbolStopReelComboChance.symbol",
-    "symbolType": "member"
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D9934.h",
+    "enabled": true
   },
   "SlotsMinigame_SymbolStopReelComboChance.stopPattern": {
     "changeType": "rename",
     "original": "SlotsMinigame_5To50x7x4.enum0To3",
     "current": "SlotsMinigame_SymbolStopReelComboChance.stopPattern",
-    "symbolType": "member"
+    "symbolType": "member",
+    "declaredIn": "include/overlay101/struct_ov101_021D9934.h",
+    "enabled": true
   },
   "SlotsMinigame_RawPaletteData": {
     "changeType": "rename",
     "original": "SlotsMinigame_RawPalletData",
     "current": "SlotsMinigame_RawPaletteData",
-    "symbolType": "struct"
+    "symbolType": "struct",
+    "declaredIn": "include/overlay101/struct_ov101_021D4F58.h",
+    "enabled": true
   }
 }

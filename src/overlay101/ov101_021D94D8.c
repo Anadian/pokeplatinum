@@ -170,7 +170,7 @@ const u32 sSlotsMinigame_VariantThresholds[6] = {
     0x46
 };
 
-const SlotsMinigame_5To50x7x4 sSlotsMinigame_SymbolCombinationWeights[6][SLOTSMINIGAME_SYMBOL_COUNT] = {
+const SlotsMinigame_SymbolStopReelComboChance sSlotsMinigame_SymbolCombinationWeights[6][SLOTSMINIGAME_SYMBOL_COUNT] = {
     {
         { 0x5, SLOTSMINIGAME_SYMBOL_CHERRY, SLOTSMINIGAME_REEL_STOP_PATTERN_00 },
         { 0xA, SLOTSMINIGAME_SYMBOL_GALACTIC, SLOTSMINIGAME_REEL_STOP_PATTERN_01 },

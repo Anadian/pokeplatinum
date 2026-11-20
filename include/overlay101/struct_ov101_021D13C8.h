@@ -55,7 +55,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     SlotsMinigame_ReelTask reelTasks[3];
     SlotsMinigame_Play_TaskArgs playTaskArgs;
     Overlay101_AnimationManager animationManager;
-    SlotsMinigame_RawPalletData rawPaletteData; // Palette Data
+    SlotsMinigame_RawPaletteData rawPaletteData; // Palette Data
     UnkStruct_ov101_021D148C messageBox;
     SlotsMinigame_SoundSequenceController soundSequenceController;
     NARC *narc;

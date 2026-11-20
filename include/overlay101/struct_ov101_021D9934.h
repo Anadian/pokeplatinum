@@ -5,8 +5,8 @@
 
 typedef struct {
     u32 probability5To50; // [5,50] probability maybe
-    SlotsMinigame_Symbol enum0To6; // [0,6]
-    SlotsMinigame_ReelStopPattern enum0To3; // [0,3]
-} SlotsMinigame_5To50x7x4;
+    SlotsMinigame_Symbol symbol; // [0,6]
+    SlotsMinigame_ReelStopPattern stopPattern; // [0,3]
+} SlotsMinigame_SymbolStopReelComboChance;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D9934_H
