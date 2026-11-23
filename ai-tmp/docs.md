@@ -51,8 +51,7 @@ returns:
 - `0`: wait for the next frame.
 - `2`: leave the minigame.
 
-`SlotsMinigame_Play_Update` keeps dispatching while the current handler returns
-`1`, and returns to the caller when it returns `0` or `2`.
+`SlotsMinigame_Play_Update` keeps dispatching while the current handler returns `1`, and returns to the caller when it returns `0` or `2`.
 
 1. **Entry and main loop**
    - **1.1** `SlotsMinigame_Play_Start` randomizes each reel's starting offset
