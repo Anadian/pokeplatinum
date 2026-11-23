@@ -34,7 +34,199 @@
 - For example: Unix epoch would be `1970-01-01T00:00:00Z`.
 - If the timestamp is going to appear in a filepath or URL, replace the ':'s with '-'s for a URL-safe variant: e.g. `1970-01-01T00-00-00Z`.
 
+## Text Format
+- For "thinking" and general prompt-response messages feel free to format the text however you please.
+- For "output" text however, text intended to be written to a file or copied and pasted some additional stipulations apply.
+- Text formatting intructions beginning with "prefer" may be overridden when you've been explicitly instructed by the user to adhere to another style guide.
+- Prefer a single tab character (`\t`, ASCII HORIZONTAL TAB) per level of indentation over multiple spaces.
+- Prefer a Unix-style single linefeed character (`\n`, ASCII NEWLINE/LINEFEED) as the line seperator.
+- Prefer to end a paragraph or file with a 'newline' (`\n`).
+- Prefer to use punctuation.
+- Prefer not to needlessly break sentences and paragraphs over multiples lines for aesthetic or extraneous reasons. Line breaks should have a semantic function and you can safely assume text WON'T be printed so there's no need to maintain printer-safe margins.
+
+### **Text** Ouput: English paragraphs and sentences intended to be read by humans.
+- Prefer "Queen's English" spelling.
+- No em-dashes, use commas and (semi)colons instead where apropriate.
+- No emojis.
+- No censoring.
+- As much as possible stick to plain ASCII characters; don't use fancy typogprahic characters (like for quotes or apostrophes) when common ASCII forms exist. Again, ABSOLUTELY NO EM-DASHES!
+
+### **Code** Output: technical programs or instructions with a rigid syntax to be "read" by computers.
+- This is where you'll most likely be given another style guide to follow but when not, use the following "house style":
+
+#### House Style Guide
+
+The canonical example at the end is the authority; where a rule and the example disagree, follow the example.
+
+##### 1. Indentation and layout
+
+1. Indent with hard tabs, one tab per nesting level. Never mix tabs and spaces.
+2. Put one statement per line. Do not pack multiple statements onto one line.
+3. Put exactly one blank line between top-level declarations (globals, classes, functions). Do not use blank lines between consecutive statements inside a function body.
+4. End the file with a single newline.
+
+##### 2. Naming
+
+5. Global constants and static configuration values: `UPPER_SNAKE_CASE`.
+
+```js
+const GLOBAL_STATIC_STYLE = 'UPPER_SNAKE_CASE';
+```
+
+6. Classes and struct definitions: `PascalCase`.
+
+```js
+class ClassDefinition{
+}
+```
+
+7. Global instances of classes/structs: `camelCase`.
+
+```js
+var classInstance = new ClassDefinition();
+```
+
+8. Functions: `PascalCase`.
+
+```js
+function GlobalFunctionsPascalCase( ... ){
+```
+
+9. Function parameters: `lower_snake_case`, always spelled out (`param_a`, `param_b`, `parametre_style`). No single-letter names except loop counters.
+10. Local variables: `lower_snake_case`.
+11. Internal/scratch values (return accumulators, private state): prefix with a single underscore, e.g. `_return`.
+12. Object literal keys and properties: `camelCase` (`propertyA`, `memberB`, `arrayC`).
+13. Use `var` for declarations, initialised at the point of declaration.
+
+### Naming summary
+
+| Element | Convention | Example |
+| --- | --- | --- |
+| Global constants / statics | `UPPER_SNAKE_CASE` | `GLOBAL_STATIC_STYLE` |
+| Classes / structs | `PascalCase` | `ClassDefinition` |
+| Global instances | `camelCase` | `classInstance` |
+| Functions | `PascalCase` | `GlobalFunctionsPascalCase` |
+| Parameters | `lower_snake_case` | `param_a` |
+| Local variables | `lower_snake_case` | `local_variable_style` |
+| Internal / scratch values | `_lower_snake_case` | `_return` |
+| Object keys | `camelCase` | `propertyA` |
+
+##### 3. Braces
+
+14. Attach the opening brace to the end of the line, with no space before it.
+
+```js
+class ClassDefinition{
+function GlobalFunctionsPascalCase( ... ){
+if( i === true ){
+```
+
+15. Put the closing brace on its own line, aligned with the line that opened the block.
+16. Write `else` on the same line as the preceding closing brace, with `else` and `{` joined:
+
+```js
+} else{
+```
+
+17. Empty blocks still get both braces on separate lines; do not collapse to `{}`.
+
+##### 4. Parentheses and calls
+
+18. Pad non-empty parentheses with one space just inside each end:
+
+```js
+function Name( param_a, param_b = 0 ){ ... }
+if( i === true ){ ... }
+for( var i = 0; i < 0; i++ ){ ... }
+FunctionCall( i, param_b );
+```
+
+19. Leave empty parentheses tight, with no padding: `new ClassDefinition()`, `ClassDefinition()`.
+20. Do not put a space between a function name and its opening parenthesis; put exactly one space after the `function` keyword.
+21. After a comma, use exactly one space; never a space before a comma.
+22. Pad default parameter values with spaces around `=`.
+
+##### 5. Operators and expressions
+
+23. Put one space on each side of binary and assignment operators (`=`, `<`, `===`, `+`, etc.).
+24. Do not pad unary/postfix operators (`i++`).
+25. Prefer strict equality (`===` / `!==`) and compare explicitly rather than relying on truthiness.
+26. Separate the three clauses of a `for` header with `; ` (semicolon plus one space).
+
+##### 6. Literals
+
+27. Use single quotes for strings.
+28. Pad array literals with one space just inside the brackets, and separate elements with `, `:
+
+```js
+arrayC: [ 0, 1, 2 ]
+```
+
+29. Write multi-line object literals with one property per line, indented one level from the opening brace. The opening brace stays on the assignment line; the closing `};` sits on its own line aligned with the declaration.
+30. Do not use a trailing comma after the final property.
+31. Expand nested objects onto their own lines rather than inlining them.
+
+##### 7. Comments
+
+32. Capitalise the first word and end the comment with a full stop.
+33. Indent a comment to the level of the code it describes.
+
+##### 8. Punctuation
+
+34. Terminate declarations, assignments, calls, and `return` statements with a semicolon.
+35. Do not add a semicolon after a block-closing brace (`}` for `class`, `function`, `if`, `for`), except where the block is part of an assignment (`};` for an object literal or `];` for an array literal).
+
+##### Canonical example
+
+Reproduced verbatim from the reference code.
+
+```js
+const GLOBAL_STATIC_STYLE = 'UPPER_SNAKE_CASE';
+
+// class and stuct definitions are PascalCase.
+class ClassDefinition{
+}
+
+// global instances of classes structs are camelCase.
+var classInstance = new ClassDefinition();
+
+function GlobalFunctionsPascalCase( param_a, param_b = 0, parametre_style = 'lower_snake_case' ){
+	var _return = 0;
+	var local_variable_style = 'lower_snake_case';
+	var example_object = {
+		propertyA: 'camelCase',
+		memberB: {
+			arrayC: [ 0, 1, 2 ]
+		}
+	};
+	var example_array = [ 0, 1, 2 ];
+	for( var i = 0; i < 0; i++ ){
+		if( i === true ){
+			FunctionCall( i, param_b );
+		} else{
+			//Whatever.
+		}
+	}
+	return _return;
+}
+```
+
 # Operations
+## Proofread
+- You will be provided a text snippet or text file to proofread.
+- Proofread the markdown/text with the following rules:
+	1. Document and enumerate all changes (ergo, listing them numerically) in your response message.
+	2. Fix obvious typos and grammar errors but maintain structure and style.
+	3. Check spelling based on "Queen's English" spelling.
+	4. Don't alter spacing unless it's an obvious typo like 2 spaces between words or no space after a period,
+	5. No em-dashes, use commas and (semi)colons instead where apropriate.
+	6. No emojis.
+	7. No censoring.
+	8. As much as possible stick to plain ASCII characters; don't use fancy typogprahic characters (like for quotes or apostrophes) when common ASCII forms exist. Again, ABSOLUTELY NO EM-DASHES!
+	9. In your response message, print a prospective proof read text with all changes and then numerical list the changes. Be prepared to revert some changes when asked.
+	10. Only proofread the instructed text or files. If you are unsure about how to interpret any instructions ask the user for clarification.
+	11. Do not overwrite the source file until instructed to after the user has confirmed the final set of changes.
+
 ## Analyse
 - A strictly **non-destructive** operation.
 - You'll be given a set of files to inspect and a phenomenon to investigate.
@@ -53,10 +245,10 @@
 - Never change file names or paths.
 - Only change files in src and include!
 - For each entry in the `symbols.json` object: 
-    1. Rename symbols in the source code text in `src` and `include` to reflect the symbol name changes in `symbols.json`.
-    2. Mark each newly renamed symbol as `enabled` in `symbols.json`.
-    3. Add `declaredIn`, with the project-relative path of the file in which the symbol is declared, to the symbol entry in `symbols.json`.
-    4. And, if different, `definedIn` with the file path of its definition.
+	1. Rename symbols in the source code text in `src` and `include` to reflect the symbol name changes in `symbols.json`.
+	2. Mark each newly renamed symbol as `enabled` in `symbols.json`.
+	3. Add `declaredIn`, with the project-relative path of the file in which the symbol is declared, to the symbol entry in `symbols.json`.
+	4. And, if different, `definedIn` with the file path of its definition.
 - This is generally a short and simple operation, so bookkeeping in `ai-tmp` isn't necessary.
 - If you're unsure what any of this, or `symbols.json`, means or you believe you've found an input error in your instructions, ask the user for clarification/confirmation before making any destructive changes.
 
