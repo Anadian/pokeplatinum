@@ -219,13 +219,10 @@ function GlobalFunctionsPascalCase( param_a, param_b = 0, parametre_style = 'low
 	2. Fix obvious typos and grammar errors but maintain structure and style.
 	3. Check spelling based on "Queen's English" spelling.
 	4. Don't alter spacing unless it's an obvious typo like 2 spaces between words or no space after a period,
-	5. No em-dashes, use commas and (semi)colons instead where apropriate.
-	6. No emojis.
-	7. No censoring.
-	8. As much as possible stick to plain ASCII characters; don't use fancy typogprahic characters (like for quotes or apostrophes) when common ASCII forms exist. Again, ABSOLUTELY NO EM-DASHES!
-	9. In your response message, print a prospective proof read text with all changes and then numerical list the changes. Be prepared to revert some changes when asked.
-	10. Only proofread the instructed text or files. If you are unsure about how to interpret any instructions ask the user for clarification.
-	11. Do not overwrite the source file until instructed to after the user has confirmed the final set of changes.
+	5. Follow the formatting rules secified in the `Text Format` and `**Text** Output` sections.
+	6. In your response message, print a prospective proof read text with all changes and then numerical list the changes. Be prepared to revert some changes when asked.
+	7. Only proofread the instructed text or files. If you are unsure about how to interpret any instructions ask the user for clarification.
+	8. Do not overwrite the source file until instructed to after the user has confirmed the final set of changes.
 
 ## Analyse
 - A strictly **non-destructive** operation.
@@ -260,7 +257,6 @@ function GlobalFunctionsPascalCase( param_a, param_b = 0, parametre_style = 'low
 - The prompt may specify a limited subset of changes prescribed by the `Analyse` report, such as only implementing "high-confidence" changes.
 - This will most likely involve renaming symbols per the instructions specified in the `Symbol Rename` section.
 - Due to the sensitive and destructive nature of this, stating clearly what actions you plan to take, ensuring that git is in a clean state (all changes committed), and awaiting user confirmation before any action is taken is a necessity.
-- Before you take any action: present your understanding of your synthesised ruleset (combining rules from `symbols.md`, `analyse.md` and this file (`transform-prompt.md`)) and await user confirmation that you understand the task at hand before you do anything else.
 
 ## Logging
 - This is a destructive operation but, along with renames, shouldn't actually alter the functionality of any code.

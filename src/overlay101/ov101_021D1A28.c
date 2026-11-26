@@ -3120,7 +3120,7 @@ static int SlotsMinigame_IsChance1_3_5Hit(Overlay101State *overlayState)
     u32 v0 = SlotsMinigame_RandMod100(overlayState);
     u32 v1 = sSlotsMinigame_MissChanceThresholds[overlayState->slotMachineVariant];
 
-    if (v0 < v1) { // < 3|5|7
+    if (v0 < v1) {
         return 1;
     }
 

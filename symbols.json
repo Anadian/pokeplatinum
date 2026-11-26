@@ -5165,7 +5165,7 @@
   },
   "sSlotsMinigame_CombinationChances": {
     "changeType": "rename",
-    "original": "SlotsMinigame_50_70_90_Twice",
+    "original": "SlotsMinigame_prev",
     "current": "sSlotsMinigame_CombinationChances",
     "symbolType": "constant",
     "declaredIn": "include/overlay101/const_ov101_021D9568.h",
@@ -16848,5 +16848,35 @@
     "symbolType": "param",
     "declaredIn": "src/overlay101/ov101_021D1A28.c",
     "enabled": true
+  },
+  "SlotsMinigame_PointingRound_BackupContinueCheck": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_IsChance1_3_5Hit",
+    "current": "SlotsMinigame_PointingRound_BackupContinueCheck",
+    "symbolType": "subroutine"
+  },
+  "SlotsMinigame_PointingRound_InitialContinueCheck": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_IsChance50_70_90Hit",
+    "current": "SlotsMinigame_PointingRound_InitialContinueCheck",
+    "symbolType": "subroutine"
+  },
+  "sSlotsMinigame_PointingRound_BackupContinureChance": {
+    "changeType": "rename",
+    "original": "sSlotsMinigame_MissChanceThresholds",
+    "current": "sSlotsMinigame_PointingRound_BackupContinureChance",
+    "symbolType": "constant"
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.leftPikachuSprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_PikachuRallyContext.leftCurtainSprite",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.leftPikachuSprite",
+    "symbolType": "member"
+  },
+  "SlotsMinigame_Play_PikachuRallyContext.rightPikachuSprite": {
+    "changeType": "rename",
+    "original": "SlotsMinigame_Play_PikachuRallyContext.rightCurtainSprite",
+    "current": "SlotsMinigame_Play_PikachuRallyContext.rightPikachuSprite",
+    "symbolType": "member"
   }
 }
