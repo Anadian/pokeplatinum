@@ -353,7 +353,7 @@ const u32 sSlotsMinigame_SymbolFlagWeights[6][4] = {
     { 0x5, 0xF, 0x1E, 0x32 }
 };
 
-const u32 sSlotsMinigame_MissChanceThresholds[6] = {
+const u32 sSlotsMinigame_PointingRound_BackupContinueChance[6] = {
     0x1,
     0x1,
     0x3,

@@ -140,8 +140,8 @@ static void SlotsMinigame_SelectClefairyVariant(Overlay101State *overlayState);
 static int SlotsMinigame_IsLowBallBonusChanceHit(Overlay101State *overlayState);
 static void SlotsMinigame_SelectSymbolFlags(Overlay101State *overlayState);
 static int SlotsMinigame_IsChance3_5_7Hit(Overlay101State *overlayState);
-static int SlotsMinigame_IsChance1_3_5Hit(Overlay101State *overlayState);
-static int SlotsMinigame_IsChance50_70_90Hit(Overlay101State *overlayState);
+static int SlotsMinigame_PointingRound_BackupContinueCheck(Overlay101State *overlayState);
+static int SlotsMinigame_PointingRound_InitialContinueCheck(Overlay101State *overlayState);
 static void SlotsMinigame_ReduceChanceThreshold(Overlay101State *overlayState);
 static SlotsMinigame_RandUnderflowedByWeight SlotsMinigame_SelectProbabilityOutcome(Overlay101State *overlayState);
 static void Overlay101State_SetNextRandOf6(Overlay101State *overlayState);
@@ -1091,7 +1091,7 @@ static int SlotsMinigame_PlayState_InitPointingRound(Overlay101State *overlaySta
     overlayState->pointingRoundWinCheck = 0;
     overlayState->continueCheckFailed = 0;
 
-    if (SlotsMinigame_IsChance50_70_90Hit(overlayState) == 0) {
+    if (SlotsMinigame_PointingRound_InitialContinueCheck(overlayState) == 0) {
         overlayState->continueCheckFailed = 1;
     }
 
@@ -1222,7 +1222,7 @@ static int SlotsMinigame_PlayState_StartPointingRoundSpin(Overlay101State *overl
     }
 
     if ((overlayState->backupContinueCheck == 0) && (overlayState->pointingRoundWinCheck == 0)) {
-        if (SlotsMinigame_IsChance1_3_5Hit(overlayState) == 1) {
+        if (SlotsMinigame_PointingRound_BackupContinueCheck(overlayState) == 1) {
             overlayState->backupContinueCheck = 1;
             overlayState->backupContinueCheckCount++;
         }
@@ -3115,10 +3115,10 @@ static void SlotsMinigame_SelectSymbolFlags(Overlay101State *overlayState)
     overlayState->symbolFlagBit0Count++;
 }
 
-static int SlotsMinigame_IsChance1_3_5Hit(Overlay101State *overlayState)
+static int SlotsMinigame_PointingRound_BackupContinueCheck(Overlay101State *overlayState)
 {
     u32 v0 = SlotsMinigame_RandMod100(overlayState);
-    u32 v1 = sSlotsMinigame_MissChanceThresholds[overlayState->slotMachineVariant];
+    u32 v1 = sSlotsMinigame_PointingRound_BackupContinueChance[overlayState->slotMachineVariant];
 
     if (v0 < v1) {
         return 1;
@@ -3139,7 +3139,7 @@ static int SlotsMinigame_IsChance3_5_7Hit(Overlay101State *overlayState)
     return 0;
 }
 
-static int SlotsMinigame_IsChance50_70_90Hit(Overlay101State *overlayState)
+static int SlotsMinigame_PointingRound_InitialContinueCheck(Overlay101State *overlayState)
 {
     u32 v0 = overlayState->continueChance;
     u32 v1 = SlotsMinigame_RandMod100(overlayState);

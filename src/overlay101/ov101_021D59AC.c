@@ -92,8 +92,8 @@ typedef struct {
     VecFx32 unusedPosition;
     VecFx32 unusedPosition2;
     Overlay101State *overlayState;
-    SlotsMinigame_Sprite leftCurtainSprite;
-    SlotsMinigame_Sprite rightCurtainSprite;
+    SlotsMinigame_Sprite leftPikachuSprite;
+    SlotsMinigame_Sprite rightPikachuSprite;
 } SlotsMinigame_Play_PikachuRallyContext;
 
 typedef struct {
@@ -1537,12 +1537,12 @@ static void SlotsMinigame_Play_PikachuRally_Exit(OverworldAnimManager *animation
     REC_LOG2(animationManager, context);
     SlotsMinigame_Play_PikachuRallyContext *v0 = context;
 
-    if (v0->leftCurtainSprite.sprite != NULL) {
+    if (v0->leftPikachuSprite.sprite != NULL) {
         SlotsMinigame_SpriteResourceManager_FreeAll(v0->overlayState->spriteResourceManager, 5, 5, 5, 5);
-        SlotsMinigame_DeleteSprite(&v0->leftCurtainSprite);
+        SlotsMinigame_DeleteSprite(&v0->leftPikachuSprite);
 
-        if (v0->rightCurtainSprite.sprite != NULL) {
-            SlotsMinigame_DeleteSprite(&v0->rightCurtainSprite);
+        if (v0->rightPikachuSprite.sprite != NULL) {
+            SlotsMinigame_DeleteSprite(&v0->rightPikachuSprite);
         }
     }
     RET_LOG0();
@@ -1580,9 +1580,9 @@ static void SlotsMinigame_Play_PikachuRally_Tick(OverworldAnimManager *animation
         {
             VecFx32 v1 = { 0, ((FX32_ONE * 192) + (FX32_ONE * 256)), 0 };
 
-            SlotsMinigame_SpriteResourceManager_CreateSprite(v0->overlayState->spriteResourceManager, &v0->leftCurtainSprite, &v1, (NNS_G2D_VRAM_TYPE_2DSUB), 1, 5, 5, 5, 5, 2, 4);
-            SlotsMinigame_SpriteResourceManager_CreateSprite(v0->overlayState->spriteResourceManager, &v0->rightCurtainSprite, &v1, (NNS_G2D_VRAM_TYPE_2DSUB), 1, 5, 5, 5, 5, 2, 4);
-            Sprite_SetFlipMode(v0->rightCurtainSprite.sprite, 1);
+            SlotsMinigame_SpriteResourceManager_CreateSprite(v0->overlayState->spriteResourceManager, &v0->leftPikachuSprite, &v1, (NNS_G2D_VRAM_TYPE_2DSUB), 1, 5, 5, 5, 5, 2, 4);
+            SlotsMinigame_SpriteResourceManager_CreateSprite(v0->overlayState->spriteResourceManager, &v0->rightPikachuSprite, &v1, (NNS_G2D_VRAM_TYPE_2DSUB), 1, 5, 5, 5, 5, 2, 4);
+            Sprite_SetFlipMode(v0->rightPikachuSprite.sprite, 1);
             v0->state++;
         }
     case 1: {
@@ -1609,12 +1609,12 @@ static void SlotsMinigame_Play_PikachuRally_Tick(OverworldAnimManager *animation
         v4.x = (FX32_ONE * -32) + v3.x;
         v4.y = ((FX32_ONE * 192) + (FX32_ONE * 228)) - v3.y;
 
-        Sprite_SetPosition(v0->leftCurtainSprite.sprite, &v4);
+        Sprite_SetPosition(v0->leftPikachuSprite.sprite, &v4);
 
         v4.x = (FX32_ONE * 288) - v3.x;
         v4.y = ((FX32_ONE * 192) + (FX32_ONE * 228)) - v3.y;
 
-        Sprite_SetPosition(v0->rightCurtainSprite.sprite, &v4);
+        Sprite_SetPosition(v0->rightPikachuSprite.sprite, &v4);
 
         if (v2 == 2) {
             v0->state++;
@@ -1630,7 +1630,7 @@ static void SlotsMinigame_Play_PikachuRally_Tick(OverworldAnimManager *animation
         v0->frameCounter = 0;
         v0->state++;
     case 3:
-        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * -32, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * -2, FX32_ONE * -4, v0->leftCurtainSprite.sprite, 0);
+        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * -32, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * -2, FX32_ONE * -4, v0->leftPikachuSprite.sprite, 0);
 
         v0->frameCounter++;
 
@@ -1640,7 +1640,7 @@ static void SlotsMinigame_Play_PikachuRally_Tick(OverworldAnimManager *animation
         }
         break;
     case 4:
-        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * -32, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 2, FX32_ONE * 4, v0->leftCurtainSprite.sprite, 0);
+        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * -32, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 2, FX32_ONE * 4, v0->leftPikachuSprite.sprite, 0);
 
         v0->frameCounter++;
 
@@ -1650,7 +1650,7 @@ static void SlotsMinigame_Play_PikachuRally_Tick(OverworldAnimManager *animation
         }
         break;
     case 5:
-        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * 288, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * -2, FX32_ONE * -4, v0->rightCurtainSprite.sprite, 1);
+        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * 288, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * -2, FX32_ONE * -4, v0->rightPikachuSprite.sprite, 1);
 
         v0->frameCounter++;
 
@@ -1660,7 +1660,7 @@ static void SlotsMinigame_Play_PikachuRally_Tick(OverworldAnimManager *animation
         }
         break;
     case 6:
-        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * 288, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 2, FX32_ONE * 4, v0->rightCurtainSprite.sprite, 1);
+        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * 288, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 2, FX32_ONE * 4, v0->rightPikachuSprite.sprite, 1);
 
         v0->frameCounter++;
 
@@ -1687,8 +1687,8 @@ static void SlotsMinigame_Play_PikachuRally_Tick(OverworldAnimManager *animation
         v0->frameCounter = 0;
         v0->state++;
     case 8:
-        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * -32, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * -2, FX32_ONE * -4, v0->leftCurtainSprite.sprite, 0);
-        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * 288, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 0, FX32_ONE * 0, v0->rightCurtainSprite.sprite, 1);
+        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * -32, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * -2, FX32_ONE * -4, v0->leftPikachuSprite.sprite, 0);
+        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * 288, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 0, FX32_ONE * 0, v0->rightPikachuSprite.sprite, 1);
 
         v0->frameCounter++;
 
@@ -1698,8 +1698,8 @@ static void SlotsMinigame_Play_PikachuRally_Tick(OverworldAnimManager *animation
         }
         break;
     case 9:
-        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * -32, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 2, FX32_ONE * 4, v0->leftCurtainSprite.sprite, 0);
-        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * 288, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 0, FX32_ONE * 0, v0->rightCurtainSprite.sprite, 1);
+        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * -32, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 2, FX32_ONE * 4, v0->leftPikachuSprite.sprite, 0);
+        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * 288, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 0, FX32_ONE * 0, v0->rightPikachuSprite.sprite, 1);
 
         v0->frameCounter++;
 
@@ -1717,14 +1717,14 @@ static void SlotsMinigame_Play_PikachuRally_Tick(OverworldAnimManager *animation
         }
         break;
     case 10:
-        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * -32, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * -8, FX32_ONE * -8, v0->leftCurtainSprite.sprite, 0);
-        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * 288, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 0, FX32_ONE * 0, v0->rightCurtainSprite.sprite, 1);
+        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * -32, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * -8, FX32_ONE * -8, v0->leftPikachuSprite.sprite, 0);
+        SlotsMinigame_Play_PikachuRally_MoveSprite(animationManager, FX32_ONE * 288, (FX32_ONE * 192) + (FX32_ONE * 228), FX32_ONE * 0, FX32_ONE * 0, v0->rightPikachuSprite.sprite, 1);
 
         v0->frameCounter++;
 
         if (v0->frameCounter >= 4) {
-            SlotsMinigame_DeleteSprite(&v0->leftCurtainSprite);
-            SlotsMinigame_DeleteSprite(&v0->rightCurtainSprite);
+            SlotsMinigame_DeleteSprite(&v0->leftPikachuSprite);
+            SlotsMinigame_DeleteSprite(&v0->rightPikachuSprite);
             SlotsMinigame_SpriteResourceManager_FreeAll(v0->overlayState->spriteResourceManager, 5, 5, 5, 5);
         }
 
