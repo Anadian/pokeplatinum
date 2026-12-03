@@ -54,18 +54,12 @@ returns:
 `SlotsMinigame_Play_Update` keeps dispatching while the current handler returns `1`, and returns to the caller when it returns `0` or `2`.
 
 1. **Entry and main loop**
-   - **1.1** `SlotsMinigame_Play_Start` randomizes each reel's starting offset
-     once with `LCRNG_Next() % 21`, initializes the three reel tasks, the play
-     task, the animation manager, and the palette data.
-   - **1.2** `SlotsMinigame_Play_Update` dispatches
-     `sSlotsMinigame_PlayStateFuncs[overlayState->state]`.
+   - **1.1** `SlotsMinigame_Play_Start` randomizes each reel's starting offset once with `LCRNG_Next() % 21`, initializes the three reel tasks, the play task, the animation manager, and the palette data.
+   - **1.2** `SlotsMinigame_Play_Update` dispatches `sSlotsMinigame_PlayStateFuncs[overlayState->state]`.
    - **1.3** State `0` (`InitRound`) resets the normal round and checks coins.
-     - **1.3.1** `coins == 0`: state `60` (no-coins message), then state `63`
-       after dismissal.
-     - **1.3.2** `coins < 3`: state `59` (need-three-coins message), then state
-       `63` after dismissal.
-     - **1.3.3** `coins >= 50000`: state `61` (coin-limit message), then state
-       `1` after dismissal.
+     - **1.3.1** `coins == 0`: state `60` (no-coins message), then state `63` after dismissal.
+     - **1.3.2** `coins < 3`: state `59` (need-three-coins message), then state `63` after dismissal.
+     - **1.3.3** `coins >= 50000`: state `61` (coin-limit message), then state `1` after dismissal.
      - **1.3.4** Otherwise: state `1` (normal wager).
 2. **Normal round**
    - **2.1** State `1` (`WaitForWager`).
@@ -75,80 +69,42 @@ returns:
    - **2.2** State `2` (`ConfirmWager`).
      - **2.2.1** `START`: refund 3 coins, state `63`.
      - **2.2.2** `X` or down: state `3` (start normal spin).
-   - **2.3** State `3` (`StartSpin`) selects the spin's symbol flags from LCRNG
-     and increments `spinCount` and `singleCoinSpinCount`.
-     - **2.3.1** `fullReelTargetSearch` starts at `0`; it becomes `1` when the
-       flags contain Replay, Replay-bonus, Pikachu, or Pikachu-bonus.
+   - **2.3** State `3` (`StartSpin`) selects the spin's symbol flags from LCRNG and increments `spinCount` and `singleCoinSpinCount`.
+     - **2.3.1** `fullReelTargetSearch` starts at `0`; it becomes `1` when the flags contain Replay, Replay-bonus, Pikachu, or Pikachu-bonus.
      - **2.3.2** `luckyStopActive` starts at `0`.
      - **2.3.3** If `symbolSelectionFlags != 0`:
-       - **2.3.3.1** Roll the variant matching-ball threshold. On failure the
-         ball is `SLOTSMINIGAME_BALL_PREMIER`; otherwise the ball is derived
-         from the flags and `ballBonusChanceRollCount` increments.
+       - **2.3.3.1** Roll the variant matching-ball threshold. On failure the ball is `SLOTSMINIGAME_BALL_PREMIER`; otherwise the ball is derived from the flags and `ballBonusChanceRollCount` increments.
        - **2.3.3.2** Set `luckyStopActive = 1` and animation state `1`.
-     - **2.3.4** Start all three reel-stop tasks, clear the input sequence, set
-       all button states to ready, and go to state `4`.
-   - **2.4** State `4` (`WaitForLuckyStop`) waits 8 frames, then goes to state
-     `5`.
+     - **2.3.4** Start all three reel-stop tasks, clear the input sequence, set all button states to ready, and go to state `4`.
+   - **2.4** State `4` (`WaitForLuckyStop`) waits 8 frames, then goes to state `5`.
    - **2.5** State `5` (`LuckyStopInput`) accepts one press per reel:
      - **2.5.1** `Y` stops reel 0, `B` stops reel 1, and `A` stops reel 2.
-     - **2.5.2** Each press appends to `inputSequence`. If the sequence is no
-       longer the fixed `Y, B, A` order, `fullReelTargetSearch` is cleared to
-       `0`. The lucky-stop gate is not cleared here.
+     - **2.5.2** Each press appends to `inputSequence`. If the sequence is no longer the fixed `Y, B, A` order, `fullReelTargetSearch` is cleared to `0`. The lucky-stop gate is not cleared here.
      - **2.5.3** When all three buttons have been pressed, go to state `6`.
-   - **2.6** State `6` (`WaitForReels`) waits until all three reel tasks finish,
-     restores the normal payline palettes, and goes to state `7`.
-   - **2.7** State `7` (`NormalRound`) evaluates all paylines with
-     `GetWinningLines`.
+   - **2.6** State `6` (`WaitForReels`) waits until all three reel tasks finish, restores the normal payline palettes, and goes to state `7`.
+   - **2.7** State `7` (`NormalRound`) evaluates all paylines with `GetWinningLines`.
      - **2.7.1** No win (`winningSymbol == 6`):
-       - **2.7.1.1** If the flags contain a bonus bit, go to state `16`
-         (`NoPaylineWinWithWinFlags`).
-       - **2.7.1.2** Otherwise, if any flag is set, go to state `10`
-         (`NoWinWithSymbolFlags`).
+       - **2.7.1.1** If the flags contain a bonus bit, go to state `16` (`NoPaylineWinWithWinFlags`).
+       - **2.7.1.2** Otherwise, if any flag is set, go to state `10` (`NoWinWithSymbolFlags`).
        - **2.7.1.3** Otherwise go to state `8` (`NoWin`).
-     - **2.7.2** A non-empty bonus flag set goes to state `21`
-       (`SymbolFlagWin`) for Replay-bonus, or state `19` (`ClefairyFlagWin`)
-       for the other bonus flags.
-     - **2.7.3** A Replay win (`winningSymbol == 2`) goes to state `14`
-       (`ClefairyWin`).
+     - **2.7.2** A non-empty bonus flag set goes to state `21` (`SymbolFlagWin`) for Replay-bonus, or state `19` (`ClefairyFlagWin`) for the other bonus flags.
+     - **2.7.3** A Replay win (`winningSymbol == 2`) goes to state `14` (`ClefairyWin`).
      - **2.7.4** Any other win goes to state `12` (`Win`).
-   - **2.8** State `8` (`NoWin`) restores palettes, sets a short timer, and goes
-     to state `9` (`WaitForNoWin`); state `9` returns to state `0` after 8
-     frames.
-   - **2.9** State `10` (`NoWinWithSymbolFlags`) starts the no-win animation and
-     goes to state `11` (`WaitForNoWinAnimation`); state `11` returns to state
-     `0` when the animation finishes.
-   - **2.10** State `12` (`Win`) computes the payout, starts payout collection,
-     and goes to state `13` (`WaitForWinPayout`). State `13` returns to state
-     `0` after the payout and animation finish.
-   - **2.11** State `14` (`ClefairyWin`) is the free normal replay-spin path. It
-     clears the immediate payout, starts the Clefairy animation, and goes to
-     state `15` (`WaitForNormalRoundReplaySpin`).
-     - **2.11.1** State `15` waits for the payout and animation, then goes to
-       state `3` (`StartSpin`) for a free normal spin.
-   - **2.12** State `16` (`NoPaylineWinWithWinFlags`) selects the
-     `pointingRoundSymbolTier` and Clefairy variant, then goes to state `17`
-     (`StartWinFlagsAnimation`) and state `18`
-     (`WaitForWinFlagsAnimation`).
-     - **2.12.1** State `18` goes to state `23` (`EnterClappingRound`) when the
-       win-flags animation finishes.
-   - **2.13** State `19` (`ClefairyFlagWin`) computes the payout, selects the
-     `pointingRoundSymbolTier` and Clefairy variant, and goes to state `20`
-     (`WaitForClefairyFlagWin`).
-     - **2.13.1** State `20` goes to state `23` (`EnterClappingRound`) when the
-       payout and animation finish.
-   - **2.14** State `21` (`SymbolFlagWin`) selects the
-     `pointingRoundSymbolTier` and Clefairy variant and goes to state `22`
-     (`WaitForSymbolFlagWin`).
-     - **2.14.1** State `22` goes to state `24` (`StartFreeClappingRound`) when
-       the payout and animation finish.
+   - **2.8** State `8` (`NoWin`) restores palettes, sets a short timer, and goes to state `9` (`WaitForNoWin`); state `9` returns to state `0` after 8 frames.
+   - **2.9** State `10` (`NoWinWithSymbolFlags`) starts the no-win animation and goes to state `11` (`WaitForNoWinAnimation`); state `11` returns to state `0` when the animation finishes.
+   - **2.10** State `12` (`Win`) computes the payout, starts payout collection, and goes to state `13` (`WaitForWinPayout`). State `13` returns to state `0` after the payout and animation finish.
+   - **2.11** State `14` (`ClefairyWin`) is the free normal replay-spin path. It clears the immediate payout, starts the Clefairy animation, and goes to state `15` (`WaitForNormalRoundReplaySpin`).
+     - **2.11.1** State `15` waits for the payout and animation, then goes to state `3` (`StartSpin`) for a free normal spin.
+   - **2.12** State `16` (`NoPaylineWinWithWinFlags`) selects the `pointingRoundSymbolTier` and Clefairy variant, then goes to state `17` (`StartWinFlagsAnimation`) and state `18` (`WaitForWinFlagsAnimation`).
+     - **2.12.1** State `18` goes to state `23` (`EnterClappingRound`) when the win-flags animation finishes.
+   - **2.13** State `19` (`ClefairyFlagWin`) computes the payout, selects the `pointingRoundSymbolTier` and Clefairy variant, and goes to state `20` (`WaitForClefairyFlagWin`).
+     - **2.13.1** State `20` goes to state `23` (`EnterClappingRound`) when the payout and animation finish.
+   - **2.14** State `21` (`SymbolFlagWin`) selects the `pointingRoundSymbolTier` and Clefairy variant and goes to state `22` (`WaitForSymbolFlagWin`).
+     - **2.14.1** State `22` goes to state `24` (`StartFreeClappingRound`) when the payout and animation finish.
 3. **Clapping round**
-   - **3.1** State `23` (`EnterClappingRound`) asserts a valid winning symbol
-     and goes to state `25` (`InitClappingRound`).
-   - **3.2** State `24` (`StartFreeClappingRound`) asserts a valid winning
-     symbol and goes to state `28` (`StartClappingRoundSpin`), skipping the
-     wager.
-   - **3.3** State `25` (`InitClappingRound`) resets the clapping round, starts
-     the clapping animation, and checks coins.
+   - **3.1** State `23` (`EnterClappingRound`) asserts a valid winning symbol and goes to state `25` (`InitClappingRound`).
+   - **3.2** State `24` (`StartFreeClappingRound`) asserts a valid winning symbol and goes to state `28` (`StartClappingRoundSpin`), skipping the wager.
+   - **3.3** State `25` (`InitClappingRound`) resets the clapping round, starts the clapping animation, and checks coins.
      - **3.3.1** `coins == 0`: state `60`, then state `63`.
      - **3.3.2** `coins < 3`: state `59`, then state `63`.
      - **3.3.3** `coins >= 50000`: state `61`, then state `26`.
@@ -160,64 +116,33 @@ returns:
    - **3.5** State `27` (`ConfirmClappingRoundWager`).
      - **3.5.1** `START`: refund 3 coins, state `63`.
      - **3.5.2** `X` or down: state `28` (`StartClappingRoundSpin`).
-   - **3.6** State `28` (`StartClappingRoundSpin`) selects the clapping symbol
-     flags with `SelectSymbolFlags`, increments `spinCount` and
-     `clappingRoundSpinCount`, and starts the clapping spin.
-     - **3.6.1** `fullReelTargetSearch` becomes `1` for Replay, Replay-bonus,
-       Pikachu, or Pikachu-bonus flags; otherwise it is `0`.
+   - **3.6** State `28` (`StartClappingRoundSpin`) selects the clapping symbol flags with `SelectSymbolFlags`, increments `spinCount` and `clappingRoundSpinCount`, and starts the clapping spin.
+     - **3.6.1** `fullReelTargetSearch` becomes `1` for Replay, Replay-bonus, Pikachu, or Pikachu-bonus flags; otherwise it is `0`.
      - **3.6.2** `luckyStopActive` becomes `1` whenever any flag was selected.
-     - **3.6.3** Start all reel-stop tasks, clear the input sequence, set the
-       clapping animation, and go to state `29`.
-   - **3.7** State `29` (`WaitForClappingRoundLuckyStop`) waits 8 frames, then
-     goes to state `30` (`ClappingRoundLuckyStopInput`).
-   - **3.8** State `30` (`ClappingRoundLuckyStopInput`) accepts one press per
-     reel in the fixed `Y, B, A` order.
-     - **3.8.1** Wrong order clears `fullReelTargetSearch` but leaves
-       `luckyStopActive` set.
-     - **3.8.2** When all three buttons have been pressed, go to state `31`
-       (`WaitForClappingRoundReels`).
-   - **3.9** State `31` (`WaitForClappingRoundReels`) waits for the reels,
-     restores normal palettes, and goes to state `32`
-     (`BonusClappingRound`).
+     - **3.6.3** Start all reel-stop tasks, clear the input sequence, set the clapping animation, and go to state `29`.
+   - **3.7** State `29` (`WaitForClappingRoundLuckyStop`) waits 8 frames, then goes to state `30` (`ClappingRoundLuckyStopInput`).
+   - **3.8** State `30` (`ClappingRoundLuckyStopInput`) accepts one press per reel in the fixed `Y, B, A` order.
+     - **3.8.1** Wrong order clears `fullReelTargetSearch` but leaves `luckyStopActive` set.
+     - **3.8.2** When all three buttons have been pressed, go to state `31` (`WaitForClappingRoundReels`).
+   - **3.9** State `31` (`WaitForClappingRoundReels`) waits for the reels, restores normal palettes, and goes to state `32` (`BonusClappingRound`).
    - **3.10** State `32` (`BonusClappingRound`) evaluates all paylines.
-     - **3.10.1** No win (`winningSymbol == 6`): state `33`
-       (`ClappingRoundNoWin`).
-     - **3.10.2** Galactic-bonus or Red7-bonus flags: state `39`
-       (`ClappingRoundBigWin`).
-     - **3.10.3** Replay win (`winningSymbol == 2`): state `37`
-       (`ClappingRoundClefairyWin`).
+     - **3.10.1** No win (`winningSymbol == 6`): state `33` (`ClappingRoundNoWin`).
+     - **3.10.2** Galactic-bonus or Red7-bonus flags: state `39` (`ClappingRoundBigWin`).
+     - **3.10.3** Replay win (`winningSymbol == 2`): state `37` (`ClappingRoundClefairyWin`).
      - **3.10.4** Any other win: state `35` (`ClappingRoundWin`).
-   - **3.11** State `33` (`ClappingRoundNoWin`) starts the failure animation and
-     goes to state `34` (`WaitForClappingRoundNoWin`); state `34` returns to
-     state `25` (`InitClappingRound`) for another paid clapping spin.
-   - **3.12** State `35` (`ClappingRoundWin`) computes the payout and goes to
-     state `36` (`WaitForClappingRoundWinPayout`); state `36` returns to state
-     `25` for another paid clapping spin.
-   - **3.13** State `37` (`ClappingRoundClefairyWin`) clears the immediate
-     payout and goes to state `38` (`WaitForClappingRoundReplaySpin`); state
-     `38` returns to state `28` (`StartClappingRoundSpin`) for a free clapping
-     replay spin.
-   - **3.14** State `39` (`ClappingRoundBigWin`) computes the payout, starts the
-     big-win presentation, and goes to state `40`
-     (`WaitForClappingRoundBigWinPayout`); state `40` goes to state `41`
-     (`StartPointingRound`).
+   - **3.11** State `33` (`ClappingRoundNoWin`) starts the failure animation and goes to state `34` (`WaitForClappingRoundNoWin`); state `34` returns to state `25` (`InitClappingRound`) for another paid clapping spin.
+   - **3.12** State `35` (`ClappingRoundWin`) computes the payout and goes to state `36` (`WaitForClappingRoundWinPayout`); state `36` returns to state `25` for another paid clapping spin.
+   - **3.13** State `37` (`ClappingRoundClefairyWin`) clears the immediate payout and goes to state `38` (`WaitForClappingRoundReplaySpin`); state `38` returns to state `28` (`StartClappingRoundSpin`) for a free clapping replay spin.
+   - **3.14** State `39` (`ClappingRoundBigWin`) computes the payout, starts the big-win presentation, and goes to state `40` (`WaitForClappingRoundBigWinPayout`); state `40` goes to state `41` (`StartPointingRound`).
 4. **Pointing round**
-   - **4.1** State `41` (`StartPointingRound`) initializes the pointing-round
-     displays, resets `pointingRoundStreak` and `pointingRoundPayout`, sets
-     `isPointingRoundSpin = 1`, and goes to state `42`
-     (`InitPointingRound`).
+   - **4.1** State `41` (`StartPointingRound`) initializes the pointing-round displays, resets `pointingRoundStreak` and `pointingRoundPayout`, sets `isPointingRoundSpin = 1`, and goes to state `42` (`InitPointingRound`).
    - **4.2** State `42` (`InitPointingRound`) starts a new round.
-     - **4.2.1** Increment `pointingRoundSpinCount` and `pointingRoundStreak`
-       (clamped to 999).
+     - **4.2.1** Increment `pointingRoundSpinCount` and `pointingRoundStreak` (clamped to 999).
      - **4.2.2** Set `remainingPointingRoundSpins = 16`.
-     - **4.2.3** Reset `backupContinueCheck`, `pointingRoundWinCheck`, and
-       `continueCheckFailed`.
-     - **4.2.4** Roll `IsChance50_70_90Hit`. On failure set
-       `continueCheckFailed = 1`.
+     - **4.2.3** Reset `backupContinueCheck`, `pointingRoundWinCheck`, and `continueCheckFailed`.
+     - **4.2.4** Roll `IsChance50_70_90Hit`. On failure set `continueCheckFailed = 1`.
      - **4.2.5** Go to state `43` (`InitPointingRoundSpin`).
-   - **4.3** State `43` (`InitPointingRoundSpin`) decrements
-     `remainingPointingRoundSpins`, asserts it is at least 1, resets the reels
-     and palettes, and checks coins.
+   - **4.3** State `43` (`InitPointingRoundSpin`) decrements `remainingPointingRoundSpins`, asserts it is at least 1, resets the reels and palettes, and checks coins.
      - **4.3.1** `coins == 0` or `coins < 1`: state `60`, then state `63`.
      - **4.3.2** `coins >= 50000`: state `61`, then state `44`.
      - **4.3.3** Otherwise: state `44` (`WaitForPointingRoundWager`).
