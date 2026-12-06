@@ -336,11 +336,11 @@ const SlotsMinigame_ClefairyVariantWeight sSlotsMinigame_ClefairyVariantWeights[
 };
 
 const u32 sSlotsMinigame_BallBonusChances[6] = {
-    0x19, // 25
     0x19,
-    0x1E, // 30
+    0x19,
     0x1E,
-    0x23, // 35
+    0x1E,
+    0x23,
     0x23
 };
 

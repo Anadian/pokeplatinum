@@ -16,7 +16,6 @@
 
 #include "bg_window.h"
 #include "char_transfer.h"
-#include "cno_debug.h"
 #include "enums.h"
 #include "font.h"
 #include "game_records.h"
@@ -75,7 +74,6 @@ static void SlotsMinigame_FreeWindow(Overlay101State *param0);
 
 int SlotsMinigame_Init(ApplicationManager *appMan, int *param1)
 {
-    REC_LOG2(appMan, param1);
     SlotsMinigame_ApplicationData *v0;
     Overlay101State *v1;
     SlotsMinigameDTO *v2;
@@ -108,7 +106,6 @@ int SlotsMinigame_Init(ApplicationManager *appMan, int *param1)
     SlotsMinigame_StartSoundTask(v1);
     StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 8, 1, HEAP_ID_79);
 
-    RET_LOG1(1);
     return 1;
 }
 
@@ -149,7 +146,6 @@ int SlotsMinigame_Main(ApplicationManager *appMan, int *param1)
 
 int SlotsMinigame_Exit(ApplicationManager *appMan, int *param1)
 {
-    REC_LOG2(appMan, param1);
     SlotsMinigame_ApplicationData *v0 = ApplicationManager_Data(appMan);
     Overlay101State *v1 = v0->overlayState;
 
@@ -170,7 +166,6 @@ int SlotsMinigame_Exit(ApplicationManager *appMan, int *param1)
     ApplicationManager_FreeData(appMan);
     Heap_Destroy(HEAP_ID_79);
 
-    RET_LOG1(1);
     return 1;
 }
 
