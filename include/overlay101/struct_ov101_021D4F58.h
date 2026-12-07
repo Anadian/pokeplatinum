@@ -4,7 +4,7 @@
 #include "overlay101/struct_ov101_021D13C8_decl.h"
 
 typedef struct {
-    Overlay101State *overlayState;
+    SlotsMinigame_OverlayState *overlayState;
     u16 reelWindowNormalPalette[16];
     u16 reelWindowHighlightedPalette[16];
     u16 pointingRoundMissPalette[16];

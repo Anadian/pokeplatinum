@@ -54,9 +54,9 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     int reelOffsets[3];
     SlotsMinigame_ReelTask reelTasks[3];
     SlotsMinigame_Play_TaskArgs playTaskArgs;
-    Overlay101_AnimationManager animationManager;
+    SlotsMinigame_AnimationManager animationManager;
     SlotsMinigame_RawPaletteData rawPaletteData;
-    UnkStruct_ov101_021D148C messageBox;
+    SlotsMinigame_MessageBox messageBox;
     SlotsMinigame_SoundSequenceController soundSequenceController;
     NARC *narc;
     BgConfig *bgConfig;
@@ -94,6 +94,6 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 backupContinueCheckCount;
     u32 pointingRoundWinCheckCount;
     int msgBoxFrame;
-} Overlay101State;
+} SlotsMinigame_OverlayState;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D13C8_H

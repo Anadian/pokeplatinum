@@ -9,11 +9,11 @@
 int SlotsMinigame_Init(ApplicationManager *appMan, int *param1);
 int SlotsMinigame_Main(ApplicationManager *appMan, int *param1);
 int SlotsMinigame_Exit(ApplicationManager *appMan, int *param1);
-void SlotsMinigame_LoadWindow(Overlay101State *param0);
-void SlotsMinigame_DrawMessageBox(Overlay101State *param0, u32 param1);
-void SlotsMinigame_FreeMessageBox(Overlay101State *param0);
-void SlotsMinigame_SoundSequence_StartChange(Overlay101State *overlayState, SlotsMinigame_SoundSequenceID sequenceID);
+void SlotsMinigame_LoadWindow(SlotsMinigame_OverlayState *param0);
+void SlotsMinigame_DrawMessageBox(SlotsMinigame_OverlayState *param0, u32 param1);
+void SlotsMinigame_FreeMessageBox(SlotsMinigame_OverlayState *param0);
+void SlotsMinigame_SoundSequence_StartChange(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_SoundSequenceID sequenceID);
 void *SlotsMinigame_AllocateMemory(u32 param0);
-void *SlotsMinigame_CopyArchive(Overlay101State *param0, u32 param1, int param2);
+void *SlotsMinigame_CopyArchive(SlotsMinigame_OverlayState *param0, u32 param1, int param2);
 
 #endif // POKEPLATINUM_OV101_021D0D80_H

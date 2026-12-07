@@ -10,7 +10,7 @@ typedef struct {
     u32 state;
     u32 payoutCollected;
     int payoutFrameCounter;
-    Overlay101State *overlayState;
+    SlotsMinigame_OverlayState *overlayState;
     SysTask *task;
     OverworldAnimManager *overworldAnimationManager1;
     OverworldAnimManager *overworldAnimationManager2;

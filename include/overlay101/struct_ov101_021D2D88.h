@@ -15,7 +15,7 @@ typedef struct {
     int targetOffset;
     int remainingSteps;
     SysTask *task;
-    Overlay101State *overlayState;
+    SlotsMinigame_OverlayState *overlayState;
 } SlotsMinigame_ReelTask;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D2D88_H

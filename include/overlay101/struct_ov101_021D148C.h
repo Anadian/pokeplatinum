@@ -10,6 +10,6 @@ typedef struct {
     StringTemplate *unk_04;
     Window unk_08[1];
     void *unk_18;
-} UnkStruct_ov101_021D148C;
+} SlotsMinigame_MessageBox;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D148C_H

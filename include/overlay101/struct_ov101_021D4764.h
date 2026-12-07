@@ -16,7 +16,7 @@ typedef struct {
     int inputIndex;
     SlotsMinigame_Ball ball;
     SlotsMinigame_ClefairyVariant clefairyVariant;
-    Overlay101State *overlayState;
+    SlotsMinigame_OverlayState *overlayState;
     SysTask *task;
     OverworldAnimManager *ballBonusChanceManager;
     OverworldAnimManager *pokeBallEffectManager;
@@ -26,6 +26,6 @@ typedef struct {
     OverworldAnimManager *rightIndicatorManager;
     OverworldAnimManager *remainingSpinsCounter;
     OverworldAnimManager *pointingRoundPayoutCounter;
-} Overlay101_AnimationManager;
+} SlotsMinigame_AnimationManager;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D4764_H
