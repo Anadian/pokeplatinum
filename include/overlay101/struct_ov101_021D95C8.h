@@ -8,6 +8,6 @@ typedef struct {
     SlotsMinigame_WeightPair rupeeWeights;
     SlotsMinigame_WeightPair pikachuWeights;
     SlotsMinigame_WeightPair replayWeights;
-} SlotsMinigame_SymbolFlagWeights;
+} SlotsMinigame_SymbolFlagChance;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D95C8_H

@@ -5,6 +5,6 @@
 
 #include "enums.h"
 
-extern const SlotsMinigame_ProbEnum_ProbVec3D sSlotsMinigame_ProbabilityOutcomeTable[6][SLOTSMINIGAME_PROBABILITY_COUNT];
+extern const SlotsMinigame_PointingRoundContinueAnimationChance sSlotsMinigame_PointingRound_ContinueAnimationChance[6][SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_COUNT];
 
 #endif // POKEPLATINUM_CONST_OV101_021D9AE4_H

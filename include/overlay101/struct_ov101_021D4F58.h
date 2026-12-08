@@ -7,8 +7,8 @@ typedef struct {
     SlotsMinigame_OverlayState *overlayState;
     u16 reelWindowNormalPalette[16];
     u16 reelWindowHighlightedPalette[16];
-    u16 pointingRoundMissPalette[16];
-    u16 pointingRoundWinPalette[16];
+    u16 backupContinueFlashPalette[16];
+    u16 continuePenaltyFlashPalette[16];
     u16 reelWindowBlendedPalette[16];
     u16 paylineNormalPalettes[5][16];
     u16 paylineHighlightedPalettes[5][16];

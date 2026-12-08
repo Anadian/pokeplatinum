@@ -428,11 +428,11 @@ void SlotsMinigame_LoadWindow(SlotsMinigame_OverlayState *param0)
     LoadMessageBoxGraphics(param0->bgConfig, BG_LAYER_MAIN_0, 1 + (18 + 12), 14, param0->msgBoxFrame, HEAP_ID_79);
     Font_LoadScreenIndicatorsPalette(PAL_LOAD_MAIN_BG, PLTT_OFFSET(15), HEAP_ID_79);
 
-    v1->unk_00 = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_UNK_0544, HEAP_ID_79);
-    v1->unk_04 = StringTemplate_Default(HEAP_ID_79);
+    v1->messageLoader = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_UNK_0544, HEAP_ID_79);
+    v1->stringTemplate = StringTemplate_Default(HEAP_ID_79);
 
     for (v0 = 0; v0 < 1; v0++) {
-        Window_AddFromTemplate(param0->bgConfig, &v1->unk_08[v0], &Unk_ov101_021D8588[v0]);
+        Window_AddFromTemplate(param0->bgConfig, &v1->windowBuffer[v0], &Unk_ov101_021D8588[v0]);
     }
 
     v1->unk_18 = String_Init(256, HEAP_ID_79);
@@ -444,12 +444,12 @@ void SlotsMinigame_FreeWindow(SlotsMinigame_OverlayState *param0)
     SlotsMinigame_MessageBox *v1 = &param0->messageBox;
 
     for (v0 = 0; v0 < 1; v0++) {
-        Window_ClearAndCopyToVRAM(&v1->unk_08[v0]);
-        Window_Remove(&v1->unk_08[v0]);
+        Window_ClearAndCopyToVRAM(&v1->windowBuffer[v0]);
+        Window_Remove(&v1->windowBuffer[v0]);
     }
 
-    MessageLoader_Free(v1->unk_00);
-    StringTemplate_Free(v1->unk_04);
+    MessageLoader_Free(v1->messageLoader);
+    StringTemplate_Free(v1->stringTemplate);
     String_Free(v1->unk_18);
 }
 
@@ -457,20 +457,20 @@ void SlotsMinigame_DrawMessageBox(SlotsMinigame_OverlayState *param0, u32 param1
 {
     SlotsMinigame_MessageBox *v0 = &param0->messageBox;
 
-    Window_DrawMessageBoxWithScrollCursor(&v0->unk_08[0], 1, 1 + (18 + 12), 14);
-    Window_FillTilemap(&v0->unk_08[0], 15);
-    MessageLoader_GetString(v0->unk_00, param1, v0->unk_18);
-    Text_AddPrinterWithParams(&v0->unk_08[0], FONT_MESSAGE, v0->unk_18, 0, 0, TEXT_SPEED_NO_TRANSFER, NULL);
-    Window_ScheduleCopyToVRAM(&v0->unk_08[0]);
+    Window_DrawMessageBoxWithScrollCursor(&v0->windowBuffer[0], 1, 1 + (18 + 12), 14);
+    Window_FillTilemap(&v0->windowBuffer[0], 15);
+    MessageLoader_GetString(v0->messageLoader, param1, v0->unk_18);
+    Text_AddPrinterWithParams(&v0->windowBuffer[0], FONT_MESSAGE, v0->unk_18, 0, 0, TEXT_SPEED_NO_TRANSFER, NULL);
+    Window_ScheduleCopyToVRAM(&v0->windowBuffer[0]);
 }
 
 void SlotsMinigame_FreeMessageBox(SlotsMinigame_OverlayState *param0)
 {
     SlotsMinigame_MessageBox *v0 = &param0->messageBox;
 
-    Window_EraseMessageBox(&v0->unk_08[0], 1);
-    Window_FillTilemap(&v0->unk_08[0], 0);
-    Window_ScheduleCopyToVRAM(&v0->unk_08[0]);
+    Window_EraseMessageBox(&v0->windowBuffer[0], 1);
+    Window_FillTilemap(&v0->windowBuffer[0], 0);
+    Window_ScheduleCopyToVRAM(&v0->windowBuffer[0]);
 }
 
 static void SlotsMinigame_InitCharacter(void)

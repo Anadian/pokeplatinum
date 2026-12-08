@@ -5,6 +5,6 @@
 
 #include "enums.h"
 
-extern const SlotsMinigame_ClefairyVariantWeight sSlotsMinigame_ClefairyVariantWeights[6][SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_03][SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT];
+extern const SlotsMinigame_PointingRoundClefairyVariantChance sSlotsMinigame_PointingRound_ClefairyVariantChance[6][SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_03][SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT];
 
 #endif // POKEPLATINUM_CONST_OV101_021D9784_H

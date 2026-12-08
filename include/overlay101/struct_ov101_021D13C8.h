@@ -23,12 +23,12 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 pointingRoundSpinCount;
     u32 remainingPointingRoundSpins;
     u32 pointingRoundPayout;
-    u32 continueChance; // 50, 70, or 90 continuation chance
+    u32 continueChance; // Active continue chance for the pointing-round streak; seeded from sSlotsMinigame_PointingRound_InitialContinueChance and reduced by RollContinuePenaltyMagnitudeCheck.
     u32 pointingRoundStreak;
     u32 bestPointingRoundStreak;
-    u32 backupContinueCheck;
-    u32 pointingRoundWinCheck; // 0 = none, 1 = win roll hit / pending, 2 = payline hit, 3 = payline miss; if (2) continueChance -= 10
-    u32 continueCheckFailed;
+    u32 backupContinueState; // 0 = none, 1 = armed by RollBackupContinueCheck; bypasses a failed continue check.
+    u32 pointingRoundContinuePenaltyState; // 0 = none, 1 = armed by RollContinuePenaltyCheck, 2 = armed and applied this spin (forces -10), 3 = armed and expired (no reduction).
+    u32 continueChanceCheckState; // Result of RollInitialContinueCheck: 0 = passed, 1 = failed.
     u32 luckyStopActive;
     u32 desiredSequence; // desiredSequence
     u32 reserved_38;
@@ -37,7 +37,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     SlotsMinigame_ReelSymbol winningSymbol;
     u32 winningPaylineMask;
     SlotsMinigame_PointingRoundSymbolTier pointingRoundSymbolTier; // [0,3]
-    SlotsMinigame_Symbol winningSymbolIndex; // [0,6]
+    SlotsMinigame_Symbol targetSymbolIndex; // [0,6]
     u32 inputSequence[3];
     int coins;
     int currentPayout;
@@ -91,8 +91,8 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 symbolFlagBit7Count;
     u32 symbolFlagBit8Count;
     u32 symbolFlagBit9Count;
-    u32 backupContinueCheckCount;
-    u32 pointingRoundWinCheckCount;
+    u32 backupContinueStateCount;
+    u32 pointingRoundContinuePenaltyStateCount;
     int msgBoxFrame;
 } SlotsMinigame_OverlayState;
 

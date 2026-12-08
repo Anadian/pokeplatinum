@@ -6,6 +6,6 @@
 typedef struct {
     u32 weight;
     SlotsMinigame_ClefairyVariant clefairyVariant;
-} SlotsMinigame_ClefairyVariantWeight;
+} SlotsMinigame_PointingRoundClefairyVariantChance;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D9784_H

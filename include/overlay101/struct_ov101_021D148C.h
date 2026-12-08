@@ -6,9 +6,9 @@
 #include "string_template.h"
 
 typedef struct {
-    MessageLoader *unk_00;
-    StringTemplate *unk_04;
-    Window unk_08[1];
+    MessageLoader *messageLoader;
+    StringTemplate *stringTemplate;
+    Window windowBuffer[1];
     void *unk_18;
 } SlotsMinigame_MessageBox;
 
