@@ -44,7 +44,7 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     int unused_68;
     fx32 stateTimer;
     int fullReelTargetSearch;
-    u32 symbolSelectionFlags;
+    u32 paylineFlags;
     u32 reserved_78;
     SlotsMinigame_ButtonState buttonStates[3];
     int slotMachineVariant;
