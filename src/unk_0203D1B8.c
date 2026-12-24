@@ -16,10 +16,10 @@
 #include "struct_defs/gts_player_data.h"
 #include "struct_defs/hall_of_fame_display_data.h"
 #include "struct_defs/image_clips.h"
+#include "struct_defs/slots_minigame_dto.h"
 #include "struct_defs/struct_0203DA00.h"
 #include "struct_defs/struct_0203DDFC.h"
 #include "struct_defs/struct_0203DE34.h"
-#include "struct_defs/struct_0203E348.h"
 #include "struct_defs/struct_0203E6C0.h"
 #include "struct_defs/struct_0206BC70.h"
 
@@ -44,6 +44,7 @@
 #include "applications/pokemon_summary_screen/main.h"
 #include "applications/scratch_off_cards/main.h"
 #include "applications/signature.h"
+#include "applications/slots_minigame/app.h"
 #include "applications/town_map/main.h"
 #include "applications/trade_room/application.h"
 #include "applications/trade_room/defs.h"
@@ -67,7 +68,6 @@
 #include "overlay058/ov58_021D0D80.h"
 #include "overlay059/ov59_021D0D80.h"
 #include "overlay064/ov64_0222DCE0.h"
-#include "overlay101/slots_minigame_app.h"
 #include "savedata/save_table.h"
 #include "wifi_battle_tower/application.h"
 

@@ -1,9 +1,9 @@
-#ifndef POKEPLATINUM_STRUCT_0203E348_H
-#define POKEPLATINUM_STRUCT_0203E348_H
+#ifndef POKEPLATINUM_SLOTS_MINIGAME_DTO_H
+#define POKEPLATINUM_SLOTS_MINIGAME_DTO_H
 
 #include "game_records.h"
 
-typedef struct {
+typedef struct SlotsMinigameDTO {
     int *coinsPointer;
     int slotMachineVariant;
     GameRecords *records;
@@ -11,4 +11,4 @@ typedef struct {
     int msgBoxFrame;
 } SlotsMinigameDTO;
 
-#endif // POKEPLATINUM_STRUCT_0203E348_H
+#endif // POKEPLATINUM_SLOTS_MINIGAME_DTO_H

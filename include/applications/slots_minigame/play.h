@@ -1,8 +1,8 @@
 #ifndef POKEPLATINUM_SLOTS_MINIGAME_PLAY_H
 #define POKEPLATINUM_SLOTS_MINIGAME_PLAY_H
 
-#include "overlay101/slots_minigame_enums.h"
-#include "overlay101/slots_minigame_overlay_state.h"
+#include "applications/slots_minigame/enums.h"
+#include "applications/slots_minigame/overlay_state.h"
 
 void SlotsMinigame_Play_Start(SlotsMinigame_OverlayState *overlayState);
 void SlotsMinigame_Play_End(SlotsMinigame_OverlayState *overlayState);

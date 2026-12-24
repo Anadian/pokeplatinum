@@ -1,14 +1,14 @@
-#include "overlay101/slots_minigame_play.h"
+#include "applications/slots_minigame/play.h"
 
 #include <nitro.h>
 #include <string.h>
 
 #include "constants/species.h"
 
-#include "overlay101/slots_minigame_app.h"
-#include "overlay101/slots_minigame_overlay_state.h"
-#include "overlay101/slots_minigame_play_animations.h"
-#include "overlay101/slots_minigame_tables.h"
+#include "applications/slots_minigame/app.h"
+#include "applications/slots_minigame/overlay_state.h"
+#include "applications/slots_minigame/play_animations.h"
+#include "applications/slots_minigame/tables.h"
 
 #include "bg_window.h"
 #include "heap.h"

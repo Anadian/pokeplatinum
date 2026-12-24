@@ -1,17 +1,17 @@
-#include "overlay101/slots_minigame_app.h"
+#include "applications/slots_minigame/app.h"
 
 #include <nitro.h>
 #include <string.h>
 
 #include "generated/game_records.h"
 
-#include "struct_defs/struct_0203E348.h"
+#include "struct_defs/slots_minigame_dto.h"
 
-#include "overlay101/slots_minigame_enums.h"
-#include "overlay101/slots_minigame_overlay_state.h"
-#include "overlay101/slots_minigame_play.h"
-#include "overlay101/slots_minigame_play_animations.h"
-#include "overlay101/slots_minigame_sprite_resource_manager.h"
+#include "applications/slots_minigame/enums.h"
+#include "applications/slots_minigame/overlay_state.h"
+#include "applications/slots_minigame/play.h"
+#include "applications/slots_minigame/play_animations.h"
+#include "applications/slots_minigame/sprite_resource_manager.h"
 
 #include "bg_window.h"
 #include "char_transfer.h"

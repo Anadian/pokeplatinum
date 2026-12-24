@@ -1,8 +1,8 @@
 #ifndef POKEPLATINUM_SLOTS_MINIGAME_APP_H
 #define POKEPLATINUM_SLOTS_MINIGAME_APP_H
 
-#include "overlay101/slots_minigame_enums.h"
-#include "overlay101/slots_minigame_overlay_state.h"
+#include "applications/slots_minigame/enums.h"
+#include "applications/slots_minigame/overlay_state.h"
 
 #include "overlay_manager.h"
 

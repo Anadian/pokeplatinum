@@ -1,7 +1,7 @@
 #ifndef POKEPLATINUM_SLOTS_MINIGAME_TABLES_H
 #define POKEPLATINUM_SLOTS_MINIGAME_TABLES_H
 
-#include "overlay101/slots_minigame_enums.h"
+#include "applications/slots_minigame/enums.h"
 
 typedef struct SlotsMinigame_WeightPair {
     u16 highBitWeight;

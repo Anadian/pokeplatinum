@@ -1,4 +1,4 @@
-#include "overlay101/slots_minigame_tables.h"
+#include "applications/slots_minigame/tables.h"
 
 #include <nitro.h>
 #include <string.h>

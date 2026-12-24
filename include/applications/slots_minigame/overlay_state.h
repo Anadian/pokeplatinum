@@ -3,8 +3,8 @@
 
 #include <nnsys.h>
 
-#include "overlay101/slots_minigame_enums.h"
-#include "overlay101/slots_minigame_sprite_resource_manager.h"
+#include "applications/slots_minigame/enums.h"
+#include "applications/slots_minigame/sprite_resource_manager.h"
 
 #include "bg_window.h"
 #include "message.h"

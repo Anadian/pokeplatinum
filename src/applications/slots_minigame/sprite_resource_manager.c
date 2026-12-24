@@ -1,4 +1,4 @@
-#include "overlay101/slots_minigame_sprite_resource_manager.h"
+#include "applications/slots_minigame/sprite_resource_manager.h"
 
 #include <nitro.h>
 #include <string.h>
