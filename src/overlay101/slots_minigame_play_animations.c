@@ -17,19 +17,19 @@
 #include "sys_task.h"
 #include "sys_task_manager.h"
 
-typedef struct {
+typedef struct SlotsMinigame_SpriteResourceIndices {
     u32 tileIndex;
     u32 paletteIndex;
     u32 cellIndex;
     u32 animationIndex;
 } SlotsMinigame_SpriteResourceIndices;
 
-typedef struct {
-    SlotsMinigame_BallBonusChanceState state;
+typedef struct SlotsMinigame_BallBonusChanceContext {
+    enum SlotsMinigame_BallBonusChanceState state;
     u32 step;
-    u32 done;
+    BOOL done;
     vu32 vblankStage;
-    SlotsMinigame_Ball ball;
+    enum SlotsMinigame_Ball ball;
     VecFx32 startPosition;
     VecFx32 endPosition;
     u32 rotationAngle;
@@ -39,32 +39,32 @@ typedef struct {
     SlotsMinigame_Sprite sprite;
 } SlotsMinigame_BallBonusChanceContext;
 
-typedef struct {
+typedef struct SlotsMinigame_ReelSymbolContext {
     SlotsMinigame_OverlayState *overlayState;
     fx32 yOffset;
-    SlotsMinigame_ReelIndex reelIndex;
+    enum SlotsMinigame_ReelIndex reelIndex;
 } SlotsMinigame_ReelSymbolContext;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_ReelSymbol {
     SlotsMinigame_ReelSymbolContext reelSymbol;
     SlotsMinigame_Sprite sprite;
 } SlotsMinigame_Play_ReelSymbol;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_CoinCounterDigit {
     SlotsMinigame_OverlayState *overlayState;
     u32 digitDivisor;
     u32 digitModulus;
     SlotsMinigame_Sprite sprite;
 } SlotsMinigame_Play_CoinCounterDigit;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_PayoutCounterDigit {
     SlotsMinigame_OverlayState *overlayState;
     u32 digitDivisor;
     u32 digitModulus;
     SlotsMinigame_Sprite sprite;
 } SlotsMinigame_Play_PayoutCounterDigit;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_PokeBallEffectContext {
     u32 state;
     u32 done;
     u32 frameCounter;
@@ -73,22 +73,22 @@ typedef struct {
     SlotsMinigame_Sprite sprite;
 } SlotsMinigame_Play_PokeBallEffectContext;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_ClefairyContext {
     u32 unused;
-    SlotsMinigame_ClefairyAnimation animation;
+    enum SlotsMinigame_ClefairyAnimation animation;
     u32 step;
-    u32 done;
+    BOOL done;
     u32 vblankStage;
     int frameCounter;
-    SlotsMinigame_ClefairyVariant variant;
+    enum SlotsMinigame_ClefairyVariant variant;
     void *unusedPointer;
     SlotsMinigame_OverlayState *overlayState;
     SlotsMinigame_Sprite sprite;
 } SlotsMinigame_Play_ClefairyContext;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_PikachuRallyContext {
     u32 state;
-    u32 done;
+    BOOL done;
     u32 frameCounter;
     u32 loopCount;
     vu32 vblankStage;
@@ -99,40 +99,40 @@ typedef struct {
     SlotsMinigame_Sprite rightPikachuSprite;
 } SlotsMinigame_Play_PikachuRallyContext;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_LeftIndicatorSprite {
     SlotsMinigame_OverlayState *overlayState;
     SlotsMinigame_Sprite sprite;
 } SlotsMinigame_Play_LeftIndicatorSprite;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_WinTextEffectSprite {
     int frameCounter;
     SlotsMinigame_OverlayState *overlayState;
     SlotsMinigame_Sprite sprite;
 } SlotsMinigame_Play_WinTextEffectSprite;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_RightIndicatorSprite {
     SlotsMinigame_OverlayState *overlayState;
     SlotsMinigame_Sprite sprite;
 } SlotsMinigame_Play_RightIndicatorSprite;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_PointingRoundTextEffectSprite {
     int frameCounter;
     SlotsMinigame_OverlayState *overlayState;
     SlotsMinigame_Sprite sprite;
 } SlotsMinigame_Play_PointingRoundTextEffectSprite;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_RemainingSpinsCounter {
     SlotsMinigame_OverlayState *overlayState;
     SlotsMinigame_Sprite digitSprites[2];
 } SlotsMinigame_Play_RemainingSpinsCounter;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_PointingRoundPayoutCounter {
     SlotsMinigame_OverlayState *overlayState;
     SlotsMinigame_Sprite digitSprites[5];
 } SlotsMinigame_Play_PointingRoundPayoutCounter;
 
-typedef struct {
-    SlotsMinigame_NumberDisplayType displayType;
+typedef struct SlotsMinigame_Play_NumberDisplayContext {
+    enum SlotsMinigame_NumberDisplayType displayType;
     u32 value;
     u32 digitCount;
     int frameCounter;
@@ -141,27 +141,27 @@ typedef struct {
     SlotsMinigame_Sprite digitSprites[5];
 } SlotsMinigame_Play_NumberDisplayContext;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_PointingRoundPayoutNumberContext {
     int frameCounter;
     int digitCount;
     SlotsMinigame_OverlayState *overlayState;
     SlotsMinigame_Sprite digitSprites[3];
 } SlotsMinigame_Play_PointingRoundPayoutNumberContext;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_WinLineAnimationState {
     int animationState;
     int done;
     int vblankStage;
     int frameCounter;
     int blinkCount;
-    int finished;
-    SlotsMinigame_ReelSymbol winningSymbol;
-    SlotsMinigame_PaylineIndex winningLine;
+    BOOL finished;
+    enum SlotsMinigame_ReelSymbol winningSymbol;
+    enum SlotsMinigame_PaylineIndex winningLine;
     SlotsMinigame_Sprite lineSprites[3];
     SlotsMinigame_OverlayState *overlayState;
 } SlotsMinigame_Play_WinLineAnimationState;
 
-static void SlotsMinigame_Play_BallBonusChance_LoadGraphics(SlotsMinigame_BallBonusChanceContext *context, SlotsMinigame_Ball ball);
+static void SlotsMinigame_Play_BallBonusChance_LoadGraphics(SlotsMinigame_BallBonusChanceContext *context, enum SlotsMinigame_Ball ball);
 static void SlotsMinigame_Play_BallBonusChance_FreeGraphics(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_Play_BallBonusChance_OnVBlank(SysTask *task, void *context);
 static void SlotsMinigame_Play_BallBonusChance_AfterVBlank(SysTask *task, void *context);
@@ -179,7 +179,7 @@ static const SlotsMinigame_SpriteResourceIndices sSlotsMinigame_Play_ClefairyVar
 
 void SlotsMinigame_Play_InitReelSymbolAnimationManagers(SlotsMinigame_OverlayState *overlayState)
 {
-    SlotsMinigame_ReelIndex v0;
+    enum SlotsMinigame_ReelIndex v0;
     fx32 v1, v2;
     OverworldAnimManager *v3;
     SlotsMinigame_ReelSymbolContext v4;
@@ -197,7 +197,7 @@ void SlotsMinigame_Play_InitReelSymbolAnimationManagers(SlotsMinigame_OverlaySta
     }
 }
 
-static int SlotsMinigame_Play_ReelSymbol_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_ReelSymbol_Init(OverworldAnimManager *animationManager, void *context)
 {
     VecFx32 v0;
     SlotsMinigame_Play_ReelSymbol *v1 = context;
@@ -209,7 +209,7 @@ static int SlotsMinigame_Play_ReelSymbol_Init(OverworldAnimManager *animationMan
     SlotsMinigame_SpriteResourceManager_CreateSprite(v1->reelSymbol.overlayState->spriteResourceManager, &v1->sprite, &v0, NNS_G2D_VRAM_TYPE_2DMAIN, 0, 0, 0, 0, 0, 3, 2);
     Sprite_SetAnimateFlag(v1->sprite.sprite, 1);
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_ReelSymbol_Exit(OverworldAnimManager *animationManager, void *context)
@@ -266,7 +266,7 @@ void SlotsMinigame_Play_InitCoinCounter(SlotsMinigame_OverlayState *overlayState
     }
 }
 
-static int SlotsMinigame_Play_CoinCounterDigit_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_CoinCounterDigit_Init(OverworldAnimManager *animationManager, void *context)
 {
     VecFx32 v0;
     SlotsMinigame_Play_CoinCounterDigit *v1 = context;
@@ -279,7 +279,7 @@ static int SlotsMinigame_Play_CoinCounterDigit_Init(OverworldAnimManager *animat
     SlotsMinigame_SpriteResourceManager_CreateSprite(v1->overlayState->spriteResourceManager, &v1->sprite, &v0, NNS_G2D_VRAM_TYPE_2DMAIN, 0, 1, 1, 1, 1, 1, 1);
     Sprite_SetAnimateFlag(v1->sprite.sprite, 1);
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_CoinCounterDigit_Exit(OverworldAnimManager *animationManager, void *context)
@@ -339,7 +339,7 @@ void SlotsMinigame_Play_InitPayoutCounter(SlotsMinigame_OverlayState *overlaySta
     }
 }
 
-static int SlotsMinigame_Play_PayoutCounterDigit_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_PayoutCounterDigit_Init(OverworldAnimManager *animationManager, void *context)
 {
     VecFx32 v0;
     SlotsMinigame_Play_PayoutCounterDigit *v1 = context;
@@ -352,7 +352,7 @@ static int SlotsMinigame_Play_PayoutCounterDigit_Init(OverworldAnimManager *anim
     SlotsMinigame_SpriteResourceManager_CreateSprite(v1->overlayState->spriteResourceManager, &v1->sprite, &v0, NNS_G2D_VRAM_TYPE_2DMAIN, 0, 1, 1, 1, 1, 1, 1);
     Sprite_SetAnimateFlag(v1->sprite.sprite, 1);
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_PayoutCounterDigit_Exit(OverworldAnimManager *animationManager, void *context)
@@ -403,7 +403,7 @@ static const OverworldAnimManagerFuncs sSlotsMinigame_Play_PayoutCounterDigitFun
 static const OverworldAnimManagerFuncs sSlotsMinigame_Play_BallBonusChanceFuncs;
 static int (*const *const sSlotsMinigame_Play_BallBonusChanceStateTable[SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_COUNT])(SlotsMinigame_BallBonusChanceContext *);
 
-OverworldAnimManager *SlotsMinigame_Play_InitBallBonusChanceManager(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_Ball ball)
+OverworldAnimManager *SlotsMinigame_Play_InitBallBonusChanceManager(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_Ball ball)
 {
     OverworldAnimManager *v0;
     VecFx32 v1 = { (FX32_ONE * 0), FX32_ONE * 400, 0 };
@@ -412,13 +412,13 @@ OverworldAnimManager *SlotsMinigame_Play_InitBallBonusChanceManager(SlotsMinigam
     return v0;
 }
 
-void SlotsMinigame_Play_SetBallBonusChanceState(OverworldAnimManager *ballBonusChanceManager, SlotsMinigame_BallBonusChanceState state)
+void SlotsMinigame_Play_SetBallBonusChanceState(OverworldAnimManager *ballBonusChanceManager, enum SlotsMinigame_BallBonusChanceState state)
 {
     SlotsMinigame_BallBonusChanceContext *v0 = OverworldAnimManager_GetFuncsContext(ballBonusChanceManager);
 
     v0->state = state;
     v0->step = 0;
-    v0->done = 0;
+    v0->done = FALSE;
     v0->frameCounter = 0;
 }
 
@@ -433,20 +433,20 @@ void SlotsMinigame_Play_SetBallBonusChanceVisible(OverworldAnimManager *ballBonu
     }
 }
 
-int SlotsMinigame_Play_IsBallBonusChanceDone(OverworldAnimManager *ballBonusChanceManager)
+BOOL SlotsMinigame_Play_IsBallBonusChanceDone(OverworldAnimManager *ballBonusChanceManager)
 {
     SlotsMinigame_BallBonusChanceContext *v0 = OverworldAnimManager_GetFuncsContext(ballBonusChanceManager);
     return v0->done;
 }
 
-static int SlotsMinigame_Play_BallBonusChance_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_BallBonusChance_Init(OverworldAnimManager *animationManager, void *context)
 {
     SlotsMinigame_BallBonusChanceContext *v0 = context;
 
     v0->overlayState = (SlotsMinigame_OverlayState *)OverworldAnimManager_GetUserData(animationManager);
     v0->ball = OverworldAnimManager_GetUserInt(animationManager);
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_BallBonusChance_Exit(OverworldAnimManager *animationManager, void *context)
@@ -507,7 +507,7 @@ static int SlotsMinigame_Play_BallBonusChance_CreateSpriteAndFinish(SlotsMinigam
 
     SlotsMinigame_Play_BallBonusChance_CreateSprite(context->overlayState, &context->sprite, &v0);
 
-    context->done = 1;
+    context->done = TRUE;
     context->step++;
 
     return 0;
@@ -574,7 +574,7 @@ static int SlotsMinigame_Play_BallBonusChance_WaitAfterRise(SlotsMinigame_BallBo
 
     if (context->frameCounter >= 3) {
         context->frameCounter = 0;
-        context->done = 1;
+        context->done = TRUE;
         context->step++;
     }
 
@@ -603,7 +603,7 @@ static int SlotsMinigame_Play_BallBonusChance_WaitAfterIdleAnimation(SlotsMiniga
 
     if (context->frameCounter >= 4) {
         context->frameCounter = 0;
-        context->done = 1;
+        context->done = TRUE;
         context->step++;
     }
 
@@ -645,7 +645,7 @@ static int SlotsMinigame_Play_BallBonusChance_Bounce(SlotsMinigame_BallBonusChan
 
     if (context->frameCounter >= 16) {
         context->frameCounter = 0;
-        context->done = 1;
+        context->done = TRUE;
         context->step++;
     }
 
@@ -692,7 +692,7 @@ static int SlotsMinigame_Play_BallBonusChance_Descend(SlotsMinigame_BallBonusCha
         v2.x = 0x1000;
         v2.y = 0x1000;
         context->frameCounter = 0;
-        context->done = 1;
+        context->done = TRUE;
         context->step++;
     }
 
@@ -717,7 +717,7 @@ static int SlotsMinigame_Play_BallBonusChance_BeginShake(SlotsMinigame_BallBonus
     context->frameCounter = 0;
     context->shakeStep = 0;
     context->rotationAngle = 0;
-    context->done = 1;
+    context->done = TRUE;
 
     Sprite_SetPosition(context->sprite.sprite, &v1);
     Sprite_SetAffineScale(context->sprite.sprite, &v0);
@@ -767,7 +767,7 @@ static int SlotsMinigame_Play_BallBonusChance_BeginSettle(SlotsMinigame_BallBonu
 
     context->startPosition = v1;
     context->endPosition = v2;
-    context->done = 1;
+    context->done = TRUE;
 
     Sprite_SetPosition(context->sprite.sprite, &v1);
     Sprite_SetAffineScale(context->sprite.sprite, &v0);
@@ -788,7 +788,7 @@ static int (*const *const sSlotsMinigame_Play_BallBonusChanceStateTable[SLOTSMIN
     sSlotsMinigame_Play_BallBonusChanceState0, sSlotsMinigame_Play_BallBonusChanceState1, sSlotsMinigame_Play_BallBonusChanceState2, sSlotsMinigame_Play_BallBonusChanceState3, sSlotsMinigame_Play_BallBonusChanceState4, sSlotsMinigame_Play_BallBonusChanceState5, sSlotsMinigame_Play_BallBonusChanceState6
 };
 
-static void SlotsMinigame_Play_BallBonusChance_LoadGraphics(SlotsMinigame_BallBonusChanceContext *context, SlotsMinigame_Ball ball)
+static void SlotsMinigame_Play_BallBonusChance_LoadGraphics(SlotsMinigame_BallBonusChanceContext *context, enum SlotsMinigame_Ball ball)
 {
     SysTask *v0;
     SlotsMinigame_OverlayState *v1 = context->overlayState;
@@ -864,14 +864,14 @@ OverworldAnimManager *SlotsMinigame_Play_InitPokeBallEffectManager(SlotsMinigame
     return v0;
 }
 
-static int SlotsMinigame_Play_PokeBallEffect_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_PokeBallEffect_Init(OverworldAnimManager *animationManager, void *context)
 {
     SlotsMinigame_Play_PokeBallEffectContext *v0 = context;
 
     v0->overlayState = (SlotsMinigame_OverlayState *)OverworldAnimManager_GetUserData(animationManager);
     SlotsMinigame_Play_PokeBallEffect_LoadGraphics(v0);
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_PokeBallEffect_Exit(OverworldAnimManager *animationManager, void *context)
@@ -1023,7 +1023,7 @@ static void SlotsMinigame_Play_Clefairy_LoadGraphics(SlotsMinigame_Play_Clefairy
     GF_ASSERT(v0 != NULL);
 }
 
-OverworldAnimManager *SlotsMinigame_Play_InitClefairyManager(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ClefairyVariant clefairyVariant)
+OverworldAnimManager *SlotsMinigame_Play_InitClefairyManager(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ClefairyVariant clefairyVariant)
 {
     OverworldAnimManager *v0;
     VecFx32 v1 = { (FX32_ONE * 128), FX32_ONE * 160, 0 };
@@ -1033,23 +1033,23 @@ OverworldAnimManager *SlotsMinigame_Play_InitClefairyManager(SlotsMinigame_Overl
     return v0;
 }
 
-void SlotsMinigame_Play_SetClefairyAnimation(OverworldAnimManager *clefairyManager, SlotsMinigame_ClefairyAnimation animation)
+void SlotsMinigame_Play_SetClefairyAnimation(OverworldAnimManager *clefairyManager, enum SlotsMinigame_ClefairyAnimation animation)
 {
     SlotsMinigame_Play_ClefairyContext *v0 = OverworldAnimManager_GetFuncsContext(clefairyManager);
 
     v0->animation = animation;
     v0->step = 0;
-    v0->done = 0;
+    v0->done = FALSE;
     v0->frameCounter = 0;
 }
 
-int SlotsMinigame_Play_IsClefairyDone(OverworldAnimManager *clefairyManager)
+BOOL SlotsMinigame_Play_IsClefairyDone(OverworldAnimManager *clefairyManager)
 {
     SlotsMinigame_Play_ClefairyContext *v0 = OverworldAnimManager_GetFuncsContext(clefairyManager);
     return v0->done;
 }
 
-static int SlotsMinigame_Play_Clefairy_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_Clefairy_Init(OverworldAnimManager *animationManager, void *context)
 {
     SlotsMinigame_Play_ClefairyContext *v0 = context;
 
@@ -1058,7 +1058,7 @@ static int SlotsMinigame_Play_Clefairy_Init(OverworldAnimManager *animationManag
 
     SlotsMinigame_Play_Clefairy_LoadGraphics(v0);
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_Clefairy_Exit(OverworldAnimManager *animationManager, void *context)
@@ -1111,7 +1111,7 @@ static int SlotsMinigame_Play_Clefairy_CreateSprite(SlotsMinigame_Play_ClefairyC
         Sprite_SetAffineTranslation(context->sprite.sprite, &v1);
         Sprite_SetAffineZRotation(context->sprite.sprite, CalcAngleRotationIdx_Wraparound(0));
 
-        context->done = 1;
+        context->done = TRUE;
         context->step++;
     }
 
@@ -1178,7 +1178,7 @@ static int SlotsMinigame_Play_Clefairy_WaitAfterGrow(SlotsMinigame_Play_Clefairy
     if (context->frameCounter >= 9) {
         context->frameCounter = 0;
         context->step++;
-        context->done = 1;
+        context->done = TRUE;
     }
 
     return 0;
@@ -1222,7 +1222,7 @@ static int SlotsMinigame_Play_Clefairy_Shrink(SlotsMinigame_Play_ClefairyContext
         v1.y = 0x1000;
         context->frameCounter = 0;
         context->step++;
-        context->done = 1;
+        context->done = TRUE;
     }
 
     Sprite_SetAffineScale(context->sprite.sprite, &v1);
@@ -1247,7 +1247,7 @@ static int SlotsMinigame_Play_Clefairy_BeginIdle(SlotsMinigame_Play_ClefairyCont
     Sprite_SetAnimSpeed(context->sprite.sprite, 0);
     Sprite_RestartAnim(context->sprite.sprite);
 
-    context->done = 1;
+    context->done = TRUE;
     context->step++;
 
     return 0;
@@ -1257,23 +1257,23 @@ static int (*const sSlotsMinigame_Play_ClefairyAnimation3[])(SlotsMinigame_Play_
     SlotsMinigame_Play_Clefairy_BeginIdle, SlotsMinigame_Play_Clefairy_NoOp
 };
 
-static int ov101_021D6AC8(SlotsMinigame_Play_ClefairyContext *param0)
+static int ov101_021D6AC8(SlotsMinigame_Play_ClefairyContext *context)
 {
     VecFx32 v0 = { (FX32_ONE * 128), (FX32_ONE * 192) + (FX32_ONE * (160 - 32)), 0 };
     VecFx32 v1 = { 0x1000, 0x1000, 0 };
 
-    Sprite_SetAffineScale(param0->sprite.sprite, &v1);
-    Sprite_SetPosition(param0->sprite.sprite, &v0);
-    Sprite_SetAnimateFlag(param0->sprite.sprite, 1);
-    Sprite_SetAnimSpeed(param0->sprite.sprite, FX32_ONE / 2);
+    Sprite_SetAffineScale(context->sprite.sprite, &v1);
+    Sprite_SetPosition(context->sprite.sprite, &v0);
+    Sprite_SetAnimateFlag(context->sprite.sprite, 1);
+    Sprite_SetAnimSpeed(context->sprite.sprite, FX32_ONE / 2);
 
-    if (Sprite_GetActiveAnim(param0->sprite.sprite) != 2) {
-        Sprite_SetAnim(param0->sprite.sprite, 2);
-        Sprite_RestartAnim(param0->sprite.sprite);
+    if (Sprite_GetActiveAnim(context->sprite.sprite) != 2) {
+        Sprite_SetAnim(context->sprite.sprite, 2);
+        Sprite_RestartAnim(context->sprite.sprite);
     }
 
-    param0->done = 1;
-    param0->step++;
+    context->done = TRUE;
+    context->step++;
 
     return 0;
 }
@@ -1282,20 +1282,20 @@ static int (*const sSlotsMinigame_Play_ClefairyAnimation4[])(SlotsMinigame_Play_
     ov101_021D6AC8, SlotsMinigame_Play_Clefairy_NoOp
 };
 
-static int ov101_021D6B3C(SlotsMinigame_Play_ClefairyContext *param0)
+static int ov101_021D6B3C(SlotsMinigame_Play_ClefairyContext *context)
 {
     VecFx32 v0 = { (FX32_ONE * 128), (FX32_ONE * 192) + (FX32_ONE * (160 - 32)), 0 };
     VecFx32 v1 = { 0x1000, 0x1000, 0 };
 
-    Sprite_SetAffineScale(param0->sprite.sprite, &v1);
-    Sprite_SetPosition(param0->sprite.sprite, &v0);
-    Sprite_SetAnim(param0->sprite.sprite, 5);
-    Sprite_SetAnimateFlag(param0->sprite.sprite, 1);
-    Sprite_SetAnimSpeed(param0->sprite.sprite, FX32_ONE);
-    Sprite_RestartAnim(param0->sprite.sprite);
+    Sprite_SetAffineScale(context->sprite.sprite, &v1);
+    Sprite_SetPosition(context->sprite.sprite, &v0);
+    Sprite_SetAnim(context->sprite.sprite, 5);
+    Sprite_SetAnimateFlag(context->sprite.sprite, 1);
+    Sprite_SetAnimSpeed(context->sprite.sprite, FX32_ONE);
+    Sprite_RestartAnim(context->sprite.sprite);
 
-    param0->done = 1;
-    param0->step++;
+    context->done = TRUE;
+    context->step++;
 
     return 0;
 }
@@ -1304,20 +1304,20 @@ static int (*const sSlotsMinigame_Play_ClefairyAnimation5[])(SlotsMinigame_Play_
     ov101_021D6B3C, SlotsMinigame_Play_Clefairy_NoOp
 };
 
-static int ov101_021D6BA4(SlotsMinigame_Play_ClefairyContext *param0)
+static int ov101_021D6BA4(SlotsMinigame_Play_ClefairyContext *context)
 {
     VecFx32 v0 = { (FX32_ONE * 128), (FX32_ONE * 192) + (FX32_ONE * (160 - 32)), 0 };
     VecFx32 v1 = { 0x1000, 0x1000, 0 };
 
-    Sprite_SetAffineScale(param0->sprite.sprite, &v1);
-    Sprite_SetPosition(param0->sprite.sprite, &v0);
-    Sprite_SetAnim(param0->sprite.sprite, 4);
-    Sprite_SetAnimateFlag(param0->sprite.sprite, 1);
-    Sprite_SetAnimSpeed(param0->sprite.sprite, FX32_ONE);
-    Sprite_RestartAnim(param0->sprite.sprite);
+    Sprite_SetAffineScale(context->sprite.sprite, &v1);
+    Sprite_SetPosition(context->sprite.sprite, &v0);
+    Sprite_SetAnim(context->sprite.sprite, 4);
+    Sprite_SetAnimateFlag(context->sprite.sprite, 1);
+    Sprite_SetAnimSpeed(context->sprite.sprite, FX32_ONE);
+    Sprite_RestartAnim(context->sprite.sprite);
 
-    param0->done = 1;
-    param0->step++;
+    context->done = TRUE;
+    context->step++;
 
     return 0;
 }
@@ -1326,20 +1326,20 @@ static int (*const sSlotsMinigame_Play_ClefairyAnimation6[])(SlotsMinigame_Play_
     ov101_021D6BA4, SlotsMinigame_Play_Clefairy_NoOp
 };
 
-static int ov101_021D6C0C(SlotsMinigame_Play_ClefairyContext *param0)
+static int ov101_021D6C0C(SlotsMinigame_Play_ClefairyContext *context)
 {
     VecFx32 v0 = { (FX32_ONE * 128), (FX32_ONE * 192) + (FX32_ONE * (160 - 32)), 0 };
     VecFx32 v1 = { 0x1000, 0x1000, 0 };
 
-    Sprite_SetAffineScale(param0->sprite.sprite, &v1);
-    Sprite_SetPosition(param0->sprite.sprite, &v0);
-    Sprite_SetAnim(param0->sprite.sprite, 3);
-    Sprite_SetAnimateFlag(param0->sprite.sprite, 1);
-    Sprite_SetAnimSpeed(param0->sprite.sprite, FX32_ONE);
-    Sprite_RestartAnim(param0->sprite.sprite);
+    Sprite_SetAffineScale(context->sprite.sprite, &v1);
+    Sprite_SetPosition(context->sprite.sprite, &v0);
+    Sprite_SetAnim(context->sprite.sprite, 3);
+    Sprite_SetAnimateFlag(context->sprite.sprite, 1);
+    Sprite_SetAnimSpeed(context->sprite.sprite, FX32_ONE);
+    Sprite_RestartAnim(context->sprite.sprite);
 
-    param0->done = 1;
-    param0->step++;
+    context->done = TRUE;
+    context->step++;
 
     return 0;
 }
@@ -1348,36 +1348,36 @@ static int (*const sSlotsMinigame_Play_ClefairyAnimation7[])(SlotsMinigame_Play_
     ov101_021D6C0C, SlotsMinigame_Play_Clefairy_NoOp
 };
 
-static int ov101_021D6C74(SlotsMinigame_Play_ClefairyContext *param0)
+static int ov101_021D6C74(SlotsMinigame_Play_ClefairyContext *context)
 {
     VecFx32 v0 = { (FX32_ONE * 128), (FX32_ONE * 192) + (FX32_ONE * (160 - 32)), 0 };
     VecFx32 v1 = { 0x1000, 0x1000, 0 };
 
-    Sprite_SetAffineScale(param0->sprite.sprite, &v1);
-    Sprite_SetPosition(param0->sprite.sprite, &v0);
-    Sprite_SetAnimateFlag(param0->sprite.sprite, 0);
-    Sprite_SetAnimSpeed(param0->sprite.sprite, FX32_ONE);
+    Sprite_SetAffineScale(context->sprite.sprite, &v1);
+    Sprite_SetPosition(context->sprite.sprite, &v0);
+    Sprite_SetAnimateFlag(context->sprite.sprite, 0);
+    Sprite_SetAnimSpeed(context->sprite.sprite, FX32_ONE);
 
-    Sprite_SetAnim(param0->sprite.sprite, 5);
-    Sprite_RestartAnim(param0->sprite.sprite);
+    Sprite_SetAnim(context->sprite.sprite, 5);
+    Sprite_RestartAnim(context->sprite.sprite);
 
-    param0->frameCounter = 0;
-    param0->done = 1;
-    param0->step++;
+    context->frameCounter = 0;
+    context->done = TRUE;
+    context->step++;
 
     return 0;
 }
 
-static int ov101_021D6CE0(SlotsMinigame_Play_ClefairyContext *param0)
+static int ov101_021D6CE0(SlotsMinigame_Play_ClefairyContext *context)
 {
-    Sprite_UpdateAnim(param0->sprite.sprite, FX32_ONE);
+    Sprite_UpdateAnim(context->sprite.sprite, FX32_ONE);
 
-    if (Sprite_IsAnimated(param0->sprite.sprite) == 0) {
-        param0->frameCounter++;
+    if (Sprite_IsAnimated(context->sprite.sprite) == 0) {
+        context->frameCounter++;
 
-        if (param0->frameCounter >= 8) {
-            param0->frameCounter = 0;
-            Sprite_RestartAnim(param0->sprite.sprite);
+        if (context->frameCounter >= 8) {
+            context->frameCounter = 0;
+            Sprite_RestartAnim(context->sprite.sprite);
         }
     }
 
@@ -1444,20 +1444,20 @@ OverworldAnimManager *SlotsMinigame_Play_InitPikachuRallyManager(SlotsMinigame_O
     return v0;
 }
 
-int SlotsMinigame_Play_IsPikachuRallyDone(OverworldAnimManager *pikachuRallyManager)
+BOOL SlotsMinigame_Play_IsPikachuRallyDone(OverworldAnimManager *pikachuRallyManager)
 {
     SlotsMinigame_Play_PikachuRallyContext *v0 = OverworldAnimManager_GetFuncsContext(pikachuRallyManager);
 
     return v0->done;
 }
 
-static int SlotsMinigame_Play_PikachuRally_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_PikachuRally_Init(OverworldAnimManager *animationManager, void *context)
 {
     SlotsMinigame_Play_PikachuRallyContext *v0 = context;
 
     v0->overlayState = (SlotsMinigame_OverlayState *)OverworldAnimManager_GetUserData(animationManager);
     SlotsMinigame_Play_PikachuRally_LoadGraphics(v0);
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_PikachuRally_Exit(OverworldAnimManager *animationManager, void *context)
@@ -1655,7 +1655,7 @@ static void SlotsMinigame_Play_PikachuRally_Tick(OverworldAnimManager *animation
         }
 
         v0->state++;
-        v0->done = 1;
+        v0->done = TRUE;
     }
 }
 
@@ -1683,7 +1683,7 @@ OverworldAnimManager *SlotsMinigame_Play_InitLeftIndicatorManager(SlotsMinigame_
     return v0;
 }
 
-static int SlotsMinigame_Play_LeftIndicator_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_LeftIndicator_Init(OverworldAnimManager *animationManager, void *context)
 {
     VecFx32 v0;
     SlotsMinigame_Play_LeftIndicatorSprite *v1 = context;
@@ -1694,7 +1694,7 @@ static int SlotsMinigame_Play_LeftIndicator_Init(OverworldAnimManager *animation
     SlotsMinigame_SpriteResourceManager_CreateSprite(v1->overlayState->spriteResourceManager, &v1->sprite, &v0, NNS_G2D_VRAM_TYPE_2DSUB, 0, 6, 6, 6, 6, 2, 3);
     Sprite_SetAnimateFlag(v1->sprite.sprite, 1);
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_LeftIndicator_Exit(OverworldAnimManager *animationManager, void *context)
@@ -1705,12 +1705,12 @@ static void SlotsMinigame_Play_LeftIndicator_Exit(OverworldAnimManager *animatio
 
 static void SlotsMinigame_Play_LeftIndicator_Tick(OverworldAnimManager *animationManager, void *context)
 {
-    int v0 = 1;
+    BOOL v0 = TRUE;
     SlotsMinigame_Play_LeftIndicatorSprite *v1 = context;
     SlotsMinigame_AnimationManager *v2 = &v1->overlayState->animationManager;
 
-    if (v2->hideDisplays == 1) {
-        v0 = 0;
+    if (v2->hideDisplays == TRUE) {
+        v0 = FALSE;
     }
 
     Sprite_SetDrawFlag(v1->sprite.sprite, v0);
@@ -1738,7 +1738,7 @@ OverworldAnimManager *SlotsMinigame_Play_InitWinTextEffect(SlotsMinigame_Overlay
     return v1;
 }
 
-static int SlotsMinigame_Play_WinTextEffect_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_WinTextEffect_Init(OverworldAnimManager *animationManager, void *context)
 {
     VecFx32 v0;
     VecFx32 v1 = { 0, 0, 0 };
@@ -1756,7 +1756,7 @@ static int SlotsMinigame_Play_WinTextEffect_Init(OverworldAnimManager *animation
     Sprite_SetAffineZRotation(v3->sprite.sprite, CalcAngleRotationIdx_Wraparound(0));
     Sprite_SetAnimateFlag(v3->sprite.sprite, 1);
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_WinTextEffect_Exit(OverworldAnimManager *animationManager, void *context)
@@ -1796,7 +1796,7 @@ OverworldAnimManager *SlotsMinigame_Play_InitRightIndicatorManager(SlotsMinigame
     return v0;
 }
 
-static int SlotsMinigame_Play_RightIndicator_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_RightIndicator_Init(OverworldAnimManager *animationManager, void *context)
 {
     VecFx32 v0;
     SlotsMinigame_Play_LeftIndicatorSprite *v1 = context;
@@ -1807,7 +1807,7 @@ static int SlotsMinigame_Play_RightIndicator_Init(OverworldAnimManager *animatio
     SlotsMinigame_SpriteResourceManager_CreateSprite(v1->overlayState->spriteResourceManager, &v1->sprite, &v0, NNS_G2D_VRAM_TYPE_2DSUB, 0, 7, 6, 7, 7, 2, 3);
     Sprite_SetAnimateFlag(v1->sprite.sprite, 1);
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_RightIndicator_Exit(OverworldAnimManager *animationManager, void *context)
@@ -1818,12 +1818,12 @@ static void SlotsMinigame_Play_RightIndicator_Exit(OverworldAnimManager *animati
 
 static void SlotsMinigame_Play_RightIndicator_Tick(OverworldAnimManager *animationManager, void *context)
 {
-    int v0 = 1;
+    BOOL v0 = TRUE;
     SlotsMinigame_Play_RightIndicatorSprite *v1 = context;
     SlotsMinigame_AnimationManager *v2 = &v1->overlayState->animationManager;
 
-    if (v2->hideDisplays == 1) {
-        v0 = 0;
+    if (v2->hideDisplays == TRUE) {
+        v0 = FALSE;
     }
 
     Sprite_SetDrawFlag(v1->sprite.sprite, v0);
@@ -1851,7 +1851,7 @@ OverworldAnimManager *SlotsMinigame_Play_InitPointingRoundTextEffect(SlotsMiniga
     return v0;
 }
 
-static int SlotsMinigame_Play_PointingRoundTextEffect_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_PointingRoundTextEffect_Init(OverworldAnimManager *animationManager, void *context)
 {
     VecFx32 v0;
     VecFx32 v1 = { 0, 0, 0 };
@@ -1869,7 +1869,7 @@ static int SlotsMinigame_Play_PointingRoundTextEffect_Init(OverworldAnimManager 
     Sprite_SetAffineZRotation(v3->sprite.sprite, CalcAngleRotationIdx_Wraparound(0));
     Sprite_SetAnimateFlag(v3->sprite.sprite, 1);
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_PointingRoundTextEffect_Exit(OverworldAnimManager *animationManager, void *context)
@@ -1909,7 +1909,7 @@ OverworldAnimManager *SlotsMinigame_Play_InitRemainingSpinsCounter(SlotsMinigame
     return v0;
 }
 
-static int SlotsMinigame_Play_RemainingSpinsCounter_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_RemainingSpinsCounter_Init(OverworldAnimManager *animationManager, void *context)
 {
     int v0;
     VecFx32 v1;
@@ -1924,7 +1924,7 @@ static int SlotsMinigame_Play_RemainingSpinsCounter_Init(OverworldAnimManager *a
         Sprite_SetAnimateFlag(v2->digitSprites[v0].sprite, 1);
     }
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_RemainingSpinsCounter_Exit(OverworldAnimManager *animationManager, void *context)
@@ -1943,7 +1943,7 @@ static void SlotsMinigame_Play_RemainingSpinsCounter_Tick(OverworldAnimManager *
     Sprite_SetDrawFlag(v0->digitSprites[0].sprite, FALSE);
     Sprite_SetDrawFlag(v0->digitSprites[1].sprite, FALSE);
 
-    if (v1->hideDisplays == 1) {
+    if (v1->hideDisplays == TRUE) {
         return;
     }
 
@@ -1996,7 +1996,7 @@ OverworldAnimManager *SlotsMinigame_Play_InitPointingRoundPayoutCounter(SlotsMin
     return v0;
 }
 
-static int SlotsMinigame_Play_PointingRoundPayoutCounter_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_PointingRoundPayoutCounter_Init(OverworldAnimManager *animationManager, void *context)
 {
     int v0;
     VecFx32 v1 = { (FX32_ONE * 220), (FX32_ONE * 192) + (FX32_ONE * 184), 0 };
@@ -2008,7 +2008,7 @@ static int SlotsMinigame_Play_PointingRoundPayoutCounter_Init(OverworldAnimManag
         SlotsMinigame_SpriteResourceManager_CreateSprite(v2->overlayState->spriteResourceManager, &v2->digitSprites[v0], &v1, NNS_G2D_VRAM_TYPE_2DSUB, 0, 8, 6, 8, 8, 2, 3);
     }
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_PointingRoundPayoutCounter_Exit(OverworldAnimManager *animationManager, void *context)
@@ -2028,17 +2028,17 @@ static void SlotsMinigame_Play_PointingRoundPayoutCounter_Tick(OverworldAnimMana
     SlotsMinigame_AnimationManager *v2 = &v1->overlayState->animationManager;
 
     {
-        int v3 = 1;
+        BOOL v3 = TRUE;
 
-        if (v2->hideDisplays == 1) {
-            v3 = 0;
+        if (v2->hideDisplays == TRUE) {
+            v3 = FALSE;
         }
 
         for (v0 = 0; v0 < 5; Sprite_SetDrawFlag(v1->digitSprites[v0].sprite, v3), v0++) {
             (void)0;
         }
 
-        if (v3 == 0) {
+        if (v3 == FALSE) {
             return;
         }
     }
@@ -2071,7 +2071,7 @@ static const OverworldAnimManagerFuncs sSlotsMinigame_Play_PointingRoundPayoutCo
 
 static const OverworldAnimManagerFuncs sSlotsMinigame_Play_NumberDisplayFuncs;
 
-OverworldAnimManager *SlotsMinigame_Play_InitNumberDisplay(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_NumberDisplayType displayType)
+OverworldAnimManager *SlotsMinigame_Play_InitNumberDisplay(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_NumberDisplayType displayType)
 {
     OverworldAnimManager *v0;
     VecFx32 v1 = { 0, 0, 0 };
@@ -2082,7 +2082,7 @@ OverworldAnimManager *SlotsMinigame_Play_InitNumberDisplay(SlotsMinigame_Overlay
     return v0;
 }
 
-static int SlotsMinigame_Play_NumberDisplay_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_NumberDisplay_Init(OverworldAnimManager *animationManager, void *context)
 {
     int v0, v1, v2;
     VecFx32 v3;
@@ -2149,7 +2149,7 @@ static int SlotsMinigame_Play_NumberDisplay_Init(OverworldAnimManager *animation
     }
 
     v6->spriteCount = v0;
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_NumberDisplay_Exit(OverworldAnimManager *animationManager, void *context)
@@ -2197,7 +2197,7 @@ OverworldAnimManager *SlotsMinigame_Play_InitPointingRoundPayoutNumber(SlotsMini
     return v0;
 }
 
-static int SlotsMinigame_Play_PointingRoundPayoutNumber_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_Play_PointingRoundPayoutNumber_Init(OverworldAnimManager *animationManager, void *context)
 {
     int v0;
     u32 v1, v2, v3;
@@ -2229,7 +2229,7 @@ static int SlotsMinigame_Play_PointingRoundPayoutNumber_Init(OverworldAnimManage
         Sprite_SetAnim(v5->digitSprites[v0].sprite, v3);
     }
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_PointingRoundPayoutNumber_Exit(OverworldAnimManager *animationManager, void *context)
@@ -2300,7 +2300,7 @@ static const VecFx32 sSlotsMinigame_Play_WinLinePositions[SLOTSMINIGAME_PAYLINE_
     },
 };
 
-static int SlotsMinigame_Play_WinLineAnimation_Init(OverworldAnimManager *animationManager, void *playState)
+static BOOL SlotsMinigame_Play_WinLineAnimation_Init(OverworldAnimManager *animationManager, void *playState)
 {
     u32 v0;
     SlotsMinigame_Play_WinLineAnimationState *v1 = playState;
@@ -2322,7 +2322,7 @@ static int SlotsMinigame_Play_WinLineAnimation_Init(OverworldAnimManager *animat
     GF_ASSERT(v1->winningLine < SLOTSMINIGAME_PAYLINE_INDEX_COUNT);
 
     SlotsMinigame_Play_InitVBlankCallbacks(v1);
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_Play_WinLineAnimation_Exit(OverworldAnimManager *animationManager, void *playState)
@@ -2330,7 +2330,7 @@ static void SlotsMinigame_Play_WinLineAnimation_Exit(OverworldAnimManager *anima
     int v0;
     SlotsMinigame_Play_WinLineAnimationState *v1 = playState;
 
-    if (v1->finished == 0) {
+    if (v1->finished == FALSE) {
         for (v0 = 0; v0 < 3; v0++) {
             if (v1->lineSprites[v0].sprite != NULL) {
                 SlotsMinigame_DeleteSprite(&v1->lineSprites[v0]);
@@ -2343,7 +2343,8 @@ static void SlotsMinigame_Play_WinLineAnimation_Exit(OverworldAnimManager *anima
 
 static void SlotsMinigame_Play_WinLineAnimation_Tick(OverworldAnimManager *animationManager, void *playState)
 {
-    int v0, v1;
+    int v0;
+    BOOL v1;
     VecFx32 v2;
     SlotsMinigame_Play_WinLineAnimationState *v3 = playState;
 
@@ -2362,20 +2363,20 @@ static void SlotsMinigame_Play_WinLineAnimation_Tick(OverworldAnimManager *anima
         v3->animationState++;
         break;
     case 1:
-        for (v0 = 0, v1 = 0; v0 < 3; v0++) {
+        for (v0 = 0, v1 = FALSE; v0 < 3; v0++) {
             SlotsMinigame_Sprite_GetPosition(v3->lineSprites[v0].sprite, &v2);
             v2.y += (FX32_ONE * 4);
 
             if (v2.y >= ((FX32_ONE * 192) + (FX32_ONE * 48))) {
                 v2.y = ((FX32_ONE * 192) + (FX32_ONE * 48));
             } else {
-                v1 = 1;
+                v1 = TRUE;
             }
 
             Sprite_SetPosition(v3->lineSprites[v0].sprite, &v2);
         }
 
-        if (v1 == 0) {
+        if (v1 == FALSE) {
             v3->animationState++;
         }
         break;
@@ -2391,9 +2392,9 @@ static void SlotsMinigame_Play_WinLineAnimation_Tick(OverworldAnimManager *anima
         v3->frameCounter++;
 
         if (v3->frameCounter < 12) {
-            v1 = 0;
+            v1 = FALSE;
         } else {
-            v1 = 1;
+            v1 = TRUE;
         }
 
         for (v0 = 0; v0 < 3; v0++) {
@@ -2427,7 +2428,7 @@ static void SlotsMinigame_Play_WinLineAnimation_Tick(OverworldAnimManager *anima
 
         v3->animationState++;
         v3->done = 1;
-        v3->finished = 1;
+        v3->finished = TRUE;
     }
 }
 

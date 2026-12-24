@@ -12,13 +12,13 @@
 #include "sprite_util.h"
 #include "vram_transfer.h"
 
-typedef struct {
+typedef struct SlotsMinigame_SpriteResourceReference {
     u16 id;
     u16 unk_02;
     SpriteResource *spriteResource;
 } SlotsMinigame_SpriteResourceReference;
 
-typedef struct UnkStruct_ov101_021D7E48_t {
+struct SlotsMinigame_SpriteResourceManager {
     enum HeapID heapID;
     u8 charCapacity;
     u8 paletteCapacity;
@@ -39,7 +39,7 @@ typedef struct UnkStruct_ov101_021D7E48_t {
     SlotsMinigame_SpriteResourceReference *paletteBuffer;
     SlotsMinigame_SpriteResourceReference *cellBuffer;
     SlotsMinigame_SpriteResourceReference *animationBuffer;
-} SlotsMinigame_SpriteResourceManager;
+};
 
 SlotsMinigame_SpriteResourceManager *SlotsMinigame_SpriteResourceManager_Create(u32 heapID, u32 elements, u32 vramTransferCapacity, u32 charCapacity, u32 paletteCapacity, u32 cellCapacity, u32 animationCapacity, u32 charFreeID, u32 paletteFreeID, u32 cellFreeID, u32 animationFreeID)
 {
@@ -326,9 +326,9 @@ void SlotsMinigame_SpriteResourceManager_CreateSprite(SlotsMinigame_SpriteResour
 
     if (vramTransfer == 1) {
         slotsMinigameSprite->imageProxy = v0.imageProxy;
-        slotsMinigameSprite->hasImageProxy = 1;
+        slotsMinigameSprite->hasImageProxy = TRUE;
     } else {
-        slotsMinigameSprite->hasImageProxy = 0;
+        slotsMinigameSprite->hasImageProxy = FALSE;
     }
 
     v1.list = spriteResourceManager->spriteList;
@@ -344,7 +344,7 @@ void SlotsMinigame_SpriteResourceManager_CreateSprite(SlotsMinigame_SpriteResour
 
 void SlotsMinigame_DeleteSprite(SlotsMinigame_Sprite *sprite)
 {
-    if (sprite->hasImageProxy == 1) {
+    if (sprite->hasImageProxy == TRUE) {
         SpriteTransfer_DeleteCharTransfer(sprite->imageProxy);
     }
 

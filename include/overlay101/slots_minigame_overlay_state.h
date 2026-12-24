@@ -4,8 +4,7 @@
 #include <nnsys.h>
 
 #include "overlay101/slots_minigame_enums.h"
-#include "overlay101/slots_minigame_overlay_state_decl.h"
-#include "overlay101/slots_minigame_sprite_resource_manager_decl.h"
+#include "overlay101/slots_minigame_sprite_resource_manager.h"
 
 #include "bg_window.h"
 #include "message.h"
@@ -14,36 +13,38 @@
 #include "string_template.h"
 #include "sys_task_manager.h"
 
-typedef struct {
+typedef struct SlotsMinigame_OverlayState SlotsMinigame_OverlayState;
+
+typedef struct SlotsMinigame_MessageBox {
     MessageLoader *messageLoader;
     StringTemplate *stringTemplate;
     Window windowBuffer[1];
     void *unk_18;
 } SlotsMinigame_MessageBox;
 
-typedef struct {
+typedef struct SlotsMinigame_SoundSequenceController {
     u32 command; // 0 No Change, 1 Stop/Pause, 2 Play
-    int isSoundSequenceChangeActive;
-    SlotsMinigame_SoundSequenceID formerSequenceID;
-    SlotsMinigame_SoundSequenceID currentSequenceID;
+    BOOL isSoundSequenceChangeActive;
+    enum SlotsMinigame_SoundSequenceID formerSequenceID;
+    enum SlotsMinigame_SoundSequenceID currentSequenceID;
     SysTask *task;
 } SlotsMinigame_SoundSequenceController;
 
-typedef struct {
+typedef struct SlotsMinigame_ReelTask {
     u32 state;
-    int done;
+    BOOL done;
     fx32 bounceOffset;
     int bounceFrame;
-    SlotsMinigame_ReelIndex reelIndex;
+    enum SlotsMinigame_ReelIndex reelIndex;
     int targetOffset;
     int remainingSteps;
     SysTask *task;
     SlotsMinigame_OverlayState *overlayState;
 } SlotsMinigame_ReelTask;
 
-typedef struct {
+typedef struct SlotsMinigame_Play_TaskArgs {
     u32 state;
-    u32 payoutCollected;
+    BOOL payoutCollected;
     int payoutFrameCounter;
     SlotsMinigame_OverlayState *overlayState;
     SysTask *task;
@@ -51,15 +52,15 @@ typedef struct {
     OverworldAnimManager *overworldAnimationManager2;
 } SlotsMinigame_Play_TaskArgs;
 
-typedef struct {
+typedef struct SlotsMinigame_AnimationManager {
     u32 animationState;
     u32 step;
-    u32 done;
-    u32 hideDisplays;
+    BOOL done;
+    BOOL hideDisplays;
     int frameCounter;
     int inputIndex;
-    SlotsMinigame_Ball ball;
-    SlotsMinigame_ClefairyVariant clefairyVariant;
+    enum SlotsMinigame_Ball ball;
+    enum SlotsMinigame_ClefairyVariant clefairyVariant;
     SlotsMinigame_OverlayState *overlayState;
     SysTask *task;
     OverworldAnimManager *ballBonusChanceManager;
@@ -72,7 +73,7 @@ typedef struct {
     OverworldAnimManager *pointingRoundPayoutCounter;
 } SlotsMinigame_AnimationManager;
 
-typedef struct {
+typedef struct SlotsMinigame_RawPaletteData {
     SlotsMinigame_OverlayState *overlayState;
     u16 reelWindowNormalPalette[16];
     u16 reelWindowHighlightedPalette[16];
@@ -84,37 +85,37 @@ typedef struct {
     u16 paylineBlendedPalettes[5][16];
 } SlotsMinigame_RawPaletteData;
 
-typedef struct UnkStruct_ov101_021D13C8_t {
+struct SlotsMinigame_OverlayState {
     u32 state;
     u32 nextState;
-    u32 isPointingRoundSpin;
+    BOOL isPointingRoundSpin;
     u32 pointingRoundSpinCount;
     u32 remainingPointingRoundSpins;
     u32 pointingRoundPayout;
     u32 continueChance; // Active continue chance for the pointing-round streak; seeded from sSlotsMinigame_PointingRound_InitialContinueChance and reduced by RollContinuePenaltyMagnitudeCheck.
     u32 pointingRoundStreak;
     u32 bestPointingRoundStreak;
-    u32 backupContinueState; // 0 = none, 1 = armed by RollBackupContinueCheck; bypasses a failed continue check.
+    BOOL backupContinueState; // FALSE = none, TRUE = armed by RollBackupContinueCheck; bypasses a failed continue check.
     u32 pointingRoundContinuePenaltyState; // 0 = none, 1 = armed by RollContinuePenaltyCheck, 2 = armed and applied this spin (forces -10), 3 = armed and expired (no reduction).
     u32 continueChanceCheckState; // Result of RollInitialContinueCheck: 0 = passed, 1 = failed.
-    u32 luckyStopActive;
-    u32 desiredSequence; // desiredSequence
+    BOOL luckyStopActive;
+    u32 desiredSequence;
     u32 reserved_38;
     u32 reserved_3C;
     u32 reserved_40;
-    SlotsMinigame_ReelSymbol winningSymbol;
+    enum SlotsMinigame_ReelSymbol winningSymbol;
     u32 winningPaylineMask;
-    SlotsMinigame_PointingRoundSymbolTier pointingRoundSymbolTier; // [0,3]
-    SlotsMinigame_Symbol targetSymbolIndex; // [0,6]
+    enum SlotsMinigame_PointingRoundSymbolTier pointingRoundSymbolTier;
+    enum SlotsMinigame_Symbol targetSymbolIndex;
     u32 inputSequence[3];
     int coins;
     int currentPayout;
     int unused_68;
     fx32 stateTimer;
-    int fullReelTargetSearch;
+    BOOL fullReelTargetSearch;
     u32 paylineFlags;
     u32 reserved_78;
-    SlotsMinigame_ButtonState buttonStates[3];
+    enum SlotsMinigame_ButtonState buttonStates[3];
     int slotMachineVariant;
     fx32 reelSpeed;
     fx32 reelPositions[3];
@@ -162,6 +163,6 @@ typedef struct UnkStruct_ov101_021D13C8_t {
     u32 backupContinueStateCount;
     u32 pointingRoundContinuePenaltyStateCount;
     int msgBoxFrame;
-} SlotsMinigame_OverlayState;
+};
 
 #endif // POKEPLATINUM_SLOTS_MINIGAME_OVERLAY_STATE_H

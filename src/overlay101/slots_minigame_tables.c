@@ -3,7 +3,7 @@
 #include <nitro.h>
 #include <string.h>
 
-const SlotsMinigame_ReelSymbol sSlotsMinigame_ReelStrips[3][21] = {
+const enum SlotsMinigame_ReelSymbol sSlotsMinigame_ReelStrips[3][21] = {
     {
         0x5,
         0x3,

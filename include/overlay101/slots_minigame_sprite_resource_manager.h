@@ -4,13 +4,13 @@
 #include <nitro/fx/fx.h>
 #include <nnsys.h>
 
-#include "overlay101/slots_minigame_sprite_resource_manager_decl.h"
-
 #include "narc.h"
 #include "sprite.h"
 
-typedef struct {
-    int hasImageProxy;
+typedef struct SlotsMinigame_SpriteResourceManager SlotsMinigame_SpriteResourceManager;
+
+typedef struct SlotsMinigame_Sprite {
+    BOOL hasImageProxy;
     Sprite *sprite;
     const NNSG2dImageProxy *imageProxy;
 } SlotsMinigame_Sprite;

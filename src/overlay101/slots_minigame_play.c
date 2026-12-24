@@ -19,7 +19,7 @@
 #include "sys_task_manager.h"
 #include "system.h"
 
-typedef enum {
+enum SlotsMinigame_Payline {
     SLOTSMINIGAME_PAYLINE_FAILURE = 0x0,
     SLOTSMINIGAME_PAYLINE_REPLAY = 0x1,
     SLOTSMINIGAME_PAYLINE_REPLAY_BONUS = 0x2,
@@ -31,9 +31,9 @@ typedef enum {
     SLOTSMINIGAME_PAYLINE_RUPEE_BONUS = 0x80,
     SLOTSMINIGAME_PAYLINE_GALACTIC_BONUS = 0x100,
     SLOTSMINIGAME_PAYLINE_RED7_BONUS = 0x200,
-} SlotsMinigame_Payline;
+};
 
-typedef enum {
+enum SlotsMinigame_PlayState {
     SLOTSMINIGAME_PLAY_INIT_ROUND = 0,
     SLOTSMINIGAME_PLAY_WAIT_FOR_WAGER,
     SLOTSMINIGAME_PLAY_CONFIRM_WAGER,
@@ -98,9 +98,9 @@ typedef enum {
     SLOTSMINIGAME_PLAY_SHOW_COIN_LIMIT_MESSAGE,
     SLOTSMINIGAME_PLAY_WAIT_FOR_MESSAGE_DISMISS,
     SLOTSMINIGAME_PLAY_EXIT,
-} SlotsMinigame_PlayState;
+};
 
-typedef enum {
+enum SlotsMinigame_DesiredSequence {
     SLOTSMINIGAME_DESIRED_SEQUENCE_LEFT_CENTRE_RIGHT = 0,
     SLOTSMINIGAME_DESIRED_SEQUENCE_LEFT_RIGHT_CENTRE,
     SLOTSMINIGAME_DESIRED_SEQUENCE_CENTRE_LEFT_RIGHT,
@@ -108,64 +108,64 @@ typedef enum {
     SLOTSMINIGAME_DESIRED_SEQUENCE_RIGHT_LEFT_CENTRE,
     SLOTSMINIGAME_DESIRED_SEQUENCE_RIGHT_CENTRE_LEFT,
     SLOTSMINIGAME_DESIRED_SEQUENCE_COUNT,
-} SlotsMinigame_DesiredSequence;
+};
 
-typedef enum {
+enum SlotsMinigame_ContinueAnimation {
     SLOTSMINIGAME_CONTINUE_ANIMATION_SHORT = 0,
     SLOTSMINIGAME_CONTINUE_ANIMATION_FULL,
     SLOTSMINIGAME_CONTINUE_ANIMATION_PIKACHU,
     SLOTSMINIGAME_CONTINUE_ANIMATION_COUNT,
-} SlotsMinigame_ContinueAnimation;
+};
 
-typedef struct {
+typedef struct SlotsMinigame_Color555 {
     u16 red : 5;
     u16 green : 5;
     u16 blue : 5;
     u16 unused : 1;
 } SlotsMinigame_Color555;
 
-typedef struct {
+typedef struct SlotsMinigame_InputSequenceVariant {
     u32 buttons[3];
-    SlotsMinigame_ClefairyAnimation clefairyAnimations[3];
+    enum SlotsMinigame_ClefairyAnimation clefairyAnimations[3];
 } SlotsMinigame_InputSequenceVariant;
 
-typedef struct {
-    SlotsMinigame_PaylineIndex payline;
+typedef struct SlotsMinigame_PlayTask_AnimationManager_UserData {
+    enum SlotsMinigame_PaylineIndex payline;
     u32 payout;
     SlotsMinigame_OverlayState *overlayState;
 } SlotsMinigame_PlayTask_AnimationManager_UserData;
 
-typedef struct {
+typedef struct SlotsMinigame_AnimationManager_Context {
     int state;
     int step;
     int done;
-    int vblankStage;
-    SlotsMinigame_PaylineIndex payline;
+    BOOL finished;
+    enum SlotsMinigame_PaylineIndex payline;
     u32 payout;
     fx32 yOffset;
     SlotsMinigame_OverlayState *overlayState;
     SlotsMinigame_RawPaletteData *rawPaletteData;
 } SlotsMinigame_AnimationManager_Context;
 
-typedef struct {
+typedef struct SlotsMinigame_PaylinePaletteAnimationContext {
     int unused_00;
     int keyframeIndex;
-    int initialized;
+    BOOL initialized;
     fx32 waitTimer;
-    SlotsMinigame_PaylineIndex unusedPayline;
+    enum SlotsMinigame_PaylineIndex unusedPayline;
     fx32 blendAmounts[5];
     SlotsMinigame_OverlayState *overlayState;
     SlotsMinigame_RawPaletteData *rawPaletteData;
 } SlotsMinigame_PaylinePaletteAnimationContext;
 
-typedef struct {
+typedef struct SlotsMinigame_PaylinePaletteKeyframe {
     u32 paylineMask;
     fx32 startValue;
     fx32 endValue;
     fx32 step;
 } SlotsMinigame_PaylinePaletteKeyframe;
 
-typedef struct {
+typedef struct SlotsMinigame_PaletteFadeTask {
     int state;
     fx32 blendAmount;
     int flashPalette;
@@ -175,96 +175,96 @@ typedef struct {
 static void SlotsMinigame_RandomizeReelPositions(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_InitReelTasks(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_DoneReelTasks(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_StartReelStop(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex);
-static void SlotsMinigame_SetReelTaskState(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex);
-static int SlotsMinigame_IsReelTaskDone(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex);
+static void SlotsMinigame_StartReelStop(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex);
+static void SlotsMinigame_SetReelTaskState(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex);
+static BOOL SlotsMinigame_IsReelTaskDone(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex);
 static void SlotsMinigame_ReelTaskCallback(SysTask *task, void *reelTask);
-static int SlotsMinigame_ReelTask_DeriveLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_ReelTask_DerivePointingRoundLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel1(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_ReelTask_FindTargetSymbolForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol);
-static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol);
-static int SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol);
-static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol);
-static int SlotsMinigame_ReelTask_FindPointingRoundTargetSymbol(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol);
+static BOOL SlotsMinigame_ReelTask_DeriveLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_ReelTask_DerivePointingRoundLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel1(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_ReelTask_FindTargetSymbolForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelSymbol symbol);
+static BOOL SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelSymbol symbol);
+static BOOL SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelSymbol symbol);
+static BOOL SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelSymbol symbol);
+static BOOL SlotsMinigame_ReelTask_FindPointingRoundTargetSymbol(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelSymbol symbol);
 static void SlotsMinigame_ReelTask_DeriveNoPayoutStop(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_ReelTask_DerivePointingRoundNoPayoutStop(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(SlotsMinigame_OverlayState *overlayState, int offset);
-static int SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(SlotsMinigame_OverlayState *overlayState, int offset, SlotsMinigame_ReelSymbol symbol);
-static int SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
-static int SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
-static int SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
-static int SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
-static int SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
-static int SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static BOOL SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(SlotsMinigame_OverlayState *overlayState, int offset);
+static BOOL SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(SlotsMinigame_OverlayState *overlayState, int offset, enum SlotsMinigame_ReelSymbol symbol);
+static BOOL SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static BOOL SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static BOOL SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static BOOL SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static BOOL SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static BOOL SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
 static int SlotsMinigame_CountStoppedReels(SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_ReelTask_AreOtherReelsSpinning(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_ReelTask_GetCandidateTargetOffsets(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int *offset0, int *offset1, int *offset2);
-static void SlotsMinigame_AdvanceReelPosition(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, fx32 delta);
-static fx32 SlotsMinigame_AdvanceReelToSymbolBoundary(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, fx32 maxDelta);
+static BOOL SlotsMinigame_ReelTask_AreOtherReelsSpinning(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_ReelTask_GetCandidateTargetOffsets(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int *offset0, int *offset1, int *offset2);
+static void SlotsMinigame_AdvanceReelPosition(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex, fx32 delta);
+static fx32 SlotsMinigame_AdvanceReelToSymbolBoundary(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex, fx32 maxDelta);
 static u32 SlotsMinigame_RandMod100(SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_UnderflowRandByWeight(u32 weight, u32 *randPointer);
-static int SlotsMinigame_NormalRound_RollBallBonusCheck(SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_NormalRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_NormalRound_RollVariantChanceCheck(SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_UnderflowRandByWeight(u32 weight, u32 *randPointer);
+static BOOL SlotsMinigame_NormalRound_RollBallBonusCheck(SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_NormalRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_NormalRound_RollVariantChanceCheck(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_PointingRound_RollTargetSymbolCheck(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_PointingRound_RollClefairyVariantCheck(SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_ClappingRound_RollLowBallBonusCheck(SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_ClappingRound_RollLowBallBonusCheck(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_ClappingRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_PointingRound_RollContinuePenaltyCheck(SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_PointingRound_RollBackupContinueCheck(SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_PointingRound_RollInitialContinueCheck(SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_PointingRound_RollContinuePenaltyCheck(SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_PointingRound_RollBackupContinueCheck(SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_PointingRound_RollInitialContinueCheck(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_PointingRound_RollContinuePenaltyMagnitudeCheck(SlotsMinigame_OverlayState *overlayState);
-static SlotsMinigame_ContinueAnimation SlotsMinigame_PointingRound_RollContinueAnimationCheck(SlotsMinigame_OverlayState *overlayState);
+static enum SlotsMinigame_ContinueAnimation SlotsMinigame_PointingRound_RollContinueAnimationCheck(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_PointingRound_DeriveDesiredSequence(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_PlayTask_StartTask(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_PlayTask_DoneTask(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_PlayTask_StartPayoutCollection(SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_PlayTask_IsPayoutCollected(SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_PlayTask_IsPayoutCollected(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args);
 static void SlotsMinigame_PlayTask_InitAnimationManagers(SlotsMinigame_Play_TaskArgs *taskArgs);
 static void SlotsMinigame_InitAnimationManagerTask(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_DoneAnimationManagerTask(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_SetAnimationState(SlotsMinigame_OverlayState *overlayState, u32 animationState);
-static int SlotsMinigame_IsAnimationDone(SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_IsAnimationDone(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_InitPointingRoundDisplays(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_FinishPointingRoundDisplays(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_LoadRawPaletteData(SlotsMinigame_OverlayState *overlayState);
-static void ov101_021D4EA4(SlotsMinigame_OverlayState *param0);
+static void ov101_021D4EA4(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_CopyPaletteBank(NNSG2dPaletteData *paletteData, int bank, u16 *outPalette);
 static void SlotsMinigame_BlendColor555(u16 colorA, u16 colorB, u16 blend, u16 *outColor);
 static void SlotsMinigame_BlendPalette(const u16 *paletteA, const u16 *paletteB, u16 blend, u16 *outPalette);
 static void SlotsMinigame_LoadPalette(SlotsMinigame_OverlayState *overlayState, u32 paletteSlot, int vramOffset, u16 *palette);
-static void SlotsMinigame_LoadPaylinePaletteNormal(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline);
-static void SlotsMinigame_LoadPaylinePaletteHighlighted(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline);
-static void SlotsMinigame_LoadPaylinePalettePointingRound(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline);
+static void SlotsMinigame_LoadPaylinePaletteNormal(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_PaylineIndex payline);
+static void SlotsMinigame_LoadPaylinePaletteHighlighted(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_PaylineIndex payline);
+static void SlotsMinigame_LoadPaylinePalettePointingRound(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_PaylineIndex payline);
 static void SlotsMinigame_LoadAllPaylinePalettesNormal(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_LoadAllPaylinePalettesHighlighted(SlotsMinigame_OverlayState *overlayState);
-static OverworldAnimManager *SlotsMinigame_PlayTask_InitOverworldAnimationManager(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex play_1_0_state, u32 payout);
-static int SlotsMinigame_PaylinePaletteAnimation_IsDone(OverworldAnimManager *animationManager);
+static OverworldAnimManager *SlotsMinigame_PlayTask_InitOverworldAnimationManager(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_PaylineIndex play_1_0_state, u32 payout);
+static BOOL SlotsMinigame_PaylinePaletteAnimation_IsDone(OverworldAnimManager *animationManager);
 static void SlotsMinigame_StartPaylinePaletteKeyframeAnimation(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_StopPaylinePaletteKeyframeAnimation(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_StartReelWindowPaletteFadeIn(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_StartReelWindowPaletteFadeOut(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_StartReelWindowPaletteFlash(SlotsMinigame_OverlayState *overlayState, int flashPalette);
 static int SlotsMinigame_GetButtonPressState(u32 buttonMask);
-static SlotsMinigame_ReelSymbol SlotsMinigame_GetSymbolFromFlags(u32 symbolFlags);
-static SlotsMinigame_ReelSymbol SlotsMinigame_CheckTopPayline(SlotsMinigame_OverlayState *overlayState);
-static SlotsMinigame_ReelSymbol SlotsMinigame_CheckMiddlePayline(SlotsMinigame_OverlayState *overlayState);
-static SlotsMinigame_ReelSymbol SlotsMinigame_CheckBottomPayline(SlotsMinigame_OverlayState *overlayState);
-static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalDownPayline(SlotsMinigame_OverlayState *overlayState);
-static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalUpPayline(SlotsMinigame_OverlayState *overlayState);
-static SlotsMinigame_ReelSymbol SlotsMinigame_GetWinningLines(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask);
-static SlotsMinigame_ReelSymbol SlotsMinigame_GetMiddleLineWin(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask);
-static SlotsMinigame_Ball SlotsMinigame_GetBallFromFlags(u32 symbolFlags);
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_GetSymbolFromFlags(u32 symbolFlags);
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_CheckTopPayline(SlotsMinigame_OverlayState *overlayState);
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_CheckMiddlePayline(SlotsMinigame_OverlayState *overlayState);
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_CheckBottomPayline(SlotsMinigame_OverlayState *overlayState);
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalDownPayline(SlotsMinigame_OverlayState *overlayState);
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalUpPayline(SlotsMinigame_OverlayState *overlayState);
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_GetWinningLines(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask);
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_GetMiddleLineWin(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask);
+static enum SlotsMinigame_Ball SlotsMinigame_GetBallFromFlags(u32 symbolFlags);
 static void SlotsMinigame_ClearInputSequence(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_AppendInputSequence(SlotsMinigame_OverlayState *overlayState, u32 button);
-static int SlotsMinigame_IsInputSequenceCorrect(SlotsMinigame_OverlayState *overlayState);
-static int SlotsMinigame_IsInputSequenceCorrectForRandom(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_SetReelWindowHighlighted(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex);
-static void SlotsMinigame_SetReelWindowNormal(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex);
+static BOOL SlotsMinigame_IsInputSequenceCorrect(SlotsMinigame_OverlayState *overlayState);
+static BOOL SlotsMinigame_IsInputSequenceCorrectForRandom(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_SetReelWindowHighlighted(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex);
+static void SlotsMinigame_SetReelWindowNormal(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex);
 static u32 SlotsMinigame_GetPayout(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_SystemTask_IterateAnimationFunctions(SysTask *sysTask, void *aniManPtr);
 static void SlotsMinigame_ReelWindowPaletteFadeInTask(SysTask *task, void *context);
@@ -307,7 +307,7 @@ static void SlotsMinigame_RandomizeReelPositions(SlotsMinigame_OverlayState *ove
     }
 }
 
-int SlotsMinigame_Play_Update(SlotsMinigame_OverlayState *overlayState)
+BOOL SlotsMinigame_Play_Update(SlotsMinigame_OverlayState *overlayState)
 {
     int v0;
 
@@ -316,10 +316,10 @@ int SlotsMinigame_Play_Update(SlotsMinigame_OverlayState *overlayState)
     } while (v0 == 1);
 
     if (v0 == 2) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
 static int SlotsMinigame_PlayState_InitRound(SlotsMinigame_OverlayState *overlayState)
@@ -328,7 +328,7 @@ static int SlotsMinigame_PlayState_InitRound(SlotsMinigame_OverlayState *overlay
     overlayState->unused_68 = 0;
     overlayState->reelSpeed = (FX32_ONE * 16);
     overlayState->paylineFlags = SLOTSMINIGAME_PAYLINE_FAILURE;
-    overlayState->isPointingRoundSpin = 0;
+    overlayState->isPointingRoundSpin = FALSE;
     overlayState->state = 1;
 
     SlotsMinigame_SetReelWindowNormal(overlayState, 0);
@@ -396,23 +396,23 @@ static int SlotsMinigame_PlayState_StartSpin(SlotsMinigame_OverlayState *overlay
 
     overlayState->spinCount++;
     overlayState->singleCoinSpinCount++;
-    overlayState->fullReelTargetSearch = 0;
+    overlayState->fullReelTargetSearch = FALSE;
 
     if (overlayState->paylineFlags & (SLOTSMINIGAME_PAYLINE_REPLAY | SLOTSMINIGAME_PAYLINE_REPLAY_BONUS | SLOTSMINIGAME_PAYLINE_PIKACHU | SLOTSMINIGAME_PAYLINE_PIKACHU_BONUS)) {
-        overlayState->fullReelTargetSearch = 1;
+        overlayState->fullReelTargetSearch = TRUE;
     }
 
-    overlayState->luckyStopActive = 0;
+    overlayState->luckyStopActive = FALSE;
 
     if (overlayState->paylineFlags != 0) {
-        if (SlotsMinigame_NormalRound_RollVariantChanceCheck(overlayState) == 0) {
+        if (SlotsMinigame_NormalRound_RollVariantChanceCheck(overlayState) == FALSE) {
             overlayState->animationManager.ball = SLOTSMINIGAME_BALL_PREMIER;
         } else {
             overlayState->animationManager.ball = SlotsMinigame_GetBallFromFlags(overlayState->paylineFlags);
             overlayState->ballBonusChanceRollCount++;
         }
 
-        overlayState->luckyStopActive = 1;
+        overlayState->luckyStopActive = TRUE;
         SlotsMinigame_SetAnimationState(overlayState, 1);
     }
 
@@ -458,8 +458,8 @@ static int SlotsMinigame_PlayState_LuckyStopInput(SlotsMinigame_OverlayState *ov
         overlayState->buttonStates[0] = 2;
         SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_Y);
 
-        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
-            overlayState->fullReelTargetSearch = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == FALSE) {
+            overlayState->fullReelTargetSearch = FALSE;
         }
 
         SlotsMinigame_SetReelWindowHighlighted(overlayState, 0);
@@ -470,8 +470,8 @@ static int SlotsMinigame_PlayState_LuckyStopInput(SlotsMinigame_OverlayState *ov
 
         SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_B);
 
-        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
-            overlayState->fullReelTargetSearch = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == FALSE) {
+            overlayState->fullReelTargetSearch = FALSE;
         }
 
         SlotsMinigame_SetReelWindowHighlighted(overlayState, 1);
@@ -481,8 +481,8 @@ static int SlotsMinigame_PlayState_LuckyStopInput(SlotsMinigame_OverlayState *ov
         overlayState->buttonStates[2] = 2;
         SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_A);
 
-        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
-            overlayState->fullReelTargetSearch = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == FALSE) {
+            overlayState->fullReelTargetSearch = FALSE;
         }
 
         SlotsMinigame_SetReelWindowHighlighted(overlayState, 2);
@@ -499,7 +499,7 @@ static int SlotsMinigame_PlayState_LuckyStopInput(SlotsMinigame_OverlayState *ov
 
 static int SlotsMinigame_PlayState_WaitForReels(SlotsMinigame_OverlayState *overlayState)
 {
-    if ((SlotsMinigame_IsReelTaskDone(overlayState, 0) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 1) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 2) == 1)) {
+    if ((SlotsMinigame_IsReelTaskDone(overlayState, 0) == TRUE) || (SlotsMinigame_IsReelTaskDone(overlayState, 1) == TRUE) || (SlotsMinigame_IsReelTaskDone(overlayState, 2) == TRUE)) {
         return 0;
     }
 
@@ -510,7 +510,7 @@ static int SlotsMinigame_PlayState_WaitForReels(SlotsMinigame_OverlayState *over
 
 static int SlotsMinigame_PlayState_NormalRound(SlotsMinigame_OverlayState *overlayState)
 {
-    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetWinningLines(overlayState, overlayState->paylineFlags, &overlayState->winningPaylineMask);
+    enum SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetWinningLines(overlayState, overlayState->paylineFlags, &overlayState->winningPaylineMask);
 
     overlayState->winningSymbol = v0;
 
@@ -581,7 +581,7 @@ static int SlotsMinigame_PlayState_NoPayoutWithSymbolFlags(SlotsMinigame_Overlay
 
 static int SlotsMinigame_PlayState_WaitForNoPayoutAnimation(SlotsMinigame_OverlayState *overlayState)
 {
-    if (SlotsMinigame_IsAnimationDone(overlayState) == 1) {
+    if (SlotsMinigame_IsAnimationDone(overlayState) == TRUE) {
         SlotsMinigame_SetAnimationState(overlayState, 0);
         overlayState->state = 0;
         return 1;
@@ -610,7 +610,7 @@ static int SlotsMinigame_PlayState_WaitForWinPayout(SlotsMinigame_OverlayState *
     if (overlayState->stateTimer == (FX32_ONE * 30)) {
         SlotsMinigame_SetAnimationState(overlayState, 2);
     } else if (overlayState->stateTimer > (FX32_ONE * 30)) {
-        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) && (SlotsMinigame_IsAnimationDone(overlayState) == 1)) {
+        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == TRUE) && (SlotsMinigame_IsAnimationDone(overlayState) == TRUE)) {
             SlotsMinigame_SetAnimationState(overlayState, 0);
             overlayState->stateTimer = 0;
             overlayState->state = 0;
@@ -640,7 +640,7 @@ static int SlotsMinigame_PlayState_WaitForNormalRoundReplaySpin(SlotsMinigame_Ov
     if (overlayState->stateTimer == (FX32_ONE * 15)) {
         SlotsMinigame_SetAnimationState(overlayState, 2);
     } else if (overlayState->stateTimer > (FX32_ONE * 15)) {
-        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) && (SlotsMinigame_IsAnimationDone(overlayState) == 1)) {
+        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == TRUE) && (SlotsMinigame_IsAnimationDone(overlayState) == TRUE)) {
             SlotsMinigame_SetAnimationState(overlayState, 0);
             overlayState->stateTimer = 0;
             overlayState->state = 3;
@@ -679,7 +679,7 @@ static int SlotsMinigame_PlayState_StartBonusFlagsAnimation(SlotsMinigame_Overla
 
 static int SlotsMinigame_PlayState_WaitForBonusFlagsAnimation(SlotsMinigame_OverlayState *overlayState)
 {
-    if (SlotsMinigame_IsAnimationDone(overlayState) == 1) {
+    if (SlotsMinigame_IsAnimationDone(overlayState) == TRUE) {
         overlayState->state = 23;
         return 1;
     }
@@ -709,7 +709,7 @@ static int SlotsMinigame_PlayState_WaitForClefairyFlagBonus(SlotsMinigame_Overla
         SlotsMinigame_SoundSequence_StartChange(overlayState, BGM_ATARI);
         SlotsMinigame_SetAnimationState(overlayState, 3);
     } else if (overlayState->stateTimer >= (FX32_ONE * 30)) {
-        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) && (SlotsMinigame_IsAnimationDone(overlayState) == 1)) {
+        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == TRUE) && (SlotsMinigame_IsAnimationDone(overlayState) == TRUE)) {
             overlayState->stateTimer = 0;
             overlayState->state = 23;
             return 1;
@@ -740,7 +740,7 @@ static int SlotsMinigame_PlayState_WaitForSymbolFlagBonus(SlotsMinigame_OverlayS
         SlotsMinigame_SetAnimationState(overlayState, 3);
         SlotsMinigame_SoundSequence_StartChange(overlayState, BGM_ATARI);
     } else if (overlayState->stateTimer >= (FX32_ONE * 8)) {
-        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) && (SlotsMinigame_IsAnimationDone(overlayState) == 1)) {
+        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == TRUE) && (SlotsMinigame_IsAnimationDone(overlayState) == TRUE)) {
             overlayState->stateTimer = 0;
             overlayState->state = 24;
             return 1;
@@ -838,16 +838,16 @@ static int SlotsMinigame_PlayState_StartClappingRoundSpin(SlotsMinigame_OverlayS
 
     overlayState->spinCount++;
     overlayState->clappingRoundSpinCount++;
-    overlayState->fullReelTargetSearch = 0;
+    overlayState->fullReelTargetSearch = FALSE;
 
     if (overlayState->paylineFlags & (SLOTSMINIGAME_PAYLINE_REPLAY | SLOTSMINIGAME_PAYLINE_REPLAY_BONUS | SLOTSMINIGAME_PAYLINE_PIKACHU | SLOTSMINIGAME_PAYLINE_PIKACHU_BONUS)) {
-        overlayState->fullReelTargetSearch = 1;
+        overlayState->fullReelTargetSearch = TRUE;
     }
 
-    overlayState->luckyStopActive = 0;
+    overlayState->luckyStopActive = FALSE;
 
     if (overlayState->paylineFlags != 0) {
-        overlayState->luckyStopActive = 1;
+        overlayState->luckyStopActive = TRUE;
     }
 
     SlotsMinigame_SetReelWindowNormal(overlayState, 0);
@@ -896,8 +896,8 @@ static int SlotsMinigame_PlayState_ClappingRoundLuckyStopInput(SlotsMinigame_Ove
 
         SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_Y);
 
-        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
-            overlayState->fullReelTargetSearch = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == FALSE) {
+            overlayState->fullReelTargetSearch = FALSE;
         }
 
         SlotsMinigame_SetReelWindowHighlighted(overlayState, 0);
@@ -907,8 +907,8 @@ static int SlotsMinigame_PlayState_ClappingRoundLuckyStopInput(SlotsMinigame_Ove
         overlayState->buttonStates[1] = 2;
         SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_B);
 
-        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
-            overlayState->fullReelTargetSearch = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == FALSE) {
+            overlayState->fullReelTargetSearch = FALSE;
         }
 
         SlotsMinigame_SetReelWindowHighlighted(overlayState, 1);
@@ -918,8 +918,8 @@ static int SlotsMinigame_PlayState_ClappingRoundLuckyStopInput(SlotsMinigame_Ove
         overlayState->buttonStates[2] = 2;
         SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_A);
 
-        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
-            overlayState->fullReelTargetSearch = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == FALSE) {
+            overlayState->fullReelTargetSearch = FALSE;
         }
 
         SlotsMinigame_SetReelWindowHighlighted(overlayState, 2);
@@ -936,7 +936,7 @@ static int SlotsMinigame_PlayState_ClappingRoundLuckyStopInput(SlotsMinigame_Ove
 
 static int SlotsMinigame_PlayState_WaitForClappingRoundReels(SlotsMinigame_OverlayState *overlayState)
 {
-    if ((SlotsMinigame_IsReelTaskDone(overlayState, 0) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 1) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 2) == 1)) {
+    if ((SlotsMinigame_IsReelTaskDone(overlayState, 0) == TRUE) || (SlotsMinigame_IsReelTaskDone(overlayState, 1) == TRUE) || (SlotsMinigame_IsReelTaskDone(overlayState, 2) == TRUE)) {
         return 0;
     }
 
@@ -947,7 +947,7 @@ static int SlotsMinigame_PlayState_WaitForClappingRoundReels(SlotsMinigame_Overl
 
 static int SlotsMinigame_PlayState_BonusClappingRound(SlotsMinigame_OverlayState *overlayState)
 {
-    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetWinningLines(overlayState, overlayState->paylineFlags, &overlayState->winningPaylineMask);
+    enum SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetWinningLines(overlayState, overlayState->paylineFlags, &overlayState->winningPaylineMask);
 
     overlayState->winningSymbol = v0;
 
@@ -1010,7 +1010,7 @@ static int SlotsMinigame_PlayState_ClappingRoundWin(SlotsMinigame_OverlayState *
 
 static int SlotsMinigame_PlayState_WaitForClappingRoundWinPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) {
+    if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == TRUE) {
         SlotsMinigame_SetAnimationState(overlayState, 7);
         overlayState->state = 25;
         return 1;
@@ -1036,7 +1036,7 @@ static int SlotsMinigame_PlayState_WaitForClappingRoundReplaySpin(SlotsMinigame_
     overlayState->stateTimer += FX32_ONE;
 
     if (overlayState->stateTimer > (FX32_ONE * 15)) {
-        if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) {
+        if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == TRUE) {
             SlotsMinigame_SetAnimationState(overlayState, 7);
             SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
 
@@ -1069,7 +1069,7 @@ static int SlotsMinigame_PlayState_ClappingRoundBigWin(SlotsMinigame_OverlayStat
 
 static int SlotsMinigame_PlayState_WaitForClappingRoundBigWinPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) {
+    if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == TRUE) {
         OverworldAnimManager_Finish(overlayState->overworldAnimationManager);
         SlotsMinigame_SetAnimationState(overlayState, 7);
         overlayState->state = 41;
@@ -1085,7 +1085,7 @@ static int SlotsMinigame_PlayState_StartPointingRound(SlotsMinigame_OverlayState
 
     overlayState->pointingRoundStreak = 0;
     overlayState->pointingRoundPayout = 0;
-    overlayState->isPointingRoundSpin = 1;
+    overlayState->isPointingRoundSpin = TRUE;
     overlayState->state = SLOTSMINIGAME_PLAY_INIT_POINTING_ROUND;
 
     return 1;
@@ -1103,12 +1103,12 @@ static int SlotsMinigame_PlayState_InitPointingRound(SlotsMinigame_OverlayState 
     SlotsMinigame_Play_InitPointingRoundPayoutNumber(overlayState, overlayState->pointingRoundStreak);
 
     overlayState->remainingPointingRoundSpins = 15 + 1;
-    overlayState->isPointingRoundSpin = 1;
-    overlayState->backupContinueState = 0;
+    overlayState->isPointingRoundSpin = TRUE;
+    overlayState->backupContinueState = FALSE;
     overlayState->pointingRoundContinuePenaltyState = 0;
     overlayState->continueChanceCheckState = 0;
 
-    if (SlotsMinigame_PointingRound_RollInitialContinueCheck(overlayState) == 0) {
+    if (SlotsMinigame_PointingRound_RollInitialContinueCheck(overlayState) == FALSE) {
         overlayState->continueChanceCheckState = 1;
     }
 
@@ -1194,8 +1194,8 @@ static int SlotsMinigame_PlayState_StartPointingRoundSpin(SlotsMinigame_OverlayS
     overlayState->spinCount++;
     overlayState->pointingRoundSpinStatCount++;
     overlayState->paylineFlags = SLOTSMINIGAME_PAYLINE_REPLAY;
-    overlayState->luckyStopActive = 1;
-    overlayState->fullReelTargetSearch = 1;
+    overlayState->luckyStopActive = TRUE;
+    overlayState->fullReelTargetSearch = TRUE;
 
     SlotsMinigame_SetReelWindowNormal(overlayState, 0);
     SlotsMinigame_SetReelWindowNormal(overlayState, 1);
@@ -1216,8 +1216,8 @@ static int SlotsMinigame_PlayState_StartPointingRoundSpin(SlotsMinigame_OverlayS
 
     Sound_PlayEffect(SEQ_SE_DP_OPEN2_sseq);
 
-    if ((overlayState->backupContinueState == 0) && (overlayState->pointingRoundContinuePenaltyState == 0)) {
-        if (SlotsMinigame_PointingRound_RollContinuePenaltyCheck(overlayState) == 1) {
+    if ((overlayState->backupContinueState == FALSE) && (overlayState->pointingRoundContinuePenaltyState == 0)) {
+        if (SlotsMinigame_PointingRound_RollContinuePenaltyCheck(overlayState) == TRUE) {
             overlayState->pointingRoundContinuePenaltyState = 1;
             overlayState->pointingRoundContinuePenaltyStateCount++;
         }
@@ -1227,13 +1227,13 @@ static int SlotsMinigame_PlayState_StartPointingRoundSpin(SlotsMinigame_OverlayS
         }
     }
 
-    if ((overlayState->backupContinueState == 0) && (overlayState->pointingRoundContinuePenaltyState == 0)) {
-        if (SlotsMinigame_PointingRound_RollBackupContinueCheck(overlayState) == 1) {
-            overlayState->backupContinueState = 1;
+    if ((overlayState->backupContinueState == FALSE) && (overlayState->pointingRoundContinuePenaltyState == 0)) {
+        if (SlotsMinigame_PointingRound_RollBackupContinueCheck(overlayState) == TRUE) {
+            overlayState->backupContinueState = TRUE;
             overlayState->backupContinueStateCount++;
         }
 
-        if (overlayState->backupContinueState == 1) {
+        if (overlayState->backupContinueState == TRUE) {
             SlotsMinigame_StartReelWindowPaletteFlash(overlayState, 0); // Flash the backup-continue palette.
         }
     }
@@ -1263,9 +1263,9 @@ static int SlotsMinigame_PlayState_PointingRoundLuckyStopInput(SlotsMinigame_Ove
         overlayState->buttonStates[0] = 2;
         SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_Y);
 
-        if (SlotsMinigame_IsInputSequenceCorrectForRandom(overlayState) == 0) {
-            overlayState->fullReelTargetSearch = 0;
-            overlayState->luckyStopActive = 0;
+        if (SlotsMinigame_IsInputSequenceCorrectForRandom(overlayState) == FALSE) {
+            overlayState->fullReelTargetSearch = FALSE;
+            overlayState->luckyStopActive = FALSE;
         }
 
         SlotsMinigame_SetReelWindowHighlighted(overlayState, 0);
@@ -1275,9 +1275,9 @@ static int SlotsMinigame_PlayState_PointingRoundLuckyStopInput(SlotsMinigame_Ove
         overlayState->buttonStates[1] = 2;
         SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_B);
 
-        if (SlotsMinigame_IsInputSequenceCorrectForRandom(overlayState) == 0) {
-            overlayState->fullReelTargetSearch = 0;
-            overlayState->luckyStopActive = 0;
+        if (SlotsMinigame_IsInputSequenceCorrectForRandom(overlayState) == FALSE) {
+            overlayState->fullReelTargetSearch = FALSE;
+            overlayState->luckyStopActive = FALSE;
         }
 
         SlotsMinigame_SetReelWindowHighlighted(overlayState, 1);
@@ -1287,9 +1287,9 @@ static int SlotsMinigame_PlayState_PointingRoundLuckyStopInput(SlotsMinigame_Ove
         overlayState->buttonStates[2] = 2;
         SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_A);
 
-        if (SlotsMinigame_IsInputSequenceCorrectForRandom(overlayState) == 0) {
-            overlayState->fullReelTargetSearch = 0;
-            overlayState->luckyStopActive = 0;
+        if (SlotsMinigame_IsInputSequenceCorrectForRandom(overlayState) == FALSE) {
+            overlayState->fullReelTargetSearch = FALSE;
+            overlayState->luckyStopActive = FALSE;
         }
 
         SlotsMinigame_SetReelWindowHighlighted(overlayState, 2);
@@ -1306,7 +1306,7 @@ static int SlotsMinigame_PlayState_PointingRoundLuckyStopInput(SlotsMinigame_Ove
 
 static int SlotsMinigame_PlayState_WaitForPointingRoundReels(SlotsMinigame_OverlayState *overlayState)
 {
-    if ((SlotsMinigame_IsReelTaskDone(overlayState, 0) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 1) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 2) == 1)) {
+    if ((SlotsMinigame_IsReelTaskDone(overlayState, 0) == TRUE) || (SlotsMinigame_IsReelTaskDone(overlayState, 1) == TRUE) || (SlotsMinigame_IsReelTaskDone(overlayState, 2) == TRUE)) {
         return 0;
     }
 
@@ -1317,7 +1317,7 @@ static int SlotsMinigame_PlayState_WaitForPointingRoundReels(SlotsMinigame_Overl
 
 static int SlotsMinigame_PlayState_BonusPointingRound(SlotsMinigame_OverlayState *overlayState)
 {
-    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetMiddleLineWin(overlayState, overlayState->paylineFlags, &overlayState->winningPaylineMask);
+    enum SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetMiddleLineWin(overlayState, overlayState->paylineFlags, &overlayState->winningPaylineMask);
 
     overlayState->winningSymbol = v0;
 
@@ -1345,7 +1345,7 @@ static int SlotsMinigame_PlayState_PointingRoundNoPayout(SlotsMinigame_OverlaySt
     SlotsMinigame_SetAnimationState(overlayState, 7);
 
     if ((int)overlayState->remainingPointingRoundSpins <= 1) {
-        overlayState->state = 54; // State 54: EndPointingRoundSpins.
+        overlayState->state = SLOTSMINIGAME_PLAY_END_POINTING_ROUND_SPINS;
     } else {
         overlayState->state = SLOTSMINIGAME_PLAY_INIT_POINTING_ROUND_SPIN;
     }
@@ -1369,14 +1369,14 @@ static int SlotsMinigame_PlayState_PointingRoundWin(SlotsMinigame_OverlayState *
 
 static int SlotsMinigame_PlayState_WaitForPointingRoundPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 0) {
+    if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == FALSE) {
         return 0;
     }
 
     SlotsMinigame_SetAnimationState(overlayState, 7);
 
     if ((int)overlayState->remainingPointingRoundSpins <= 1) {
-        overlayState->state = 54; // State 54: EndPointingRoundSpins.
+        overlayState->state = SLOTSMINIGAME_PLAY_END_POINTING_ROUND_SPINS;
     } else {
         overlayState->state = SLOTSMINIGAME_PLAY_INIT_POINTING_ROUND_SPIN;
     }
@@ -1389,24 +1389,24 @@ static int SlotsMinigame_PlayState_EndPointingRoundSpins(SlotsMinigame_OverlaySt
     overlayState->remainingPointingRoundSpins--;
     GF_ASSERT(overlayState->remainingPointingRoundSpins == 0);
 
-    if ((overlayState->continueChanceCheckState == 1) && (overlayState->backupContinueState == 0)) {
+    if ((overlayState->continueChanceCheckState == 1) && (overlayState->backupContinueState == FALSE)) {
         SlotsMinigame_SetAnimationState(overlayState, 8);
         overlayState->state = SLOTSMINIGAME_PLAY_FINISH_POINTING_ROUND;
         return 0;
     }
 
-    overlayState->state = 55; // State 55: ResolvePointingRoundContinue.
+    overlayState->state = SLOTSMINIGAME_PLAY_RESOLVE_POINTING_ROUND_CONTINUE;
     return 1;
 }
 
 static int SlotsMinigame_PlayState_ResolvePointingRoundContinue(SlotsMinigame_OverlayState *overlayState)
 {
-    SlotsMinigame_ContinueAnimation v0;
+    enum SlotsMinigame_ContinueAnimation v0;
 
     SlotsMinigame_PointingRound_RollContinuePenaltyMagnitudeCheck(overlayState);
     v0 = SlotsMinigame_PointingRound_RollContinueAnimationCheck(overlayState);
 
-    if (overlayState->backupContinueState == 1) {
+    if (overlayState->backupContinueState == TRUE) {
         v0 = SLOTSMINIGAME_CONTINUE_ANIMATION_PIKACHU;
     }
 
@@ -1418,7 +1418,7 @@ static int SlotsMinigame_PlayState_ResolvePointingRoundContinue(SlotsMinigame_Ov
 
     if (v0 == SLOTSMINIGAME_CONTINUE_ANIMATION_FULL) {
         SlotsMinigame_SetAnimationState(overlayState, 12);
-        overlayState->state = 57; // State 57: WaitForPointingRoundContinueAnimationFull.
+        overlayState->state = SLOTSMINIGAME_PLAY_WAIT_FOR_POINTING_ROUND_CONTINUE_ANIMATION_FULL;
         return 0;
     }
 
@@ -1430,7 +1430,7 @@ static int SlotsMinigame_PlayState_ResolvePointingRoundContinue(SlotsMinigame_Ov
 
 static int SlotsMinigame_PlayState_WaitForPointingRoundContinueAnimationPikachu(SlotsMinigame_OverlayState *overlayState)
 {
-    if (SlotsMinigame_IsAnimationDone(overlayState) == 0) {
+    if (SlotsMinigame_IsAnimationDone(overlayState) == FALSE) {
         return 0;
     }
 
@@ -1440,7 +1440,7 @@ static int SlotsMinigame_PlayState_WaitForPointingRoundContinueAnimationPikachu(
 
 static int SlotsMinigame_PlayState_WaitForPointingRoundContinueAnimationFull(SlotsMinigame_OverlayState *overlayState)
 {
-    if (SlotsMinigame_IsAnimationDone(overlayState) == 0) {
+    if (SlotsMinigame_IsAnimationDone(overlayState) == FALSE) {
         return 0;
     }
 
@@ -1450,7 +1450,7 @@ static int SlotsMinigame_PlayState_WaitForPointingRoundContinueAnimationFull(Slo
 
 static int SlotsMinigame_PlayState_FinishPointingRound(SlotsMinigame_OverlayState *overlayState)
 {
-    if (SlotsMinigame_IsAnimationDone(overlayState) == 0) {
+    if (SlotsMinigame_IsAnimationDone(overlayState) == FALSE) {
         return 0;
     }
 
@@ -1594,18 +1594,18 @@ static void SlotsMinigame_DoneReelTasks(SlotsMinigame_OverlayState *overlayState
     } while (v0 < 3);
 }
 
-static void SlotsMinigame_StartReelStop(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex)
+static void SlotsMinigame_StartReelStop(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex)
 {
     overlayState->reelTasks[reelIndex].state = 1;
-    overlayState->reelTasks[reelIndex].done = 1;
+    overlayState->reelTasks[reelIndex].done = TRUE;
 }
 
-static void SlotsMinigame_SetReelTaskState(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex)
+static void SlotsMinigame_SetReelTaskState(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex)
 {
     overlayState->reelTasks[reelIndex].state = 2;
 }
 
-static int SlotsMinigame_IsReelTaskDone(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex)
+static BOOL SlotsMinigame_IsReelTaskDone(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex)
 {
     return overlayState->reelTasks[reelIndex].done;
 }
@@ -1637,20 +1637,20 @@ static int SlotsMinigame_ReelTask_Stop(SlotsMinigame_ReelTask *reelTask, SlotsMi
     reelTask->targetOffset = 0;
     reelTask->remainingSteps = 0;
 
-    if (overlayState->luckyStopActive == 1) {
-        if (overlayState->isPointingRoundSpin == 0) {
-            if (SlotsMinigame_ReelTask_DeriveLuckyStopTarget(reelTask, overlayState) == 0) {
+    if (overlayState->luckyStopActive == TRUE) {
+        if (overlayState->isPointingRoundSpin == FALSE) {
+            if (SlotsMinigame_ReelTask_DeriveLuckyStopTarget(reelTask, overlayState) == FALSE) {
                 SlotsMinigame_ReelTask_DeriveNoPayoutStop(reelTask, overlayState);
-                overlayState->luckyStopActive = 0;
+                overlayState->luckyStopActive = FALSE;
             }
         } else {
-            if (SlotsMinigame_ReelTask_DerivePointingRoundLuckyStopTarget(reelTask, overlayState) == 0) {
+            if (SlotsMinigame_ReelTask_DerivePointingRoundLuckyStopTarget(reelTask, overlayState) == FALSE) {
                 SlotsMinigame_ReelTask_DerivePointingRoundNoPayoutStop(reelTask, overlayState);
-                overlayState->luckyStopActive = 0;
+                overlayState->luckyStopActive = FALSE;
             }
         }
     } else {
-        if (overlayState->isPointingRoundSpin == 0) {
+        if (overlayState->isPointingRoundSpin == FALSE) {
             SlotsMinigame_ReelTask_DeriveNoPayoutStop(reelTask, overlayState);
         } else {
             SlotsMinigame_ReelTask_DerivePointingRoundNoPayoutStop(reelTask, overlayState);
@@ -1664,12 +1664,12 @@ static int SlotsMinigame_ReelTask_Bounce(SlotsMinigame_ReelTask *reelTask, Slots
 {
     fx32 v0, v1;
     int v2 = reelTask->reelIndex;
-    int v3 = 0;
+    BOOL v3 = FALSE;
 
     v0 = overlayState->reelPositions[v2] % (FX32_ONE * 32);
 
     if (v0) {
-        v3 = 1;
+        v3 = TRUE;
         v1 = overlayState->reelSpeed;
 
         if (v0 < v1) {
@@ -1678,7 +1678,7 @@ static int SlotsMinigame_ReelTask_Bounce(SlotsMinigame_ReelTask *reelTask, Slots
 
         v0 = SlotsMinigame_AdvanceReelToSymbolBoundary(overlayState, v2, v1);
     } else if (reelTask->remainingSteps) {
-        v3 = 1;
+        v3 = TRUE;
         reelTask->remainingSteps--;
         SlotsMinigame_AdvanceReelPosition(overlayState, v2, overlayState->reelSpeed);
         v0 = overlayState->reelPositions[v2] % (FX32_ONE * 32);
@@ -1696,7 +1696,7 @@ static int SlotsMinigame_ReelTask_Bounce(SlotsMinigame_ReelTask *reelTask, Slots
         reelTask->bounceFrame = 0;
         reelTask->state++;
 
-        if (v3 == 0) {
+        if (v3 == FALSE) {
             return 1;
         }
     }
@@ -1718,7 +1718,7 @@ static int SlotsMinigame_ReelTask_Done(SlotsMinigame_ReelTask *reelTask, SlotsMi
 
     if (reelTask->bounceOffset == 0) {
         reelTask->state = 0;
-        reelTask->done = 0;
+        reelTask->done = FALSE;
         overlayState->reelYOffsets[v0] = 0;
     }
 
@@ -1733,10 +1733,10 @@ static int (*const sSlotsMinigame_ReelTaskFuncs[5])(SlotsMinigame_ReelTask *, Sl
     SlotsMinigame_ReelTask_Done,
 };
 
-static int SlotsMinigame_ReelTask_DeriveLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_ReelTask_DeriveLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
     if (overlayState->paylineFlags == 0) {
-        return 0;
+        return FALSE;
     }
 
     switch (reelTask->reelIndex) {
@@ -1749,67 +1749,67 @@ static int SlotsMinigame_ReelTask_DeriveLuckyStopTarget(SlotsMinigame_ReelTask *
     }
 
     GF_ASSERT(FALSE);
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_DerivePointingRoundLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_ReelTask_DerivePointingRoundLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
     if (overlayState->paylineFlags == 0) {
-        return 0;
+        return FALSE;
     }
 
     {
-        SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
+        enum SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
         return SlotsMinigame_ReelTask_FindPointingRoundTargetSymbol(reelTask, overlayState, v0);
     }
 }
 
-static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
+    enum SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
 
     if (v0 == 6) {
-        return 0;
+        return FALSE;
     }
 
-    if (SlotsMinigame_ReelTask_AreOtherReelsSpinning(reelTask, overlayState) == 1) {
+    if (SlotsMinigame_ReelTask_AreOtherReelsSpinning(reelTask, overlayState) == TRUE) {
         return SlotsMinigame_ReelTask_FindTargetSymbolForReel0(reelTask, overlayState, v0);
     }
 
     return SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel0(reelTask, overlayState, v0);
 }
 
-static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel1(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel1(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
+    enum SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
 
     if (v0 == 6) {
-        return 0;
+        return FALSE;
     }
 
-    if (SlotsMinigame_ReelTask_AreOtherReelsSpinning(reelTask, overlayState) == 1) {
+    if (SlotsMinigame_ReelTask_AreOtherReelsSpinning(reelTask, overlayState) == TRUE) {
         return SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(reelTask, overlayState, v0);
     }
 
     return SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(reelTask, overlayState, v0);
 }
 
-static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
+    enum SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
 
     if (v0 == 6) {
-        return 0;
+        return FALSE;
     }
 
-    if (SlotsMinigame_ReelTask_AreOtherReelsSpinning(reelTask, overlayState) == 1) {
+    if (SlotsMinigame_ReelTask_AreOtherReelsSpinning(reelTask, overlayState) == TRUE) {
         return SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(reelTask, overlayState, v0);
     }
 
     return SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(reelTask, overlayState, v0);
 }
 
-static int SlotsMinigame_ReelTask_FindTargetSymbolForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol)
+static BOOL SlotsMinigame_ReelTask_FindTargetSymbolForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelSymbol symbol)
 {
     int v0, v1, v2, v3, v4;
     int v5 = reelTask->reelIndex;
@@ -1817,10 +1817,10 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolForReel0(SlotsMinigame_ReelTas
     for (v0 = 1; v0 <= 3; v0++) {
         if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v5, v0) == symbol) {
             for (v1 = 0; (v0 + v1) <= 3; v1++) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v1, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v1, symbol) == TRUE) {
                     reelTask->targetOffset = v0 + v1;
                     reelTask->remainingSteps = v1;
-                    return 1;
+                    return TRUE;
                 }
             }
         }
@@ -1828,7 +1828,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolForReel0(SlotsMinigame_ReelTas
 
     v2 = 4;
 
-    if (overlayState->fullReelTargetSearch == 1) {
+    if (overlayState->fullReelTargetSearch == TRUE) {
         v2 = 21;
     }
 
@@ -1837,123 +1837,123 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolForReel0(SlotsMinigame_ReelTas
     for (v0 = 1; v0 <= v2; v0++) {
         if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v5, 1 - v0) == symbol) {
             for (v1 = 0; v1 < 3; v1++) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0 + v1, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0 + v1, symbol) == TRUE) {
                     if (v1 == 0) {
                         v3 = v4 % 4;
 
-                        if ((v3 == 0) && (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0 + 2, symbol) == 1)) {
+                        if ((v3 == 0) && (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0 + 2, symbol) == TRUE)) {
                             reelTask->targetOffset = 3;
                             reelTask->remainingSteps = v0 + 2;
-                            return 1;
+                            return TRUE;
                         }
                     } else if (v1 == 1) {
                         v3 = v4 % 6;
 
-                        if ((v3 < 2) && (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0 + 2, symbol) == 1)) {
+                        if ((v3 < 2) && (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0 + 2, symbol) == TRUE)) {
                             reelTask->targetOffset = 3;
                             reelTask->remainingSteps = v0 + 2;
-                            return 1;
+                            return TRUE;
                         }
                     }
 
                     reelTask->targetOffset = 1 + v1;
                     reelTask->remainingSteps = v0 + v1;
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol)
+static BOOL SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelSymbol symbol)
 {
     int v0, v1, v2, v3, v4, v5;
     int v6 = reelTask->reelIndex;
 
-    if (SlotsMinigame_ReelTask_GetCandidateTargetOffsets(reelTask, overlayState, &v2, &v3, &v4) == 0) {
-        return 0;
+    if (SlotsMinigame_ReelTask_GetCandidateTargetOffsets(reelTask, overlayState, &v2, &v3, &v4) == FALSE) {
+        return FALSE;
     }
 
-    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, 0, symbol) == 1) {
+    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, 0, symbol) == TRUE) {
         if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2) == symbol) {
             reelTask->targetOffset = v2;
             reelTask->remainingSteps = 0;
-            return 1;
+            return TRUE;
         }
 
         if ((v3 != 0) && (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3) == symbol)) {
             reelTask->targetOffset = v3;
             reelTask->remainingSteps = 0;
-            return 1;
+            return TRUE;
         }
 
         if ((v4 != 0) && (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v4) == symbol)) {
             reelTask->targetOffset = v4;
             reelTask->remainingSteps = 0;
-            return 1;
+            return TRUE;
         }
     }
 
     v5 = 4;
 
-    if (overlayState->fullReelTargetSearch == 1) {
+    if (overlayState->fullReelTargetSearch == TRUE) {
         v5 = 21;
     }
 
     if (v3 == 0) {
         for (v0 = 1; v0 <= v5; v0++) {
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                     reelTask->targetOffset = v2;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
         }
 
-        return 0;
+        return FALSE;
     }
 
     if (v4 == 0) {
         for (v0 = 1; v0 <= v5; v0++) {
             if (v0 & 0x1) {
                 if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
-                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                         reelTask->targetOffset = v2;
                         reelTask->remainingSteps = v0;
-                        return 1;
+                        return TRUE;
                     }
                 }
 
                 if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3 - v0) == symbol) {
-                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                         reelTask->targetOffset = v3;
                         reelTask->remainingSteps = v0;
-                        return 1;
+                        return TRUE;
                     }
                 }
             } else {
                 if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3 - v0) == symbol) {
-                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                         reelTask->targetOffset = v3;
                         reelTask->remainingSteps = v0;
-                        return 1;
+                        return TRUE;
                     }
                 }
 
                 if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
-                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                         reelTask->targetOffset = v2;
                         reelTask->remainingSteps = v0;
-                        return 1;
+                        return TRUE;
                     }
                 }
             }
         }
 
-        return 0;
+        return FALSE;
     }
 
     for (v0 = 1; v0 <= v5; v0++) {
@@ -1961,75 +1961,75 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel0(SlotsMin
 
         if (v7 == 0) {
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                     reelTask->targetOffset = v2;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
 
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3 - v0) == symbol) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                     reelTask->targetOffset = v3;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
 
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v4 - v0) == symbol) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                     reelTask->targetOffset = v4;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
         } else if (v7 == 1) {
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3 - v0) == symbol) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                     reelTask->targetOffset = v3;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
 
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                     reelTask->targetOffset = v2;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
         } else {
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v4 - v0) == symbol) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                     reelTask->targetOffset = v4;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
 
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                     reelTask->targetOffset = v2;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
 
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3 - v0) == symbol) {
-                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == TRUE) {
                     reelTask->targetOffset = v3;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
         }
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol)
+static BOOL SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelSymbol symbol)
 {
     int v0, v1, v2;
     int v3 = reelTask->reelIndex;
@@ -2038,13 +2038,13 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(SlotsMinigame_Reel
         if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v3, v0) == symbol) {
             reelTask->targetOffset = v0;
             reelTask->remainingSteps = 0;
-            return 1;
+            return TRUE;
         }
     }
 
     v2 = 4;
 
-    if (overlayState->fullReelTargetSearch == 1) {
+    if (overlayState->fullReelTargetSearch == TRUE) {
         v2 = 21;
     }
 
@@ -2055,53 +2055,53 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(SlotsMinigame_Reel
             if (v1 == 1) {
                 reelTask->targetOffset = 3;
                 reelTask->remainingSteps = v0 + 2;
-                return 1;
+                return TRUE;
             }
 
             if ((v1 == 2) || (v1 == 3)) {
                 reelTask->targetOffset = 2;
                 reelTask->remainingSteps = v0 + 1;
-                return 1;
+                return TRUE;
             }
 
             reelTask->targetOffset = 1;
             reelTask->remainingSteps = v0;
-            return 1;
+            return TRUE;
         }
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol)
+static BOOL SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelSymbol symbol)
 {
     int v0, v1, v2, v3, v4, v5, v6 = 4, v7 = reelTask->reelIndex;
 
-    if (SlotsMinigame_ReelTask_GetCandidateTargetOffsets(reelTask, overlayState, &v3, &v4, &v5) == 0) {
-        return 0;
+    if (SlotsMinigame_ReelTask_GetCandidateTargetOffsets(reelTask, overlayState, &v3, &v4, &v5) == FALSE) {
+        return FALSE;
     }
 
     if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3) == symbol) {
         reelTask->targetOffset = v3;
         reelTask->remainingSteps = 0;
-        return 1;
+        return TRUE;
     }
 
     if ((v4 != 0) && (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4) == symbol)) {
         reelTask->targetOffset = v4;
         reelTask->remainingSteps = 0;
-        return 1;
+        return TRUE;
     }
 
     if ((v5 != 0) && (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v5) == symbol)) {
         reelTask->targetOffset = v5;
         reelTask->remainingSteps = 0;
-        return 1;
+        return TRUE;
     }
 
     v6 = 4;
 
-    if (overlayState->fullReelTargetSearch == 1) {
+    if (overlayState->fullReelTargetSearch == TRUE) {
         v6 = 21;
     }
 
@@ -2110,11 +2110,11 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
                 reelTask->targetOffset = v3;
                 reelTask->remainingSteps = v0;
-                return 1;
+                return TRUE;
             }
         }
 
-        return 0;
+        return FALSE;
     }
 
     v2 = (int)overlayState->reelOffsets[v7];
@@ -2125,7 +2125,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
                 if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
                     reelTask->targetOffset = v3;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
 
@@ -2133,7 +2133,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
                 if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4 - v0) == symbol) {
                     reelTask->targetOffset = v4;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
         } else {
@@ -2141,7 +2141,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
                 if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4 - v0) == symbol) {
                     reelTask->targetOffset = v4;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
 
@@ -2149,12 +2149,12 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
                 if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
                     reelTask->targetOffset = v3;
                     reelTask->remainingSteps = v0;
-                    return 1;
+                    return TRUE;
                 }
             }
         }
 
-        return 0;
+        return FALSE;
     }
 
     v2 %= 3;
@@ -2164,7 +2164,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
                 reelTask->targetOffset = v3;
                 reelTask->remainingSteps = v0;
-                return 1;
+                return TRUE;
             }
         }
 
@@ -2172,7 +2172,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4 - v0) == symbol) {
                 reelTask->targetOffset = v4;
                 reelTask->remainingSteps = v0;
-                return 1;
+                return TRUE;
             }
         }
 
@@ -2180,7 +2180,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v5 - v0) == symbol) {
                 reelTask->targetOffset = v5;
                 reelTask->remainingSteps = v0;
-                return 1;
+                return TRUE;
             }
         }
     } else if (v2 == 1) {
@@ -2188,7 +2188,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4 - v0) == symbol) {
                 reelTask->targetOffset = v4;
                 reelTask->remainingSteps = v0;
-                return 1;
+                return TRUE;
             }
         }
 
@@ -2196,7 +2196,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v5 - v0) == symbol) {
                 reelTask->targetOffset = v5;
                 reelTask->remainingSteps = v0;
-                return 1;
+                return TRUE;
             }
         }
 
@@ -2204,7 +2204,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
                 reelTask->targetOffset = v3;
                 reelTask->remainingSteps = v0;
-                return 1;
+                return TRUE;
             }
         }
     } else {
@@ -2212,7 +2212,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v5 - v0) == symbol) {
                 reelTask->targetOffset = v5;
                 reelTask->remainingSteps = v0;
-                return 1;
+                return TRUE;
             }
         }
 
@@ -2220,7 +2220,7 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
                 reelTask->targetOffset = v3;
                 reelTask->remainingSteps = v0;
-                return 1;
+                return TRUE;
             }
         }
 
@@ -2228,22 +2228,22 @@ static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(Slots
             if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4 - v0) == symbol) {
                 reelTask->targetOffset = v4;
                 reelTask->remainingSteps = v0;
-                return 1;
+                return TRUE;
             }
         }
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_FindPointingRoundTargetSymbol(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol)
+static BOOL SlotsMinigame_ReelTask_FindPointingRoundTargetSymbol(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelSymbol symbol)
 {
     int v0, v1, v2;
     int v3 = reelTask->reelIndex;
 
     v2 = 4;
 
-    if (overlayState->fullReelTargetSearch == 1) {
+    if (overlayState->fullReelTargetSearch == TRUE) {
         v2 = 21;
     }
 
@@ -2251,11 +2251,11 @@ static int SlotsMinigame_ReelTask_FindPointingRoundTargetSymbol(SlotsMinigame_Re
         if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v3, 2 - v0) == symbol) {
             reelTask->targetOffset = 2;
             reelTask->remainingSteps = v0;
-            return 1;
+            return TRUE;
         }
     }
 
-    return 0;
+    return FALSE;
 }
 
 static void SlotsMinigame_ReelTask_DeriveNoPayoutStop(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
@@ -2270,7 +2270,7 @@ static void SlotsMinigame_ReelTask_DeriveNoPayoutStop(SlotsMinigame_ReelTask *re
 
     if ((reelTask->reelIndex == 0) && (v1 < 2)) {
         for (v0 = 0; v0 <= 21; v0++) {
-            if (SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(overlayState, v0) == 0) {
+            if (SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(overlayState, v0) == FALSE) {
                 reelTask->remainingSteps = v0;
                 return;
             }
@@ -2283,7 +2283,7 @@ static void SlotsMinigame_ReelTask_DeriveNoPayoutStop(SlotsMinigame_ReelTask *re
     switch (reelTask->reelIndex) {
     case 0:
         for (v0 = 1; v0 <= 21; v0++) {
-            if (SlotsMinigame_ReelTask_WouldReel0StopWin(reelTask, overlayState, v0) == 0) {
+            if (SlotsMinigame_ReelTask_WouldReel0StopWin(reelTask, overlayState, v0) == FALSE) {
                 reelTask->remainingSteps = v0;
                 return;
             }
@@ -2293,7 +2293,7 @@ static void SlotsMinigame_ReelTask_DeriveNoPayoutStop(SlotsMinigame_ReelTask *re
         return;
     case 1:
         for (v0 = 1; v0 <= 21; v0++) {
-            if (SlotsMinigame_ReelTask_WouldReel1StopWin(reelTask, overlayState, v0) == 0) {
+            if (SlotsMinigame_ReelTask_WouldReel1StopWin(reelTask, overlayState, v0) == FALSE) {
                 reelTask->remainingSteps = v0;
                 return;
             }
@@ -2304,7 +2304,7 @@ static void SlotsMinigame_ReelTask_DeriveNoPayoutStop(SlotsMinigame_ReelTask *re
         break;
     case 2:
         for (v0 = 1; v0 <= 21; v0++) {
-            if (SlotsMinigame_ReelTask_WouldReel2StopWin(reelTask, overlayState, v0) == 0) {
+            if (SlotsMinigame_ReelTask_WouldReel2StopWin(reelTask, overlayState, v0) == FALSE) {
                 reelTask->remainingSteps = v0;
                 return;
             }
@@ -2341,7 +2341,7 @@ static void SlotsMinigame_ReelTask_DerivePointingRoundNoPayoutStop(SlotsMinigame
     switch (reelTask->reelIndex) {
     case 0:
         for (v0 = 0; v0 < 21; v0++) {
-            if (SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine(reelTask, overlayState, v0) == 0) {
+            if (SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine(reelTask, overlayState, v0) == FALSE) {
                 reelTask->remainingSteps = v0;
                 return;
             }
@@ -2351,7 +2351,7 @@ static void SlotsMinigame_ReelTask_DerivePointingRoundNoPayoutStop(SlotsMinigame
         return;
     case 1:
         for (v0 = 0; v0 <= 21; v0++) {
-            if (SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine(reelTask, overlayState, v0) == 0) {
+            if (SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine(reelTask, overlayState, v0) == FALSE) {
                 reelTask->remainingSteps = v0;
                 return;
             }
@@ -2361,7 +2361,7 @@ static void SlotsMinigame_ReelTask_DerivePointingRoundNoPayoutStop(SlotsMinigame
         return;
     case 2:
         for (v0 = 0; v0 <= 21; v0++) {
-            if (SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine(reelTask, overlayState, v0) == 0) {
+            if (SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine(reelTask, overlayState, v0) == FALSE) {
                 reelTask->remainingSteps = v0;
                 return;
             }
@@ -2388,37 +2388,37 @@ static int SlotsMinigame_CountStoppedReels(SlotsMinigame_OverlayState *overlaySt
     return v1;
 }
 
-static int SlotsMinigame_ReelTask_AreOtherReelsSpinning(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_ReelTask_AreOtherReelsSpinning(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
     switch (reelTask->reelIndex) {
     case 0:
         if ((overlayState->buttonStates[1] != 1) || (overlayState->buttonStates[2] != 1)) {
-            return 0;
+            return FALSE;
         }
 
         break;
     case 1:
         if ((overlayState->buttonStates[0] != 1) || (overlayState->buttonStates[2] != 1)) {
-            return 0;
+            return FALSE;
         }
 
         break;
     case 2:
         if ((overlayState->buttonStates[0] != 1) || (overlayState->buttonStates[1] != 1)) {
-            return 0;
+            return FALSE;
         }
 
         break;
     }
 
-    return 1;
+    return TRUE;
 }
 
-static int SlotsMinigame_ReelTask_GetCandidateTargetOffsets(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int *offset0, int *offset1, int *offset2)
+static BOOL SlotsMinigame_ReelTask_GetCandidateTargetOffsets(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int *offset0, int *offset1, int *offset2)
 {
-    SlotsMinigame_ButtonState v0 = overlayState->buttonStates[0];
-    SlotsMinigame_ButtonState v1 = overlayState->buttonStates[1];
-    SlotsMinigame_ButtonState v2 = overlayState->buttonStates[2];
+    enum SlotsMinigame_ButtonState v0 = overlayState->buttonStates[0];
+    enum SlotsMinigame_ButtonState v1 = overlayState->buttonStates[1];
+    enum SlotsMinigame_ButtonState v2 = overlayState->buttonStates[2];
     SlotsMinigame_ReelTask *v3 = &overlayState->reelTasks[0];
     SlotsMinigame_ReelTask *v4 = &overlayState->reelTasks[1];
     SlotsMinigame_ReelTask *v5 = &overlayState->reelTasks[2];
@@ -2435,16 +2435,16 @@ static int SlotsMinigame_ReelTask_GetCandidateTargetOffsets(SlotsMinigame_ReelTa
         if ((v1 != 1) && (v2 != 1)) {
             if (v7 == v8) {
                 *offset0 = v7;
-                return 1;
+                return TRUE;
             }
 
             if (v8 == 1) {
                 *offset0 = 3;
-                return 1;
+                return TRUE;
             }
 
             *offset0 = 1;
-            return 1;
+            return TRUE;
         }
 
         if (v1 != 1) {
@@ -2452,68 +2452,68 @@ static int SlotsMinigame_ReelTask_GetCandidateTargetOffsets(SlotsMinigame_ReelTa
                 *offset0 = 1;
                 *offset1 = 2;
                 *offset2 = 3;
-                return 1;
+                return TRUE;
             }
 
             *offset0 = v7;
-            return 1;
+            return TRUE;
         }
 
         if (v8 == 2) {
             *offset0 = v8;
-            return 1;
+            return TRUE;
         }
 
         *offset0 = 1;
         *offset1 = 3;
-        return 1;
+        return TRUE;
     case 1:
         if ((v0 != 1) && (v2 != 1)) {
             if (v6 == v8) {
                 *offset0 = v6;
-                return 1;
+                return TRUE;
             }
 
             *offset0 = 2;
-            return 1;
+            return TRUE;
         }
 
         if (v0 != 1) {
             if (v6 == 2) {
                 *offset0 = 2;
-                return 1;
+                return TRUE;
             }
 
             if (v6 == 1) {
                 *offset0 = 1;
                 *offset1 = 2;
-                return 1;
+                return TRUE;
             }
 
             *offset0 = 2;
             *offset1 = 3;
-            return 1;
+            return TRUE;
         }
 
         if (v8 == 2) {
             *offset0 = 2;
-            return 1;
+            return TRUE;
         }
 
         if (v8 == 1) {
             *offset0 = 1;
             *offset1 = 2;
-            return 1;
+            return TRUE;
         }
 
         *offset0 = 2;
         *offset1 = 3;
-        return 1;
+        return TRUE;
     case 2:
         if ((v0 != 1) && (v1 != 1)) {
             if (v6 == v7) {
                 *offset0 = v6;
-                return 1;
+                return TRUE;
             }
 
             if (v6 == 1) {
@@ -2522,72 +2522,72 @@ static int SlotsMinigame_ReelTask_GetCandidateTargetOffsets(SlotsMinigame_ReelTa
                 *offset0 = 1;
             }
 
-            return 1;
+            return TRUE;
         }
 
         if (v0 != 1) {
             if (v6 == 2) {
                 *offset0 = 2;
-                return 1;
+                return TRUE;
             }
 
             *offset0 = 1;
             *offset1 = 3;
-            return 1;
+            return TRUE;
         }
 
         if (v7 == 2) {
             *offset0 = 1;
             *offset1 = 2;
             *offset2 = 3;
-            return 1;
+            return TRUE;
         }
 
         *offset0 = v7;
-        return 1;
+        return TRUE;
     }
 
     GF_ASSERT(FALSE);
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(SlotsMinigame_OverlayState *overlayState, int offset)
+static BOOL SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(SlotsMinigame_OverlayState *overlayState, int offset)
 {
     u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - offset);
 
     if (v0 == 3) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - offset);
 
     if (v0 == 3) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - offset);
 
     if (v0 == 3) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(SlotsMinigame_OverlayState *overlayState, int offset, SlotsMinigame_ReelSymbol symbol)
+static BOOL SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(SlotsMinigame_OverlayState *overlayState, int offset, enum SlotsMinigame_ReelSymbol symbol)
 {
     if (symbol == 3) {
-        return 1;
+        return TRUE;
     }
 
-    if (SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(overlayState, offset) == 0) {
-        return 1;
+    if (SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(overlayState, offset) == FALSE) {
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
+static BOOL SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
     int v3 = overlayState->reelTasks[1].remainingSteps;
@@ -2598,7 +2598,7 @@ static int SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - v4);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - targetOffset);
@@ -2606,7 +2606,7 @@ static int SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - v4);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - targetOffset);
@@ -2614,7 +2614,7 @@ static int SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - v4);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - targetOffset);
@@ -2622,7 +2622,7 @@ static int SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - v4);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - targetOffset);
@@ -2630,13 +2630,13 @@ static int SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - v4);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
+static BOOL SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
     int v3 = overlayState->reelTasks[0].remainingSteps;
@@ -2647,7 +2647,7 @@ static int SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - v3);
@@ -2655,7 +2655,7 @@ static int SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - v3);
@@ -2663,7 +2663,7 @@ static int SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - v3);
@@ -2671,7 +2671,7 @@ static int SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - v3);
@@ -2679,13 +2679,13 @@ static int SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
+static BOOL SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
     int v3 = overlayState->reelTasks[0].remainingSteps;
@@ -2696,7 +2696,7 @@ static int SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - targetOffset);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - v3);
@@ -2704,7 +2704,7 @@ static int SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - targetOffset);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - v3);
@@ -2712,7 +2712,7 @@ static int SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - targetOffset);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - v3);
@@ -2720,7 +2720,7 @@ static int SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - targetOffset);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
     v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - v3);
@@ -2728,13 +2728,13 @@ static int SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - targetOffset);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
+static BOOL SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
     int v3 = overlayState->reelTasks[1].remainingSteps;
@@ -2745,13 +2745,13 @@ static int SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine(SlotsMinigame_Reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - v4);
 
     if ((v0 == 3) || (v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
+static BOOL SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
     int v3 = overlayState->reelTasks[0].remainingSteps;
@@ -2762,13 +2762,13 @@ static int SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine(SlotsMinigame_Reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
+static BOOL SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
     int v3 = overlayState->reelTasks[0].remainingSteps;
@@ -2779,20 +2779,20 @@ static int SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine(SlotsMinigame_Reel
     v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - targetOffset);
 
     if ((v0 == v1) && (v0 == v2)) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static void SlotsMinigame_AdvanceReelPosition(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, fx32 delta)
+static void SlotsMinigame_AdvanceReelPosition(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex, fx32 delta)
 {
     overlayState->reelPositions[reelIndex] += delta;
     overlayState->reelPositions[reelIndex] %= (FX32_ONE * (21 * 32));
     overlayState->reelOffsets[reelIndex] = 21 - (((overlayState->reelPositions[reelIndex]) / FX32_ONE) / 32);
 }
 
-static fx32 SlotsMinigame_AdvanceReelToSymbolBoundary(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, fx32 maxDelta)
+static fx32 SlotsMinigame_AdvanceReelToSymbolBoundary(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex, fx32 maxDelta)
 {
     fx32 v0;
 
@@ -2816,7 +2816,7 @@ static u32 SlotsMinigame_RandMod100(SlotsMinigame_OverlayState *overlayState)
     return v0;
 }
 
-static int SlotsMinigame_UnderflowRandByWeight(u32 weight, u32 *randPointer)
+static BOOL SlotsMinigame_UnderflowRandByWeight(u32 weight, u32 *randPointer)
 {
     u32 v0 = *randPointer;
 
@@ -2827,28 +2827,28 @@ static int SlotsMinigame_UnderflowRandByWeight(u32 weight, u32 *randPointer)
     }
 
     if (v0 < weight) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_NormalRound_RollBallBonusCheck(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_NormalRound_RollBallBonusCheck(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = SlotsMinigame_RandMod100(overlayState);
     u32 v1 = sSlotsMinigame_NormalRound_BallBonusChance[overlayState->slotMachineVariant];
 
     if (v1 > v0) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_NormalRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_NormalRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayState *overlayState)
 {
     overlayState->paylineFlags = SLOTSMINIGAME_PAYLINE_FAILURE;
 
-    if (SlotsMinigame_NormalRound_RollBallBonusCheck(overlayState) == 1) {
+    if (SlotsMinigame_NormalRound_RollBallBonusCheck(overlayState) == TRUE) {
         u32 rand_u32 = SlotsMinigame_RandMod100(overlayState);
         const SlotsMinigame_SymbolFlagChance *v1 = &sSlotsMinigame_NormalRound_SymbolFlagChance[overlayState->slotMachineVariant];
 
@@ -2857,64 +2857,64 @@ static int SlotsMinigame_NormalRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayS
         if (SlotsMinigame_UnderflowRandByWeight(v1->cherryWeights.highBitWeight, &rand_u32)) {
             overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_CHERRY_BONUS;
             overlayState->symbolFlagBit3Count++;
-            return 1;
+            return TRUE;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->cherryWeights.lowBitWeight, &rand_u32)) {
             overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_CHERRY;
             overlayState->symbolFlagBit2Count++;
-            return 1;
+            return TRUE;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->rupeeWeights.highBitWeight, &rand_u32)) {
             overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_RUPEE_BONUS;
             overlayState->symbolFlagBit7Count++;
-            return 1;
+            return TRUE;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->rupeeWeights.lowBitWeight, &rand_u32)) {
             overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_RUPEE;
             overlayState->symbolFlagBit6Count++;
-            return 1;
+            return TRUE;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->pikachuWeights.highBitWeight, &rand_u32)) {
             overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_PIKACHU_BONUS;
             overlayState->symbolFlagBit5Count++;
-            return 1;
+            return TRUE;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->pikachuWeights.lowBitWeight, &rand_u32)) {
             overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_PIKACHU;
             overlayState->symbolFlagBit4Count++;
-            return 1;
+            return TRUE;
         }
 
         if (SlotsMinigame_UnderflowRandByWeight(v1->replayWeights.highBitWeight, &rand_u32)) {
             overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_REPLAY_BONUS;
             overlayState->symbolFlagBit1Count++;
-            return 1;
+            return TRUE;
         }
 
         overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_REPLAY;
         overlayState->symbolFlagBit0Count++;
 
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_NormalRound_RollVariantChanceCheck(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_NormalRound_RollVariantChanceCheck(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = SlotsMinigame_RandMod100(overlayState);
     u32 v1 = sSlotsMinigame_NormalRound_VariantChance[overlayState->slotMachineVariant];
 
     if (v0 < v1) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
 static void SlotsMinigame_PointingRound_RollTargetSymbolCheck(SlotsMinigame_OverlayState *overlayState)
@@ -2924,7 +2924,7 @@ static void SlotsMinigame_PointingRound_RollTargetSymbolCheck(SlotsMinigame_Over
     const SlotsMinigame_PointingRoundSymbolChance *v2 = sSlotsMinigame_PointingRound_SymbolChance[overlayState->slotMachineVariant];
 
     for (v0 = 0; v0 < SLOTSMINIGAME_SYMBOL_COUNT; v0++) {
-        if (SlotsMinigame_UnderflowRandByWeight(v2[v0].targetSymbolChance, &v1) == 1) {
+        if (SlotsMinigame_UnderflowRandByWeight(v2[v0].targetSymbolChance, &v1) == TRUE) {
             overlayState->targetSymbolIndex = v2[v0].symbol;
             overlayState->pointingRoundSymbolTier = v2[v0].pointingRoundSymbolTier;
             overlayState->continueChance = sSlotsMinigame_PointingRound_InitialContinueChance[overlayState->targetSymbolIndex];
@@ -2960,7 +2960,7 @@ static void SlotsMinigame_PointingRound_RollClefairyVariantCheck(SlotsMinigame_O
     const SlotsMinigame_PointingRoundClefairyVariantChance *v2 = sSlotsMinigame_PointingRound_ClefairyVariantChance[overlayState->slotMachineVariant][overlayState->pointingRoundSymbolTier];
 
     do {
-        if (SlotsMinigame_UnderflowRandByWeight(v2[v0].weight, &v1) == 1) {
+        if (SlotsMinigame_UnderflowRandByWeight(v2[v0].weight, &v1) == TRUE) {
             overlayState->animationManager.clefairyVariant = v2[v0].clefairyVariant;
 
             switch (overlayState->animationManager.clefairyVariant) {
@@ -2985,16 +2985,16 @@ static void SlotsMinigame_PointingRound_RollClefairyVariantCheck(SlotsMinigame_O
     GF_ASSERT(FALSE);
 }
 
-static int SlotsMinigame_ClappingRound_RollLowBallBonusCheck(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_ClappingRound_RollLowBallBonusCheck(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = sSlotsMinigame_ClappingRound_LowBallBonusChance[overlayState->slotMachineVariant];
     u32 v1 = SlotsMinigame_RandMod100(overlayState);
 
     if (v1 < v0) { // If LCRNG [0,100) less than [25,35]
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
 static void SlotsMinigame_ClappingRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayState *overlayState)
@@ -3005,7 +3005,7 @@ static void SlotsMinigame_ClappingRound_RollSymbolFlagsCheck(SlotsMinigame_Overl
 
     overlayState->paylineFlags = SLOTSMINIGAME_PAYLINE_FAILURE;
 
-    if (SlotsMinigame_ClappingRound_RollLowBallBonusCheck(overlayState) == 0) {
+    if (SlotsMinigame_ClappingRound_RollLowBallBonusCheck(overlayState) == FALSE) {
         overlayState->lowThresholdMissCount++;
 
         switch (overlayState->targetSymbolIndex) {
@@ -3028,19 +3028,19 @@ static void SlotsMinigame_ClappingRound_RollSymbolFlagsCheck(SlotsMinigame_Overl
         return;
     }
 
-    if (SlotsMinigame_UnderflowRandByWeight(v1[0], &v2) == 1) {
+    if (SlotsMinigame_UnderflowRandByWeight(v1[0], &v2) == TRUE) {
         overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_CHERRY;
         overlayState->symbolFlagBit2Count++;
         return;
     }
 
-    if (SlotsMinigame_UnderflowRandByWeight(v1[1], &v2) == 1) {
+    if (SlotsMinigame_UnderflowRandByWeight(v1[1], &v2) == TRUE) {
         overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_RUPEE;
         overlayState->symbolFlagBit6Count++;
         return;
     }
 
-    if (SlotsMinigame_UnderflowRandByWeight(v1[1], &v2) == 1) {
+    if (SlotsMinigame_UnderflowRandByWeight(v1[1], &v2) == TRUE) {
         overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_PIKACHU;
 
         overlayState->symbolFlagBit4Count++;
@@ -3051,40 +3051,40 @@ static void SlotsMinigame_ClappingRound_RollSymbolFlagsCheck(SlotsMinigame_Overl
     overlayState->symbolFlagBit0Count++;
 }
 
-static int SlotsMinigame_PointingRound_RollBackupContinueCheck(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_PointingRound_RollBackupContinueCheck(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = SlotsMinigame_RandMod100(overlayState);
     u32 v1 = sSlotsMinigame_PointingRound_BackupContinueChance[overlayState->slotMachineVariant];
 
     if (v0 < v1) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_PointingRound_RollContinuePenaltyCheck(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_PointingRound_RollContinuePenaltyCheck(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = SlotsMinigame_RandMod100(overlayState);
     u32 v1 = sSlotsMinigame_PointingRound_ContinuePenaltyChance[overlayState->slotMachineVariant];
 
     if (v0 < v1) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static int SlotsMinigame_PointingRound_RollInitialContinueCheck(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_PointingRound_RollInitialContinueCheck(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = overlayState->continueChance;
     u32 v1 = SlotsMinigame_RandMod100(overlayState);
 
     if (v1 < v0) {
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
 static void SlotsMinigame_PointingRound_RollContinuePenaltyMagnitudeCheck(SlotsMinigame_OverlayState *overlayState)
@@ -3096,9 +3096,9 @@ static void SlotsMinigame_PointingRound_RollContinuePenaltyMagnitudeCheck(SlotsM
     if (overlayState->pointingRoundContinuePenaltyState == 2) {
         prob_50_70_90 -= 10;
     } else {
-        if (SlotsMinigame_UnderflowRandByWeight(weight_pair[0], &rand) == 1) {
+        if (SlotsMinigame_UnderflowRandByWeight(weight_pair[0], &rand) == TRUE) {
             prob_50_70_90 -= 10;
-        } else if (SlotsMinigame_UnderflowRandByWeight(weight_pair[1], &rand) == 1) {
+        } else if (SlotsMinigame_UnderflowRandByWeight(weight_pair[1], &rand) == TRUE) {
             prob_50_70_90 -= 5;
         }
     }
@@ -3110,7 +3110,7 @@ static void SlotsMinigame_PointingRound_RollContinuePenaltyMagnitudeCheck(SlotsM
     overlayState->continueChance = prob_50_70_90;
 }
 
-static SlotsMinigame_ContinueAnimation SlotsMinigame_PointingRound_RollContinueAnimationCheck(SlotsMinigame_OverlayState *overlayState)
+static enum SlotsMinigame_ContinueAnimation SlotsMinigame_PointingRound_RollContinueAnimationCheck(SlotsMinigame_OverlayState *overlayState)
 {
     int prob_enum_index;
     u32 current_prob = overlayState->continueChance;
@@ -3119,11 +3119,11 @@ static SlotsMinigame_ContinueAnimation SlotsMinigame_PointingRound_RollContinueA
 
     for (prob_enum_index = 0; prob_enum_index < SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_COUNT; prob_enum_index++) {
         if (current_prob >= v3[prob_enum_index].continueChanceBucketFloor) {
-            if (SlotsMinigame_UnderflowRandByWeight(v3[prob_enum_index].continueAnimationFullChance, &rand) == 1) {
+            if (SlotsMinigame_UnderflowRandByWeight(v3[prob_enum_index].continueAnimationFullChance, &rand) == TRUE) {
                 return SLOTSMINIGAME_CONTINUE_ANIMATION_FULL;
             }
 
-            if (SlotsMinigame_UnderflowRandByWeight(v3[prob_enum_index].continueAnimationShortChance, &rand) == 1) {
+            if (SlotsMinigame_UnderflowRandByWeight(v3[prob_enum_index].continueAnimationShortChance, &rand) == TRUE) {
                 return SLOTSMINIGAME_CONTINUE_ANIMATION_SHORT;
             }
 
@@ -3145,7 +3145,7 @@ static void SlotsMinigame_PlayTask_StartTask(SlotsMinigame_OverlayState *overlay
     SlotsMinigame_Play_TaskArgs *v0 = &overlayState->playTaskArgs;
 
     v0->state = 0;
-    v0->payoutCollected = 0;
+    v0->payoutCollected = FALSE;
     v0->overlayState = overlayState;
     v0->task = SysTask_Start(SlotsMinigame_Play_TaskCallback, v0, 138);
 }
@@ -3157,12 +3157,12 @@ static void SlotsMinigame_PlayTask_DoneTask(SlotsMinigame_OverlayState *overlayS
 
 static void SlotsMinigame_PlayTask_StartPayoutCollection(SlotsMinigame_OverlayState *overlayState)
 {
-    overlayState->playTaskArgs.payoutCollected = 0;
+    overlayState->playTaskArgs.payoutCollected = FALSE;
     overlayState->playTaskArgs.payoutFrameCounter = 0;
     overlayState->playTaskArgs.state = 1;
 }
 
-static int SlotsMinigame_PlayTask_IsPayoutCollected(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_PlayTask_IsPayoutCollected(SlotsMinigame_OverlayState *overlayState)
 {
     return overlayState->playTaskArgs.payoutCollected;
 }
@@ -3181,7 +3181,7 @@ static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args)
         v1->state++;
         break;
     case 2:
-        if (((v1->overworldAnimationManager1 != NULL) && (SlotsMinigame_PaylinePaletteAnimation_IsDone(v1->overworldAnimationManager1) != 1)) || ((v1->overworldAnimationManager2 != NULL) && (SlotsMinigame_PaylinePaletteAnimation_IsDone(v1->overworldAnimationManager2) != 1))) {
+        if (((v1->overworldAnimationManager1 != NULL) && (SlotsMinigame_PaylinePaletteAnimation_IsDone(v1->overworldAnimationManager1) != TRUE)) || ((v1->overworldAnimationManager2 != NULL) && (SlotsMinigame_PaylinePaletteAnimation_IsDone(v1->overworldAnimationManager2) != TRUE))) {
             break;
         }
 
@@ -3195,7 +3195,7 @@ static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args)
                 v2->coins = 50000;
             }
 
-            if (v2->isPointingRoundSpin == 1) {
+            if (v2->isPointingRoundSpin == TRUE) {
                 v2->pointingRoundPayout += v2->currentPayout;
             }
 
@@ -3211,7 +3211,7 @@ static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args)
                 v1->overworldAnimationManager2 = NULL;
             }
 
-            v1->payoutCollected = 1;
+            v1->payoutCollected = TRUE;
             v1->state = 0;
 
             return;
@@ -3235,7 +3235,7 @@ static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args)
 
             Sound_PlayEffect(SEQ_SE_DP_DENSI16_sseq);
 
-            if (v2->isPointingRoundSpin == 1) {
+            if (v2->isPointingRoundSpin == TRUE) {
                 v2->pointingRoundPayout++;
             }
         }
@@ -3285,11 +3285,11 @@ static void SlotsMinigame_SetAnimationState(SlotsMinigame_OverlayState *overlayS
 
     v0->animationState = animationState;
     v0->step = 0;
-    v0->done = 0;
+    v0->done = FALSE;
     v0->frameCounter = 0;
 }
 
-static int SlotsMinigame_IsAnimationDone(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_IsAnimationDone(SlotsMinigame_OverlayState *overlayState)
 {
     SlotsMinigame_AnimationManager *v0 = &overlayState->animationManager;
     return v0->done;
@@ -3297,7 +3297,7 @@ static int SlotsMinigame_IsAnimationDone(SlotsMinigame_OverlayState *overlayStat
 
 static void SlotsMinigame_InitPointingRoundDisplays(SlotsMinigame_OverlayState *overlayState)
 {
-    overlayState->animationManager.hideDisplays = 0;
+    overlayState->animationManager.hideDisplays = FALSE;
     overlayState->animationManager.leftIndicatorManager = SlotsMinigame_Play_InitLeftIndicatorManager(overlayState);
     overlayState->animationManager.rightIndicatorManager = SlotsMinigame_Play_InitRightIndicatorManager(overlayState);
     overlayState->animationManager.remainingSpinsCounter = SlotsMinigame_Play_InitRemainingSpinsCounter(overlayState);
@@ -3306,7 +3306,7 @@ static void SlotsMinigame_InitPointingRoundDisplays(SlotsMinigame_OverlayState *
 
 static void SlotsMinigame_FinishPointingRoundDisplays(SlotsMinigame_OverlayState *overlayState)
 {
-    overlayState->animationManager.hideDisplays = 1;
+    overlayState->animationManager.hideDisplays = TRUE;
 
     OverworldAnimManager_Finish(overlayState->animationManager.leftIndicatorManager);
     OverworldAnimManager_Finish(overlayState->animationManager.rightIndicatorManager);
@@ -3337,7 +3337,7 @@ static int SlotsMinigame_Animation_StartSpin_InitBallBonusChance(SlotsMinigame_A
 
 static int SlotsMinigame_Animation_StartSpin_SetPopupState1(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 0) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == FALSE) {
         return 0;
     }
 
@@ -3349,12 +3349,12 @@ static int SlotsMinigame_Animation_StartSpin_SetPopupState1(SlotsMinigame_Animat
 
 static int SlotsMinigame_Animation_StartSpin_SetPopupState5(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 0) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == FALSE) {
         return 0;
     }
 
     SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_SHAKE);
-    animationManager->done = 1;
+    animationManager->done = TRUE;
     animationManager->step++;
 
     return 0;
@@ -3385,9 +3385,9 @@ static int SlotsMinigame_AnimationManager_SetPopupState4(SlotsMinigame_Animation
 
 static int SlotsMinigame_FinishAnimationManagerOnPopupDone(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->ballBonusChanceManager);
-        animationManager->done = 1;
+        animationManager->done = TRUE;
         animationManager->step++;
     }
 
@@ -3409,7 +3409,7 @@ static int SlotsMinigame_Animation_Win_SetPopupState2(SlotsMinigame_AnimationMan
 
 static int SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
         animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
         animationManager->clefairyManager = SlotsMinigame_Play_InitClefairyManager(animationManager->overlayState, animationManager->clefairyVariant);
         animationManager->step++;
@@ -3420,7 +3420,7 @@ static int SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy(SlotsMiniga
 
 static int SlotsMinigame_Animation_Win_SetClefairyState1(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_INIT);
         SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 1);
         animationManager->step++;
@@ -3431,9 +3431,9 @@ static int SlotsMinigame_Animation_Win_SetClefairyState1(SlotsMinigame_Animation
 
 static int SlotsMinigame_Animation_Win_Finish(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
-        animationManager->done = 1;
+        animationManager->done = TRUE;
         animationManager->step++;
     }
 
@@ -3458,7 +3458,7 @@ static int SlotsMinigame_Animation_WinNoPopup_InitPokeBallEffect(SlotsMinigame_A
 
 static int SlotsMinigame_Animation_WinNoPopup_FinishPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->clefairyManager);
         OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
         SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 0);
@@ -3471,7 +3471,7 @@ static int SlotsMinigame_Animation_WinNoPopup_FinishPokeBallEffectAndClefairy(Sl
 
 static int SlotsMinigame_Animation_WinNoPopup_SetPopupState4(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
         SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_DESCEND);
         animationManager->step++;
     }
@@ -3481,9 +3481,9 @@ static int SlotsMinigame_Animation_WinNoPopup_SetPopupState4(SlotsMinigame_Anima
 
 static int SlotsMinigame_Animation_WinNoPopup_FinishPopup(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->ballBonusChanceManager);
-        animationManager->done = 1;
+        animationManager->done = TRUE;
         animationManager->step++;
     }
 
@@ -3523,12 +3523,12 @@ static int SlotsMinigame_Animation_ContinueAnimationPikachu_WaitForCry(SlotsMini
 
 static int SlotsMinigame_Animation_ContinueAnimationPikachu_Finish(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsPikachuRallyDone(animationManager->pikachuRallyManager) == 1) {
+    if (SlotsMinigame_Play_IsPikachuRallyDone(animationManager->pikachuRallyManager) == TRUE) {
         SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_WAITING);
         OverworldAnimManager_Finish(animationManager->pikachuRallyManager);
         animationManager->step++;
         animationManager->frameCounter = 0;
-        animationManager->done = 1;
+        animationManager->done = TRUE;
     }
 
     return 0;
@@ -3602,7 +3602,7 @@ static int SlotsMinigame_Animation_FinishPointingRound_FinishDisplays(SlotsMinig
 
 static int SlotsMinigame_Animation_FinishPointingRound_FinishPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->clefairyManager);
         OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
         SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 0);
@@ -3615,7 +3615,7 @@ static int SlotsMinigame_Animation_FinishPointingRound_FinishPokeBallEffectAndCl
 
 static int SlotsMinigame_Animation_FinishPointingRound_InitTextAndDisplays(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
         SlotsMinigame_Play_InitWinTextEffect(animationManager->overlayState);
         SlotsMinigame_Play_InitPointingRoundTextEffect(animationManager->overlayState);
         SlotsMinigame_Play_InitNumberDisplay(animationManager->overlayState, SLOTSMINIGAME_NUMBER_DISPLAY_TYPE_POINTING_ROUND_STREAK);
@@ -3641,9 +3641,9 @@ static int SlotsMinigame_Animation_FinishPointingRound_WaitForPopup(SlotsMinigam
 
 static int SlotsMinigame_Animation_FinishPointingRound_FinishPopup(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->ballBonusChanceManager);
-        animationManager->done = 1;
+        animationManager->done = TRUE;
         animationManager->step++;
     }
 
@@ -3662,7 +3662,7 @@ static int (*const sSlotsMinigame_Animation_FinishPointingRoundSteps[])(SlotsMin
 static int SlotsMinigame_Animation_ClappingRoundSpinStart_SetClefairyState4(SlotsMinigame_AnimationManager *animationManager)
 {
     SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_CLAPPING);
-    animationManager->done = 1;
+    animationManager->done = TRUE;
     animationManager->step++;
     return 0;
 }
@@ -3675,7 +3675,7 @@ static int (*const sSlotsMinigame_Animation_ClappingRoundSpinStartSteps[])(Slots
 static int SlotsMinigame_Animation_ClappingRoundWin_SetClefairyState8(SlotsMinigame_AnimationManager *animationManager)
 {
     SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_CELEBRATING);
-    animationManager->done = 1;
+    animationManager->done = TRUE;
     animationManager->step++;
     return 0;
 }
@@ -3689,7 +3689,7 @@ static int SlotsMinigame_Animation_BallBonusChance_SetPopupState6(SlotsMinigame_
 {
     SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_SETTLE);
     animationManager->step++;
-    animationManager->done = 1;
+    animationManager->done = TRUE;
     return 0;
 }
 
@@ -3702,14 +3702,14 @@ static int SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndCl
 {
     animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
     SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_EXIT);
-    animationManager->hideDisplays = 1;
+    animationManager->hideDisplays = TRUE;
     animationManager->step++;
     return 0;
 }
 
 static int SlotsMinigame_Animation_ContinueAnimationFull_FinishPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
         OverworldAnimManager_Finish(animationManager->clefairyManager);
         SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 0);
@@ -3736,10 +3736,10 @@ static int SlotsMinigame_Animation_ContinueAnimationFull_WaitForPopup(SlotsMinig
 
 static int SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndClefairyAgain(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
         animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
         animationManager->clefairyManager = SlotsMinigame_Play_InitClefairyManager(animationManager->overlayState, animationManager->clefairyVariant);
-        animationManager->hideDisplays = 0;
+        animationManager->hideDisplays = FALSE;
         animationManager->step++;
     }
 
@@ -3748,7 +3748,7 @@ static int SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndCl
 
 static int SlotsMinigame_Animation_ContinueAnimationFull_SetClefairyState1(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_INIT);
         SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 1);
         animationManager->step++;
@@ -3759,9 +3759,9 @@ static int SlotsMinigame_Animation_ContinueAnimationFull_SetClefairyState1(Slots
 
 static int SlotsMinigame_Animation_ContinueAnimationFull_Finish(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
-        animationManager->done = 1;
+        animationManager->done = TRUE;
         animationManager->step++;
     }
 
@@ -3847,7 +3847,7 @@ static void SlotsMinigame_LoadRawPaletteData(SlotsMinigame_OverlayState *overlay
     Heap_Free(v0);
 }
 
-static void ov101_021D4EA4(SlotsMinigame_OverlayState *param0)
+static void ov101_021D4EA4(SlotsMinigame_OverlayState *overlayState)
 {
     return;
 }
@@ -3899,7 +3899,7 @@ static int sSlotsMinigame_PaylinePaletteSlots[SLOTSMINIGAME_PAYLINE_INDEX_COUNT]
     0xb,
 };
 
-static void SlotsMinigame_LoadPaylinePaletteNormal(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline)
+static void SlotsMinigame_LoadPaylinePaletteNormal(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_PaylineIndex payline)
 {
     SlotsMinigame_RawPaletteData *v0 = &overlayState->rawPaletteData;
     int v1 = sSlotsMinigame_PaylinePaletteSlots[payline];
@@ -3907,7 +3907,7 @@ static void SlotsMinigame_LoadPaylinePaletteNormal(SlotsMinigame_OverlayState *o
     SlotsMinigame_LoadPalette(overlayState, 1, v1, v0->paylineNormalPalettes[payline]);
 }
 
-static void SlotsMinigame_LoadPaylinePaletteHighlighted(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline)
+static void SlotsMinigame_LoadPaylinePaletteHighlighted(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_PaylineIndex payline)
 {
     SlotsMinigame_RawPaletteData *v0 = &overlayState->rawPaletteData;
     int v1 = sSlotsMinigame_PaylinePaletteSlots[payline];
@@ -3919,7 +3919,7 @@ static void SlotsMinigame_LoadPaylinePaletteHighlighted(SlotsMinigame_OverlaySta
     SlotsMinigame_LoadPalette(overlayState, 1, v1, v4);
 }
 
-static void SlotsMinigame_LoadPaylinePalettePointingRound(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline)
+static void SlotsMinigame_LoadPaylinePalettePointingRound(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_PaylineIndex payline)
 {
     SlotsMinigame_RawPaletteData *v0 = &overlayState->rawPaletteData;
     int v1 = sSlotsMinigame_PaylinePaletteSlots[payline];
@@ -3953,7 +3953,7 @@ static void SlotsMinigame_LoadAllPaylinePalettesHighlighted(SlotsMinigame_Overla
 
 static const OverworldAnimManagerFuncs sSlotsMinigame_PaylinePaletteAnimationFuncs;
 
-static OverworldAnimManager *SlotsMinigame_PlayTask_InitOverworldAnimationManager(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex play_1_0_state, u32 payout)
+static OverworldAnimManager *SlotsMinigame_PlayTask_InitOverworldAnimationManager(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_PaylineIndex play_1_0_state, u32 payout)
 {
     OverworldAnimManager *v0;
     VecFx32 v1 = { 0, 0, 0 };
@@ -3968,13 +3968,13 @@ static OverworldAnimManager *SlotsMinigame_PlayTask_InitOverworldAnimationManage
     return v0;
 }
 
-static int SlotsMinigame_PaylinePaletteAnimation_IsDone(OverworldAnimManager *animationManager)
+static BOOL SlotsMinigame_PaylinePaletteAnimation_IsDone(OverworldAnimManager *animationManager)
 {
     SlotsMinigame_AnimationManager_Context *v0 = OverworldAnimManager_GetFuncsContext(animationManager);
-    return v0->vblankStage;
+    return v0->finished;
 }
 
-static int SlotsMinigame_PaylinePaletteAnimation_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_PaylinePaletteAnimation_Init(OverworldAnimManager *animationManager, void *context)
 {
     const SlotsMinigame_PlayTask_AnimationManager_UserData *v0;
     SlotsMinigame_AnimationManager_Context *v1 = context;
@@ -3985,7 +3985,7 @@ static int SlotsMinigame_PaylinePaletteAnimation_Init(OverworldAnimManager *anim
     v1->payout = v0->payout;
     v1->rawPaletteData = &v1->overlayState->rawPaletteData;
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_PaylinePaletteAnimation_Exit(OverworldAnimManager *animationManager, void *context)
@@ -4035,10 +4035,10 @@ static void SlotsMinigame_PaylinePaletteAnimation_Tick(OverworldAnimManager *ani
             if (v1->step >= 4) {
                 if (v1->payout) {
                     v1->state++;
-                    v1->vblankStage = 1;
+                    v1->finished = TRUE;
                 } else {
                     v1->state = 4;
-                    v1->vblankStage = 1;
+                    v1->finished = TRUE;
                 }
             } else {
                 v1->state--;
@@ -4203,16 +4203,18 @@ static const SlotsMinigame_PaylinePaletteKeyframe sSlotsMinigame_PaylinePaletteK
 static void SlotsMinigame_PaylinePaletteKeyframeAnimation_Update(SlotsMinigame_PaylinePaletteAnimationContext *context)
 {
     u32 v0;
-    int v1, v2, v3;
+    int v1;
+    BOOL v2;
+    int v3;
     u16 *v4;
     const u16 *v5, *v6;
     const SlotsMinigame_PaylinePaletteKeyframe *v7 = &sSlotsMinigame_PaylinePaletteKeyframes[context->keyframeIndex];
 
-    for (v1 = 0, v2 = 1, v0 = (1 << 0); v0 <= (1 << 4); v1++, v0 <<= 1) {
+    for (v1 = 0, v2 = TRUE, v0 = (1 << 0); v0 <= (1 << 4); v1++, v0 <<= 1) {
         if (v7->paylineMask & v0) {
-            if (context->initialized == 0) {
+            if (context->initialized == FALSE) {
                 context->blendAmounts[v1] = v7->startValue;
-                v2 = 0;
+                v2 = FALSE;
             } else {
                 if (v7->startValue < v7->endValue) {
                     context->blendAmounts[v1] += v7->step;
@@ -4220,7 +4222,7 @@ static void SlotsMinigame_PaylinePaletteKeyframeAnimation_Update(SlotsMinigame_P
                     if (context->blendAmounts[v1] >= v7->endValue) {
                         context->blendAmounts[v1] = v7->endValue;
                     } else {
-                        v2 = 0;
+                        v2 = FALSE;
                     }
                 } else {
                     context->blendAmounts[v1] -= v7->step;
@@ -4228,7 +4230,7 @@ static void SlotsMinigame_PaylinePaletteKeyframeAnimation_Update(SlotsMinigame_P
                     if (context->blendAmounts[v1] <= v7->endValue) {
                         context->blendAmounts[v1] = v7->endValue;
                     } else {
-                        v2 = 0;
+                        v2 = FALSE;
                     }
                 }
             }
@@ -4250,15 +4252,15 @@ static void SlotsMinigame_PaylinePaletteKeyframeAnimation_Update(SlotsMinigame_P
             if (context->waitTimer >= v7->startValue) {
                 context->waitTimer = 0;
             } else {
-                v2 = 0;
+                v2 = FALSE;
             }
         }
     }
 
-    context->initialized = 1;
+    context->initialized = TRUE;
 
-    if (v2 == 1) {
-        context->initialized = 0;
+    if (v2 == TRUE) {
+        context->initialized = FALSE;
         context->keyframeIndex++;
         v7 = &sSlotsMinigame_PaylinePaletteKeyframes[context->keyframeIndex];
 
@@ -4269,14 +4271,14 @@ static void SlotsMinigame_PaylinePaletteKeyframeAnimation_Update(SlotsMinigame_P
     }
 }
 
-static int SlotsMinigame_PaylinePaletteKeyframeAnimation_Init(OverworldAnimManager *animationManager, void *context)
+static BOOL SlotsMinigame_PaylinePaletteKeyframeAnimation_Init(OverworldAnimManager *animationManager, void *context)
 {
     SlotsMinigame_PaylinePaletteAnimationContext *v0 = context;
 
     v0->overlayState = (SlotsMinigame_OverlayState *)OverworldAnimManager_GetUserData(animationManager);
     v0->rawPaletteData = &v0->overlayState->rawPaletteData;
 
-    return 1;
+    return TRUE;
 }
 
 static void SlotsMinigame_PaylinePaletteKeyframeAnimation_Exit(OverworldAnimManager *animationManager, void *context)
@@ -4434,7 +4436,7 @@ static void SlotsMinigame_ReelWindowPaletteFlashTask(SysTask *task, void *contex
     }
 }
 
-SlotsMinigame_ReelSymbol SlotsMinigame_GetReelSymbolAtOffset(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, int offset)
+enum SlotsMinigame_ReelSymbol SlotsMinigame_GetReelSymbolAtOffset(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex, int offset)
 {
     int v0 = (overlayState->reelOffsets[reelIndex] + offset) % 21;
 
@@ -4445,7 +4447,7 @@ SlotsMinigame_ReelSymbol SlotsMinigame_GetReelSymbolAtOffset(SlotsMinigame_Overl
     return sSlotsMinigame_ReelStrips[reelIndex][v0];
 }
 
-SlotsMinigame_ReelSymbol SlotsMinigame_GetVisibleReelSymbol(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, int offset)
+enum SlotsMinigame_ReelSymbol SlotsMinigame_GetVisibleReelSymbol(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex, int offset)
 {
     int v0 = 0;
 
@@ -4471,7 +4473,7 @@ static int SlotsMinigame_GetButtonPressState(u32 buttonMask)
     return 0;
 }
 
-static SlotsMinigame_ReelSymbol SlotsMinigame_GetSymbolFromFlags(u32 symbolFlags)
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_GetSymbolFromFlags(u32 symbolFlags)
 {
     if (symbolFlags & ((1 << 0) | (1 << 1))) {
         return 2;
@@ -4500,7 +4502,7 @@ static SlotsMinigame_ReelSymbol SlotsMinigame_GetSymbolFromFlags(u32 symbolFlags
     return 6;
 }
 
-static SlotsMinigame_ReelSymbol SlotsMinigame_CheckTopPayline(SlotsMinigame_OverlayState *overlayState)
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_CheckTopPayline(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1);
     u32 v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 1);
@@ -4513,7 +4515,7 @@ static SlotsMinigame_ReelSymbol SlotsMinigame_CheckTopPayline(SlotsMinigame_Over
     return 6;
 }
 
-static SlotsMinigame_ReelSymbol SlotsMinigame_CheckMiddlePayline(SlotsMinigame_OverlayState *overlayState)
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_CheckMiddlePayline(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2);
     u32 v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2);
@@ -4526,7 +4528,7 @@ static SlotsMinigame_ReelSymbol SlotsMinigame_CheckMiddlePayline(SlotsMinigame_O
     return 6;
 }
 
-static SlotsMinigame_ReelSymbol SlotsMinigame_CheckBottomPayline(SlotsMinigame_OverlayState *overlayState)
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_CheckBottomPayline(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3);
     u32 v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 3);
@@ -4539,7 +4541,7 @@ static SlotsMinigame_ReelSymbol SlotsMinigame_CheckBottomPayline(SlotsMinigame_O
     return 6;
 }
 
-static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalDownPayline(SlotsMinigame_OverlayState *overlayState)
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalDownPayline(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1);
     u32 v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2);
@@ -4552,7 +4554,7 @@ static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalDownPayline(SlotsMini
     return 6;
 }
 
-static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalUpPayline(SlotsMinigame_OverlayState *overlayState)
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalUpPayline(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3);
     u32 v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2);
@@ -4565,7 +4567,7 @@ static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalUpPayline(SlotsMiniga
     return 6;
 }
 
-static SlotsMinigame_ReelSymbol SlotsMinigame_GetWinningLines(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask)
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_GetWinningLines(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask)
 {
     u32 v0, v1;
 
@@ -4610,7 +4612,7 @@ static SlotsMinigame_ReelSymbol SlotsMinigame_GetWinningLines(SlotsMinigame_Over
     return v1;
 }
 
-static SlotsMinigame_ReelSymbol SlotsMinigame_GetMiddleLineWin(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask)
+static enum SlotsMinigame_ReelSymbol SlotsMinigame_GetMiddleLineWin(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask)
 {
     u32 v0;
 
@@ -4625,7 +4627,7 @@ static SlotsMinigame_ReelSymbol SlotsMinigame_GetMiddleLineWin(SlotsMinigame_Ove
     return v0;
 }
 
-static SlotsMinigame_Ball SlotsMinigame_GetBallFromFlags(u32 symbolFlags)
+static enum SlotsMinigame_Ball SlotsMinigame_GetBallFromFlags(u32 symbolFlags)
 {
     if (symbolFlags & ((1 << 0) | (1 << 1))) {
         return SLOTSMINIGAME_BALL_GREAT;
@@ -4673,39 +4675,39 @@ static void SlotsMinigame_AppendInputSequence(SlotsMinigame_OverlayState *overla
     overlayState->inputSequence[v0] = button;
 }
 
-static int SlotsMinigame_IsInputSequenceCorrect(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_IsInputSequenceCorrect(SlotsMinigame_OverlayState *overlayState)
 {
     int v0 = 0;
     u32 v1[3] = { PAD_BUTTON_Y, PAD_BUTTON_B, PAD_BUTTON_A };
 
     do {
         if ((overlayState->inputSequence[v0] != 0) && (overlayState->inputSequence[v0] != v1[v0])) {
-            return 0;
+            return FALSE;
         }
 
         v0++;
     } while (v0 < 3);
 
-    return 1;
+    return TRUE;
 }
 
-static int SlotsMinigame_IsInputSequenceCorrectForRandom(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_IsInputSequenceCorrectForRandom(SlotsMinigame_OverlayState *overlayState)
 {
     int v0 = 0;
     const SlotsMinigame_InputSequenceVariant *v1 = &sSlotsMinigame_InputSequenceVariants[overlayState->desiredSequence];
 
     do {
         if ((overlayState->inputSequence[v0] != 0) && (overlayState->inputSequence[v0] != v1->buttons[v0])) {
-            return 0;
+            return FALSE;
         }
 
         v0++;
     } while (v0 < 3);
 
-    return 1;
+    return TRUE;
 }
 
-static void SlotsMinigame_SetReelWindowHighlighted(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex)
+static void SlotsMinigame_SetReelWindowHighlighted(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex)
 {
     const int *v0 = sSlotsMinigame_ReelWindowTilemapCoords[reelIndex];
 
@@ -4713,7 +4715,7 @@ static void SlotsMinigame_SetReelWindowHighlighted(SlotsMinigame_OverlayState *o
     Bg_ScheduleTilemapTransfer(overlayState->bgConfig, 1);
 }
 
-static void SlotsMinigame_SetReelWindowNormal(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex)
+static void SlotsMinigame_SetReelWindowNormal(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_ReelIndex reelIndex)
 {
     const int *v0 = sSlotsMinigame_ReelWindowTilemapCoords[reelIndex];
 
@@ -4724,7 +4726,7 @@ static void SlotsMinigame_SetReelWindowNormal(SlotsMinigame_OverlayState *overla
 static u32 SlotsMinigame_GetPayout(SlotsMinigame_OverlayState *overlayState)
 {
     int v0, v1;
-    SlotsMinigame_ReelSymbol v2 = overlayState->winningSymbol;
+    enum SlotsMinigame_ReelSymbol v2 = overlayState->winningSymbol;
     u32 v3 = overlayState->winningPaylineMask;
 
     GF_ASSERT(v2 != 6);

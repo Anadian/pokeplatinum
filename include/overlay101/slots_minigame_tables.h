@@ -3,31 +3,31 @@
 
 #include "overlay101/slots_minigame_enums.h"
 
-typedef struct {
+typedef struct SlotsMinigame_WeightPair {
     u16 highBitWeight;
     u16 lowBitWeight;
 } SlotsMinigame_WeightPair;
 
-typedef struct {
+typedef struct SlotsMinigame_SymbolFlagChance {
     SlotsMinigame_WeightPair cherryWeights;
     SlotsMinigame_WeightPair rupeeWeights;
     SlotsMinigame_WeightPair pikachuWeights;
     SlotsMinigame_WeightPair replayWeights;
 } SlotsMinigame_SymbolFlagChance;
 
-typedef struct {
+typedef struct SlotsMinigame_PointingRoundClefairyVariantChance {
     u32 weight;
-    SlotsMinigame_ClefairyVariant clefairyVariant;
+    enum SlotsMinigame_ClefairyVariant clefairyVariant;
 } SlotsMinigame_PointingRoundClefairyVariantChance;
 
-typedef struct {
+typedef struct SlotsMinigame_PointingRoundSymbolChance {
     u32 targetSymbolChance; // Chance that this row selects the pointing-round target symbol.
-    SlotsMinigame_Symbol symbol;
-    SlotsMinigame_PointingRoundSymbolTier pointingRoundSymbolTier;
+    enum SlotsMinigame_Symbol symbol;
+    enum SlotsMinigame_PointingRoundSymbolTier pointingRoundSymbolTier;
 } SlotsMinigame_PointingRoundSymbolChance;
 
-typedef struct {
-    SlotsMinigame_ContinueChanceBucket continueChanceBucketFloor; // Inclusive lower bound of the continue-chance bucket that selects this row.
+typedef struct SlotsMinigame_PointingRoundContinueAnimationChance {
+    enum SlotsMinigame_ContinueChanceBucket continueChanceBucketFloor; // Inclusive lower bound of the continue-chance bucket that selects this row.
     u32 continueAnimationFullChance; // Chance of the Full continue animation; this branch continues the streak.
     u32 continueAnimationShortChance; // Chance of the Short continue animation; this branch continues the streak.
     u32 continueAnimationPikachuChance; // Chance of the Pikachu continue animation; records the remainder and continues the streak.
@@ -55,11 +55,11 @@ extern const SlotsMinigame_SymbolFlagChance sSlotsMinigame_NormalRound_SymbolFla
 
 extern const u32 sSlotsMinigame_ClappingRound_SymbolFlagChance[6][4];
 
-extern const SlotsMinigame_ReelSymbol sSlotsMinigame_ReelStrips[3][21];
+extern const enum SlotsMinigame_ReelSymbol sSlotsMinigame_ReelStrips[3][21];
 
 extern const SlotsMinigame_PointingRoundClefairyVariantChance sSlotsMinigame_PointingRound_ClefairyVariantChance[6][SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_COUNT][SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT];
 
-extern const SlotsMinigame_PointingRoundSymbolChance sSlotsMinigame_PointingRound_SymbolChance[6][SLOTSMINIGAME_SYMBOL_COUNT]; // 6x6
+extern const SlotsMinigame_PointingRoundSymbolChance sSlotsMinigame_PointingRound_SymbolChance[6][SLOTSMINIGAME_SYMBOL_COUNT];
 
 extern const SlotsMinigame_PointingRoundContinueAnimationChance sSlotsMinigame_PointingRound_ContinueAnimationChance[6][SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_COUNT];
 
