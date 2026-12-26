@@ -160,7 +160,7 @@ FS_EXTERN_OVERLAY(gts_application);
 FS_EXTERN_OVERLAY(trade_sequence);
 FS_EXTERN_OVERLAY(wifi_battle_tower);
 FS_EXTERN_OVERLAY(end_credits);
-FS_EXTERN_OVERLAY(overlay101);
+FS_EXTERN_OVERLAY(slots_minigame);
 FS_EXTERN_OVERLAY(frontier_records_app);
 FS_EXTERN_OVERLAY(scratch_off_cards);
 FS_EXTERN_OVERLAY(dw_warp);
@@ -1483,13 +1483,13 @@ void FieldSystem_HatchEgg(FieldSystem *fieldSystem)
 
 BOOL FieldTask_StartSlotsMinigame(FieldSystem *fieldSystem, SlotsMinigameDTO *slotsMinigameDTO)
 {
-    FS_EXTERN_OVERLAY(overlay101);
+    FS_EXTERN_OVERLAY(slots_minigame);
 
     static const ApplicationManagerTemplate appTemplate = {
         SlotsMinigame_Init,
         SlotsMinigame_Main,
         SlotsMinigame_Exit,
-        FS_OVERLAY_ID(overlay101)
+        FS_OVERLAY_ID(slots_minigame)
     };
 
     FieldSystem_StartChildProcess(fieldSystem, &appTemplate, slotsMinigameDTO);
