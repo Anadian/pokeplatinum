@@ -409,7 +409,7 @@ static int SlotsMinigame_PlayState_StartSpin(SlotsMinigame_OverlayState *overlay
             overlayState->animationManager.ball = SLOTSMINIGAME_BALL_PREMIER;
         } else {
             overlayState->animationManager.ball = SlotsMinigame_GetBallFromFlags(overlayState->paylineFlags);
-            overlayState->ballBonusChanceRollCount++;
+            overlayState->ballBonusHitCount++;
         }
 
         overlayState->luckyStopActive = TRUE;
@@ -3327,33 +3327,33 @@ static void SlotsMinigame_SystemTask_IterateAnimationFunctions(SysTask *sysTask,
     } while (v0 == 1);
 }
 
-static int SlotsMinigame_Animation_StartSpin_InitBallBonusChance(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_StartSpin_InitBallAnimation(SlotsMinigame_AnimationManager *animationManager)
 {
-    animationManager->ballBonusChanceManager = SlotsMinigame_Play_InitBallBonusChanceManager(animationManager->overlayState, animationManager->ball);
+    animationManager->ballAnimationManager = SlotsMinigame_Play_InitBallAnimationManager(animationManager->overlayState, animationManager->ball);
     animationManager->step++;
 
     return 0;
 }
 
-static int SlotsMinigame_Animation_StartSpin_SetPopupState1(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_StartSpin_SetBallAnimationStateRise(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == FALSE) {
+    if (SlotsMinigame_Play_IsBallAnimationDone(animationManager->ballAnimationManager) == FALSE) {
         return 0;
     }
 
-    SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_RISE);
+    SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_RISE);
     animationManager->step++;
 
     return 0;
 }
 
-static int SlotsMinigame_Animation_StartSpin_SetPopupState5(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_StartSpin_SetBallAnimationStateShake(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == FALSE) {
+    if (SlotsMinigame_Play_IsBallAnimationDone(animationManager->ballAnimationManager) == FALSE) {
         return 0;
     }
 
-    SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_SHAKE);
+    SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_SHAKE);
     animationManager->done = TRUE;
     animationManager->step++;
 
@@ -3370,23 +3370,23 @@ static int (*const sSlotsMinigame_Animation_IdleSteps[])(SlotsMinigame_Animation
 };
 
 static int (*const sSlotsMinigame_Animation_StartSpinSteps[])(SlotsMinigame_AnimationManager *) = {
-    SlotsMinigame_Animation_StartSpin_InitBallBonusChance,
-    SlotsMinigame_Animation_StartSpin_SetPopupState1,
-    SlotsMinigame_Animation_StartSpin_SetPopupState5,
+    SlotsMinigame_Animation_StartSpin_InitBallAnimation,
+    SlotsMinigame_Animation_StartSpin_SetBallAnimationStateRise,
+    SlotsMinigame_Animation_StartSpin_SetBallAnimationStateShake,
     SlotsMinigame_ReturnZero,
 };
 
-static int SlotsMinigame_AnimationManager_SetPopupState4(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_HideWinBallAnimation_SetBallAnimationStateDescend(SlotsMinigame_AnimationManager *animationManager)
 {
-    SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_DESCEND);
+    SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_DESCEND);
     animationManager->step++;
     return 0;
 }
 
-static int SlotsMinigame_FinishAnimationManagerOnPopupDone(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_HideWinBallAnimation_FinishManager(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
-        OverworldAnimManager_Finish(animationManager->ballBonusChanceManager);
+    if (SlotsMinigame_Play_IsBallAnimationDone(animationManager->ballAnimationManager) == TRUE) {
+        OverworldAnimManager_Finish(animationManager->ballAnimationManager);
         animationManager->done = TRUE;
         animationManager->step++;
     }
@@ -3394,22 +3394,22 @@ static int SlotsMinigame_FinishAnimationManagerOnPopupDone(SlotsMinigame_Animati
     return 0;
 }
 
-static int (*const sSlotsMinigame_Animation_HideWinPopupSteps[])(SlotsMinigame_AnimationManager *work) = {
-    SlotsMinigame_AnimationManager_SetPopupState4,
-    SlotsMinigame_FinishAnimationManagerOnPopupDone,
+static int (*const sSlotsMinigame_Animation_HideWinBallAnimationSteps[])(SlotsMinigame_AnimationManager *work) = {
+    SlotsMinigame_Animation_HideWinBallAnimation_SetBallAnimationStateDescend,
+    SlotsMinigame_Animation_HideWinBallAnimation_FinishManager,
     SlotsMinigame_ReturnZero,
 };
 
-static int SlotsMinigame_Animation_Win_SetPopupState2(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_Win_SetBallAnimationStateIdle(SlotsMinigame_AnimationManager *animationManager)
 {
-    SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_IDLE);
+    SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_IDLE);
     animationManager->step++;
     return 0;
 }
 
 static int SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
+    if (SlotsMinigame_Play_IsBallAnimationDone(animationManager->ballAnimationManager) == TRUE) {
         animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
         animationManager->clefairyManager = SlotsMinigame_Play_InitClefairyManager(animationManager->overlayState, animationManager->clefairyVariant);
         animationManager->step++;
@@ -3422,7 +3422,7 @@ static int SlotsMinigame_Animation_Win_SetClefairyState1(SlotsMinigame_Animation
 {
     if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_INIT);
-        SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 1);
+        SlotsMinigame_Play_SetBallAnimationVisible(animationManager->ballAnimationManager, 1);
         animationManager->step++;
     }
 
@@ -3441,14 +3441,14 @@ static int SlotsMinigame_Animation_Win_Finish(SlotsMinigame_AnimationManager *an
 }
 
 static int (*const sSlotsMinigame_Animation_WinSteps[])(SlotsMinigame_AnimationManager *) = {
-    SlotsMinigame_Animation_Win_SetPopupState2,
+    SlotsMinigame_Animation_Win_SetBallAnimationStateIdle,
     SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy,
     SlotsMinigame_Animation_Win_SetClefairyState1,
     SlotsMinigame_Animation_Win_Finish,
     SlotsMinigame_ReturnZero,
 };
 
-static int SlotsMinigame_Animation_WinNoPopup_InitPokeBallEffect(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_WinClefairyExit_InitPokeBallEffect(SlotsMinigame_AnimationManager *animationManager)
 {
     animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
     SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_EXIT);
@@ -3456,33 +3456,33 @@ static int SlotsMinigame_Animation_WinNoPopup_InitPokeBallEffect(SlotsMinigame_A
     return 0;
 }
 
-static int SlotsMinigame_Animation_WinNoPopup_FinishPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_WinClefairyExit_FinishPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
     if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->clefairyManager);
         OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
-        SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 0);
-        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_BOUNCE);
+        SlotsMinigame_Play_SetBallAnimationVisible(animationManager->ballAnimationManager, 0);
+        SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_BOUNCE);
         animationManager->step++;
     }
 
     return 0;
 }
 
-static int SlotsMinigame_Animation_WinNoPopup_SetPopupState4(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_WinClefairyExit_SetBallAnimationStateDescend(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
-        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_DESCEND);
+    if (SlotsMinigame_Play_IsBallAnimationDone(animationManager->ballAnimationManager) == TRUE) {
+        SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_DESCEND);
         animationManager->step++;
     }
 
     return 0;
 }
 
-static int SlotsMinigame_Animation_WinNoPopup_FinishPopup(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_WinClefairyExit_FinishBallAnimation(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
-        OverworldAnimManager_Finish(animationManager->ballBonusChanceManager);
+    if (SlotsMinigame_Play_IsBallAnimationDone(animationManager->ballAnimationManager) == TRUE) {
+        OverworldAnimManager_Finish(animationManager->ballAnimationManager);
         animationManager->done = TRUE;
         animationManager->step++;
     }
@@ -3490,11 +3490,11 @@ static int SlotsMinigame_Animation_WinNoPopup_FinishPopup(SlotsMinigame_Animatio
     return 0;
 }
 
-static int (*const Unk_ov101_021D86EC[])(SlotsMinigame_AnimationManager *) = {
-    SlotsMinigame_Animation_WinNoPopup_InitPokeBallEffect,
-    SlotsMinigame_Animation_WinNoPopup_FinishPokeBallEffectAndClefairy,
-    SlotsMinigame_Animation_WinNoPopup_SetPopupState4,
-    SlotsMinigame_Animation_WinNoPopup_FinishPopup,
+static int (*const sSlotsMinigame_Animation_WinClefairyExitSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_WinClefairyExit_InitPokeBallEffect,
+    SlotsMinigame_Animation_WinClefairyExit_FinishPokeBallEffectAndClefairy,
+    SlotsMinigame_Animation_WinClefairyExit_SetBallAnimationStateDescend,
+    SlotsMinigame_Animation_WinClefairyExit_FinishBallAnimation,
     SlotsMinigame_ReturnZero,
 };
 
@@ -3605,8 +3605,8 @@ static int SlotsMinigame_Animation_FinishPointingRound_FinishPokeBallEffectAndCl
     if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->clefairyManager);
         OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
-        SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 0);
-        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_BOUNCE);
+        SlotsMinigame_Play_SetBallAnimationVisible(animationManager->ballAnimationManager, 0);
+        SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_BOUNCE);
         animationManager->step++;
     }
 
@@ -3615,7 +3615,7 @@ static int SlotsMinigame_Animation_FinishPointingRound_FinishPokeBallEffectAndCl
 
 static int SlotsMinigame_Animation_FinishPointingRound_InitTextAndDisplays(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
+    if (SlotsMinigame_Play_IsBallAnimationDone(animationManager->ballAnimationManager) == TRUE) {
         SlotsMinigame_Play_InitWinTextEffect(animationManager->overlayState);
         SlotsMinigame_Play_InitPointingRoundTextEffect(animationManager->overlayState);
         SlotsMinigame_Play_InitNumberDisplay(animationManager->overlayState, SLOTSMINIGAME_NUMBER_DISPLAY_TYPE_POINTING_ROUND_STREAK);
@@ -3626,23 +3626,23 @@ static int SlotsMinigame_Animation_FinishPointingRound_InitTextAndDisplays(Slots
     return 0;
 }
 
-static int SlotsMinigame_Animation_FinishPointingRound_WaitForPopup(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_FinishPointingRound_WaitBeforeBallAnimationDescend(SlotsMinigame_AnimationManager *animationManager)
 {
     animationManager->frameCounter++;
 
     if (animationManager->frameCounter >= 45) {
         animationManager->frameCounter = 0;
-        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_DESCEND);
+        SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_DESCEND);
         animationManager->step++;
     }
 
     return 0;
 }
 
-static int SlotsMinigame_Animation_FinishPointingRound_FinishPopup(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_FinishPointingRound_FinishBallAnimation(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
-        OverworldAnimManager_Finish(animationManager->ballBonusChanceManager);
+    if (SlotsMinigame_Play_IsBallAnimationDone(animationManager->ballAnimationManager) == TRUE) {
+        OverworldAnimManager_Finish(animationManager->ballAnimationManager);
         animationManager->done = TRUE;
         animationManager->step++;
     }
@@ -3654,8 +3654,8 @@ static int (*const sSlotsMinigame_Animation_FinishPointingRoundSteps[])(SlotsMin
     SlotsMinigame_Animation_FinishPointingRound_FinishDisplays,
     SlotsMinigame_Animation_FinishPointingRound_FinishPokeBallEffectAndClefairy,
     SlotsMinigame_Animation_FinishPointingRound_InitTextAndDisplays,
-    SlotsMinigame_Animation_FinishPointingRound_WaitForPopup,
-    SlotsMinigame_Animation_FinishPointingRound_FinishPopup,
+    SlotsMinigame_Animation_FinishPointingRound_WaitBeforeBallAnimationDescend,
+    SlotsMinigame_Animation_FinishPointingRound_FinishBallAnimation,
     SlotsMinigame_ReturnZero,
 };
 
@@ -3685,16 +3685,16 @@ static int (*const sSlotsMinigame_Animation_ClappingRoundWinSteps[])(SlotsMiniga
     SlotsMinigame_ReturnZero,
 };
 
-static int SlotsMinigame_Animation_BallBonusChance_SetPopupState6(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_BallBonus_SetBallAnimationStateSettle(SlotsMinigame_AnimationManager *animationManager)
 {
-    SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_SETTLE);
+    SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_SETTLE);
     animationManager->step++;
     animationManager->done = TRUE;
     return 0;
 }
 
-static int (*const sSlotsMinigame_Animation_BallBonusChanceSteps[])(SlotsMinigame_AnimationManager *) = {
-    SlotsMinigame_Animation_BallBonusChance_SetPopupState6,
+static int (*const sSlotsMinigame_Animation_BallBonusSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_BallBonus_SetBallAnimationStateSettle,
     SlotsMinigame_ReturnZero
 };
 
@@ -3712,8 +3712,8 @@ static int SlotsMinigame_Animation_ContinueAnimationFull_FinishPokeBallEffectAnd
     if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
         OverworldAnimManager_Finish(animationManager->clefairyManager);
-        SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 0);
-        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_BOUNCE);
+        SlotsMinigame_Play_SetBallAnimationVisible(animationManager->ballAnimationManager, 0);
+        SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_BOUNCE);
         animationManager->frameCounter = 0;
         animationManager->step++;
     }
@@ -3721,14 +3721,14 @@ static int SlotsMinigame_Animation_ContinueAnimationFull_FinishPokeBallEffectAnd
     return 0;
 }
 
-static int SlotsMinigame_Animation_ContinueAnimationFull_WaitForPopup(SlotsMinigame_AnimationManager *animationManager)
+static int SlotsMinigame_Animation_ContinueAnimationFull_WaitBeforeBallAnimationIdle(SlotsMinigame_AnimationManager *animationManager)
 {
     animationManager->frameCounter++;
 
     if (animationManager->frameCounter >= 30) {
         animationManager->frameCounter = 0;
         animationManager->step++;
-        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_IDLE);
+        SlotsMinigame_Play_SetBallAnimationState(animationManager->ballAnimationManager, SLOTSMINIGAME_BALL_ANIMATION_STATE_IDLE);
     }
 
     return 0;
@@ -3736,7 +3736,7 @@ static int SlotsMinigame_Animation_ContinueAnimationFull_WaitForPopup(SlotsMinig
 
 static int SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndClefairyAgain(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == TRUE) {
+    if (SlotsMinigame_Play_IsBallAnimationDone(animationManager->ballAnimationManager) == TRUE) {
         animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
         animationManager->clefairyManager = SlotsMinigame_Play_InitClefairyManager(animationManager->overlayState, animationManager->clefairyVariant);
         animationManager->hideDisplays = FALSE;
@@ -3750,7 +3750,7 @@ static int SlotsMinigame_Animation_ContinueAnimationFull_SetClefairyState1(Slots
 {
     if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == TRUE) {
         SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_INIT);
-        SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 1);
+        SlotsMinigame_Play_SetBallAnimationVisible(animationManager->ballAnimationManager, 1);
         animationManager->step++;
     }
 
@@ -3771,7 +3771,7 @@ static int SlotsMinigame_Animation_ContinueAnimationFull_Finish(SlotsMinigame_An
 static int (*const sSlotsMinigame_Animation_ContinueAnimationFullSteps[])(SlotsMinigame_AnimationManager *) = {
     SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndClefairy,
     SlotsMinigame_Animation_ContinueAnimationFull_FinishPokeBallEffectAndClefairy,
-    SlotsMinigame_Animation_ContinueAnimationFull_WaitForPopup,
+    SlotsMinigame_Animation_ContinueAnimationFull_WaitBeforeBallAnimationIdle,
     SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndClefairyAgain,
     SlotsMinigame_Animation_ContinueAnimationFull_SetClefairyState1,
     SlotsMinigame_Animation_ContinueAnimationFull_Finish,
@@ -3781,16 +3781,16 @@ static int (*const sSlotsMinigame_Animation_ContinueAnimationFullSteps[])(SlotsM
 static int (*const *const SlotsMinigame_PointerToPointerToAnimationFunction[13])(SlotsMinigame_AnimationManager *) = {
     sSlotsMinigame_Animation_IdleSteps,
     sSlotsMinigame_Animation_StartSpinSteps,
-    sSlotsMinigame_Animation_HideWinPopupSteps,
+    sSlotsMinigame_Animation_HideWinBallAnimationSteps,
     sSlotsMinigame_Animation_WinSteps,
-    Unk_ov101_021D86EC,
+    sSlotsMinigame_Animation_WinClefairyExitSteps,
     sSlotsMinigame_Animation_ContinueAnimationPikachuSteps,
     sSlotsMinigame_Animation_PointingRoundInputSequenceSteps,
     sSlotsMinigame_Animation_IdleClefairySteps,
     sSlotsMinigame_Animation_FinishPointingRoundSteps,
     sSlotsMinigame_Animation_ClappingRoundSpinStartSteps,
     sSlotsMinigame_Animation_ClappingRoundWinSteps,
-    sSlotsMinigame_Animation_BallBonusChanceSteps,
+    sSlotsMinigame_Animation_BallBonusSteps,
     sSlotsMinigame_Animation_ContinueAnimationFullSteps,
 };
 

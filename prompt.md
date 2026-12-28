@@ -1,8 +1,9 @@
-Implement symbols renames per the plans and assessments of:
-- 2026-12-28-slots-minigame-symbol-analysis
-- 2026-12-28-slots-minigame-popup-terminology
-- 2026-12-28-slots-minigame-ball-terminology
-- Again, only change `BallBonusChance` to `BallAnimation` when it specifically and exclusively concerns the animation.
-- Prefer `BallBonus` when referring to the state in a sense that's both mechanical and visual.
-- `ballBonusChanceRollCount` -> `ballBonusHitCount`
-- Ensure there are no more references to "popup" in `slots_minigame`.
+1. We've been asked to execute one more mass rename:
+    - We need to remove underscores from all types (struct, typedef, enum) in `slots_minigame`.
+    - `SlotsMinigame_ReelSymbolContext` would become `SlotsMinigameReelSymbolContext` to match repo convention.
+    - This underscore culling also applies to static/constants which must be preceded by a lowercase 's', such that `sSlotsMinigame_Play_ClefairyAnimationTable` would become `sSlotsMinigamePlayClefairyAnimationTable`.
+    - This doesn't apply to function names, #defines, or enum fields just the "data types" and global constants.
+    - Functions should still be of the form `SlotsMinigame_<Submodule|Object>_<Verb><Noun?>`. Do not change any function names this invocation,
+    - defines and enum values should still be `SLOTSMINIGAME_<subtype>_<value>`
+    - Changes should only need to be made to symbols already tracked in `$AWD/changes.json`.
+2. Afterwards, analyse `slots_minigame`, and look for functions that could be renamed to make terminology more consistent with the rest of the codebase.

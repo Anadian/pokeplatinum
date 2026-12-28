@@ -63,7 +63,7 @@ typedef struct SlotsMinigame_AnimationManager {
     enum SlotsMinigame_ClefairyVariant clefairyVariant;
     SlotsMinigame_OverlayState *overlayState;
     SysTask *task;
-    OverworldAnimManager *ballBonusChanceManager;
+    OverworldAnimManager *ballAnimationManager;
     OverworldAnimManager *pokeBallEffectManager;
     OverworldAnimManager *clefairyManager;
     OverworldAnimManager *pikachuRallyManager;
@@ -149,7 +149,7 @@ struct SlotsMinigame_OverlayState {
     u32 animationVariantCount1;
     u32 animationVariantCount0;
     u32 animationVariantCount2;
-    u32 ballBonusChanceRollCount;
+    u32 ballBonusHitCount;
     u32 symbolFlagBit0Count;
     u32 symbolFlagBit1Count;
     u32 symbolFlagBit2Count;
