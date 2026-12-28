@@ -232,7 +232,7 @@ static BOOL SlotsMinigame_IsAnimationDone(SlotsMinigame_OverlayState *overlaySta
 static void SlotsMinigame_InitPointingRoundDisplays(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_FinishPointingRoundDisplays(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_LoadRawPaletteData(SlotsMinigame_OverlayState *overlayState);
-static void ov101_021D4EA4(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_Play_NoOp(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_CopyPaletteBank(NNSG2dPaletteData *paletteData, int bank, u16 *outPalette);
 static void SlotsMinigame_BlendColor555(u16 colorA, u16 colorB, u16 blend, u16 *outColor);
 static void SlotsMinigame_BlendPalette(const u16 *paletteA, const u16 *paletteB, u16 blend, u16 *outPalette);
@@ -291,7 +291,7 @@ void SlotsMinigame_Play_End(SlotsMinigame_OverlayState *overlayState)
     SlotsMinigame_DoneReelTasks(overlayState);
     SlotsMinigame_PlayTask_DoneTask(overlayState);
     SlotsMinigame_DoneAnimationManagerTask(overlayState);
-    ov101_021D4EA4(overlayState);
+    SlotsMinigame_Play_NoOp(overlayState);
 }
 
 static void SlotsMinigame_RandomizeReelPositions(SlotsMinigame_OverlayState *overlayState)
@@ -3847,7 +3847,7 @@ static void SlotsMinigame_LoadRawPaletteData(SlotsMinigame_OverlayState *overlay
     Heap_Free(v0);
 }
 
-static void ov101_021D4EA4(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_Play_NoOp(SlotsMinigame_OverlayState *overlayState)
 {
     return;
 }

@@ -67,7 +67,7 @@ static void SlotsMinigame_ProcessSound_TaskCallback(SysTask *task, void *context
 static void SlotsMinigame_VBlankCallback(void *context);
 static void SlotsMinigame_LoadArchive(SlotsMinigame_OverlayState *overlayState);
 static void SlotsMinigame_FreeArchive(SlotsMinigame_OverlayState *overlayState);
-static const WindowTemplate Unk_ov101_021D8588[1];
+static const WindowTemplate sSlotsMinigameWindowTemplate[1];
 static void SlotsMinigame_FreeWindow(SlotsMinigame_OverlayState *overlayState);
 
 BOOL SlotsMinigame_Init(ApplicationManager *appMan, int *state)
@@ -430,7 +430,7 @@ void SlotsMinigame_LoadWindow(SlotsMinigame_OverlayState *overlayState)
     v1->stringTemplate = StringTemplate_Default(HEAP_ID_79);
 
     for (v0 = 0; v0 < 1; v0++) {
-        Window_AddFromTemplate(overlayState->bgConfig, &v1->windowBuffer[v0], &Unk_ov101_021D8588[v0]);
+        Window_AddFromTemplate(overlayState->bgConfig, &v1->windowBuffer[v0], &sSlotsMinigameWindowTemplate[v0]);
     }
 
     v1->unk_18 = String_Init(256, HEAP_ID_79);
@@ -693,6 +693,6 @@ void *SlotsMinigame_CopyArchive(SlotsMinigame_OverlayState *overlayState, u32 me
     return v0;
 }
 
-static const WindowTemplate Unk_ov101_021D8588[1] = {
+static const WindowTemplate sSlotsMinigameWindowTemplate[1] = {
     { 0x0, 0x2, 0x13, 0x1A, 0x4, 0xF, 0x3D }
 };
