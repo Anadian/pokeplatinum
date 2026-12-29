@@ -37,43 +37,43 @@
 #include "text.h"
 #include "vram_transfer.h"
 
-typedef struct SlotsMinigame_ApplicationData {
+typedef struct SlotsMinigameApplicationData {
     SlotsMinigameDTO *slotMachineDTO;
-    SlotsMinigame_OverlayState *overlayState;
-} SlotsMinigame_ApplicationData;
+    SlotsMinigameOverlayState *overlayState;
+} SlotsMinigameApplicationData;
 
-static void SlotsMinigame_UpdateRecords(SlotsMinigame_ApplicationData *appData, SlotsMinigame_OverlayState *overlayState);
-static SlotsMinigame_OverlayState *SlotsMinigame_CreateOverlayState(SlotsMinigameDTO *slotMachineDTO);
-static void SlotsMinigame_FreeOverlayState(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_SetVBlankCallback(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_FreeGraphics(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_UpdateRecords(SlotsMinigameApplicationData *appData, SlotsMinigameOverlayState *overlayState);
+static SlotsMinigameOverlayState *SlotsMinigame_CreateOverlayState(SlotsMinigameDTO *slotMachineDTO);
+static void SlotsMinigame_FreeOverlayState(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_SetVBlankCallback(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_FreeGraphics(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_SetBanks(void);
 static void SlotsMinigame_ConfigBackground(BgConfig *bgConfig);
 static void SlotsMinigame_FreeBackground(BgConfig *bgConfig);
 static void SlotsMinigame_InitWindow(void);
-static void SlotsMinigame_LoadGraphics(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_LoadGraphics(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_InitCharacter(void);
 static void SlotsMinigame_FreeCharacter(void);
-static void SlotsMinigame_InitRenderer(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_FreeRenderer(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_CopyGraphicsData(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_Noop(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_InitAnimationManager(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_FreeAnimationManager(SlotsMinigame_OverlayState *overlayState);
-static BOOL SlotsMinigame_SoundSequence_GetIsChangeActive(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_StartSoundTask(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_StopSoundTask(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_InitRenderer(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_FreeRenderer(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_CopyGraphicsData(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_Noop(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_InitAnimationManager(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_FreeAnimationManager(SlotsMinigameOverlayState *overlayState);
+static BOOL SlotsMinigame_SoundSequence_GetIsChangeActive(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_StartSoundTask(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_StopSoundTask(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_ProcessSound_TaskCallback(SysTask *task, void *context);
 static void SlotsMinigame_VBlankCallback(void *context);
-static void SlotsMinigame_LoadArchive(SlotsMinigame_OverlayState *overlayState);
-static void SlotsMinigame_FreeArchive(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_LoadArchive(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_FreeArchive(SlotsMinigameOverlayState *overlayState);
 static const WindowTemplate sSlotsMinigameWindowTemplate[1];
-static void SlotsMinigame_FreeWindow(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_FreeWindow(SlotsMinigameOverlayState *overlayState);
 
 BOOL SlotsMinigame_Init(ApplicationManager *appMan, int *state)
 {
-    SlotsMinigame_ApplicationData *v0;
-    SlotsMinigame_OverlayState *v1;
+    SlotsMinigameApplicationData *v0;
+    SlotsMinigameOverlayState *v1;
     SlotsMinigameDTO *v2;
 
     SetVBlankCallback(NULL, NULL);
@@ -82,8 +82,8 @@ BOOL SlotsMinigame_Init(ApplicationManager *appMan, int *state)
     GXLayers_DisableEngineBLayers();
     Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_79, 0x80000);
 
-    v0 = ApplicationManager_NewData(appMan, sizeof(SlotsMinigame_ApplicationData), HEAP_ID_79);
-    memset(v0, 0, sizeof(SlotsMinigame_ApplicationData));
+    v0 = ApplicationManager_NewData(appMan, sizeof(SlotsMinigameApplicationData), HEAP_ID_79);
+    memset(v0, 0, sizeof(SlotsMinigameApplicationData));
     v2 = ApplicationManager_Args(appMan);
     v0->slotMachineDTO = v2;
     v1 = SlotsMinigame_CreateOverlayState(v0->slotMachineDTO);
@@ -109,8 +109,8 @@ BOOL SlotsMinigame_Init(ApplicationManager *appMan, int *state)
 
 BOOL SlotsMinigame_Main(ApplicationManager *appMan, int *state)
 {
-    SlotsMinigame_ApplicationData *v0 = ApplicationManager_Data(appMan);
-    SlotsMinigame_OverlayState *v1 = v0->overlayState;
+    SlotsMinigameApplicationData *v0 = ApplicationManager_Data(appMan);
+    SlotsMinigameOverlayState *v1 = v0->overlayState;
 
     switch (*state) {
     case 0:
@@ -144,8 +144,8 @@ BOOL SlotsMinigame_Main(ApplicationManager *appMan, int *state)
 
 BOOL SlotsMinigame_Exit(ApplicationManager *appMan, int *state)
 {
-    SlotsMinigame_ApplicationData *v0 = ApplicationManager_Data(appMan);
-    SlotsMinigame_OverlayState *v1 = v0->overlayState;
+    SlotsMinigameApplicationData *v0 = ApplicationManager_Data(appMan);
+    SlotsMinigameOverlayState *v1 = v0->overlayState;
 
     SetVBlankCallback(NULL, NULL);
 
@@ -167,7 +167,7 @@ BOOL SlotsMinigame_Exit(ApplicationManager *appMan, int *state)
     return TRUE;
 }
 
-static void SlotsMinigame_UpdateRecords(SlotsMinigame_ApplicationData *appData, SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_UpdateRecords(SlotsMinigameApplicationData *appData, SlotsMinigameOverlayState *overlayState)
 {
     u32 v0 = overlayState->coins;
 
@@ -183,9 +183,9 @@ static void SlotsMinigame_UpdateRecords(SlotsMinigame_ApplicationData *appData, 
     }
 }
 
-static SlotsMinigame_OverlayState *SlotsMinigame_CreateOverlayState(SlotsMinigameDTO *slotMachineDTO)
+static SlotsMinigameOverlayState *SlotsMinigame_CreateOverlayState(SlotsMinigameDTO *slotMachineDTO)
 {
-    SlotsMinigame_OverlayState *v0 = SlotsMinigame_AllocateMemory(sizeof(SlotsMinigame_OverlayState));
+    SlotsMinigameOverlayState *v0 = SlotsMinigame_AllocateMemory(sizeof(SlotsMinigameOverlayState));
 
     v0->coins = *(slotMachineDTO->coinsPointer);
     v0->slotMachineVariant = slotMachineDTO->slotMachineVariant;
@@ -194,12 +194,12 @@ static SlotsMinigame_OverlayState *SlotsMinigame_CreateOverlayState(SlotsMinigam
     return v0;
 }
 
-static void SlotsMinigame_FreeOverlayState(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_FreeOverlayState(SlotsMinigameOverlayState *overlayState)
 {
     Heap_Free(overlayState);
 }
 
-static void SlotsMinigame_SetVBlankCallback(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_SetVBlankCallback(SlotsMinigameOverlayState *overlayState)
 {
     overlayState->bgConfig = BgConfig_New(HEAP_ID_79);
 
@@ -231,7 +231,7 @@ static void SlotsMinigame_SetVBlankCallback(SlotsMinigame_OverlayState *overlayS
     SetVBlankCallback(SlotsMinigame_VBlankCallback, overlayState);
 }
 
-static void SlotsMinigame_FreeGraphics(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_FreeGraphics(SlotsMinigameOverlayState *overlayState)
 {
     SlotsMinigame_FreeBackground(overlayState->bgConfig);
     SlotsMinigame_FreeRenderer(overlayState);
@@ -370,7 +370,7 @@ static void SlotsMinigame_InitWindow(void)
     G2_SetWnd0Position(0, 0, 255, 255);
 }
 
-static void SlotsMinigame_LoadGraphics(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_LoadGraphics(SlotsMinigameOverlayState *overlayState)
 {
     void *v0 = SlotsMinigame_CopyArchive(overlayState, 3, 0);
 
@@ -417,10 +417,10 @@ static void SlotsMinigame_LoadGraphics(SlotsMinigame_OverlayState *overlayState)
     Heap_Free(v0);
 }
 
-void SlotsMinigame_LoadWindow(SlotsMinigame_OverlayState *overlayState)
+void SlotsMinigame_LoadWindow(SlotsMinigameOverlayState *overlayState)
 {
     int v0;
-    SlotsMinigame_MessageBox *v1 = &overlayState->messageBox;
+    SlotsMinigameMessageBox *v1 = &overlayState->messageBox;
 
     LoadStandardWindowGraphics(overlayState->bgConfig, BG_LAYER_MAIN_0, 1, 15, 0, HEAP_ID_79);
     LoadMessageBoxGraphics(overlayState->bgConfig, BG_LAYER_MAIN_0, 1 + (18 + 12), 14, overlayState->msgBoxFrame, HEAP_ID_79);
@@ -436,10 +436,10 @@ void SlotsMinigame_LoadWindow(SlotsMinigame_OverlayState *overlayState)
     v1->unk_18 = String_Init(256, HEAP_ID_79);
 }
 
-void SlotsMinigame_FreeWindow(SlotsMinigame_OverlayState *overlayState)
+void SlotsMinigame_FreeWindow(SlotsMinigameOverlayState *overlayState)
 {
     int v0;
-    SlotsMinigame_MessageBox *v1 = &overlayState->messageBox;
+    SlotsMinigameMessageBox *v1 = &overlayState->messageBox;
 
     for (v0 = 0; v0 < 1; v0++) {
         Window_ClearAndCopyToVRAM(&v1->windowBuffer[v0]);
@@ -451,9 +451,9 @@ void SlotsMinigame_FreeWindow(SlotsMinigame_OverlayState *overlayState)
     String_Free(v1->unk_18);
 }
 
-void SlotsMinigame_DrawMessageBox(SlotsMinigame_OverlayState *overlayState, u32 messageID)
+void SlotsMinigame_DrawMessageBox(SlotsMinigameOverlayState *overlayState, u32 messageID)
 {
-    SlotsMinigame_MessageBox *v0 = &overlayState->messageBox;
+    SlotsMinigameMessageBox *v0 = &overlayState->messageBox;
 
     Window_DrawMessageBoxWithScrollCursor(&v0->windowBuffer[0], 1, 1 + (18 + 12), 14);
     Window_FillTilemap(&v0->windowBuffer[0], 15);
@@ -462,9 +462,9 @@ void SlotsMinigame_DrawMessageBox(SlotsMinigame_OverlayState *overlayState, u32 
     Window_ScheduleCopyToVRAM(&v0->windowBuffer[0]);
 }
 
-void SlotsMinigame_FreeMessageBox(SlotsMinigame_OverlayState *overlayState)
+void SlotsMinigame_FreeMessageBox(SlotsMinigameOverlayState *overlayState)
 {
-    SlotsMinigame_MessageBox *v0 = &overlayState->messageBox;
+    SlotsMinigameMessageBox *v0 = &overlayState->messageBox;
 
     Window_EraseMessageBox(&v0->windowBuffer[0], 1);
     Window_FillTilemap(&v0->windowBuffer[0], 0);
@@ -489,7 +489,7 @@ static void SlotsMinigame_FreeCharacter(void)
     PlttTransfer_Free();
 }
 
-static void SlotsMinigame_InitRenderer(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_InitRenderer(SlotsMinigameOverlayState *overlayState)
 {
     NNS_G2dInitOamManagerModule();
 
@@ -498,14 +498,14 @@ static void SlotsMinigame_InitRenderer(SlotsMinigame_OverlayState *overlayState)
     SlotsMinigame_CopyGraphicsData(overlayState);
 }
 
-static void SlotsMinigame_FreeRenderer(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_FreeRenderer(SlotsMinigameOverlayState *overlayState)
 {
     SlotsMinigame_Noop(overlayState);
     SlotsMinigame_SpriteResourceManager_Destroy(overlayState->spriteResourceManager);
     RenderOam_Free();
 }
 
-static void SlotsMinigame_CopyGraphicsData(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_CopyGraphicsData(SlotsMinigameOverlayState *overlayState)
 {
     SlotsMinigame_SpriteResourceManager_LoadTiles(overlayState->spriteResourceManager, NNS_G2D_VRAM_TYPE_2DMAIN, overlayState->narc, 11, 0);
     SlotsMinigame_SpriteResourceManager_LoadTiles(overlayState->spriteResourceManager, NNS_G2D_VRAM_TYPE_2DMAIN, overlayState->narc, 21, 1);
@@ -556,24 +556,24 @@ static void SlotsMinigame_CopyGraphicsData(SlotsMinigame_OverlayState *overlaySt
     SlotsMinigame_SpriteResourceManager_FreePalette(overlayState->spriteResourceManager, 7);
 }
 
-static void SlotsMinigame_Noop(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_Noop(SlotsMinigameOverlayState *overlayState)
 {
     return;
 }
 
-static void SlotsMinigame_InitAnimationManager(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_InitAnimationManager(SlotsMinigameOverlayState *overlayState)
 {
     overlayState->overworldAnimationManagerList = OverworldAnimManagerList_New(HEAP_ID_79, 128);
 }
 
-static void SlotsMinigame_FreeAnimationManager(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_FreeAnimationManager(SlotsMinigameOverlayState *overlayState)
 {
     OverworldAnimManagerList_FinishAndFree(overlayState->overworldAnimationManagerList);
 }
 
-void SlotsMinigame_SoundSequence_StartChange(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_SoundSequenceID sequenceID)
+void SlotsMinigame_SoundSequence_StartChange(SlotsMinigameOverlayState *overlayState, enum SlotsMinigameSoundSequenceID sequenceID)
 {
-    SlotsMinigame_SoundSequenceController *v0 = &overlayState->soundSequenceController;
+    SlotsMinigameSoundSequenceController *v0 = &overlayState->soundSequenceController;
 
     if ((v0->formerSequenceID == sequenceID) || (v0->currentSequenceID == sequenceID)) {
         return;
@@ -584,30 +584,30 @@ void SlotsMinigame_SoundSequence_StartChange(SlotsMinigame_OverlayState *overlay
     v0->isSoundSequenceChangeActive = TRUE;
 }
 
-static BOOL SlotsMinigame_SoundSequence_GetIsChangeActive(SlotsMinigame_OverlayState *overlayState)
+static BOOL SlotsMinigame_SoundSequence_GetIsChangeActive(SlotsMinigameOverlayState *overlayState)
 {
-    SlotsMinigame_SoundSequenceController *v0 = &overlayState->soundSequenceController;
+    SlotsMinigameSoundSequenceController *v0 = &overlayState->soundSequenceController;
     return v0->isSoundSequenceChangeActive;
 }
 
-static void SlotsMinigame_StartSoundTask(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_StartSoundTask(SlotsMinigameOverlayState *overlayState)
 {
-    SlotsMinigame_SoundSequenceController *v0 = &overlayState->soundSequenceController;
+    SlotsMinigameSoundSequenceController *v0 = &overlayState->soundSequenceController;
 
     v0->formerSequenceID = BGM_FIELD;
     v0->currentSequenceID = UNKNOWN;
     v0->task = SysTask_Start(SlotsMinigame_ProcessSound_TaskCallback, overlayState, 144);
 }
 
-static void SlotsMinigame_StopSoundTask(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_StopSoundTask(SlotsMinigameOverlayState *overlayState)
 {
     SysTask_Done(overlayState->soundSequenceController.task);
 }
 
 static void SlotsMinigame_ProcessSound_TaskCallback(SysTask *task, void *context)
 {
-    SlotsMinigame_OverlayState *v0 = context;
-    SlotsMinigame_SoundSequenceController *v1 = &v0->soundSequenceController;
+    SlotsMinigameOverlayState *v0 = context;
+    SlotsMinigameSoundSequenceController *v1 = &v0->soundSequenceController;
 
     switch (v1->command) {
     case 0:
@@ -649,7 +649,7 @@ static void SlotsMinigame_ProcessSound_TaskCallback(SysTask *task, void *context
 
 static void SlotsMinigame_VBlankCallback(void *context)
 {
-    SlotsMinigame_OverlayState *v0 = context;
+    SlotsMinigameOverlayState *v0 = context;
 
     VramTransfer_Process();
     RenderOam_Transfer();
@@ -666,17 +666,17 @@ void *SlotsMinigame_AllocateMemory(u32 size)
     return v0;
 }
 
-static void SlotsMinigame_LoadArchive(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_LoadArchive(SlotsMinigameOverlayState *overlayState)
 {
     overlayState->narc = NARC_ctor(NARC_INDEX_DATA__SLOT, HEAP_ID_79);
 }
 
-static void SlotsMinigame_FreeArchive(SlotsMinigame_OverlayState *overlayState)
+static void SlotsMinigame_FreeArchive(SlotsMinigameOverlayState *overlayState)
 {
     NARC_dtor(overlayState->narc);
 }
 
-void *SlotsMinigame_CopyArchive(SlotsMinigame_OverlayState *overlayState, u32 memberIndex, int useHeapAlloc)
+void *SlotsMinigame_CopyArchive(SlotsMinigameOverlayState *overlayState, u32 memberIndex, int useHeapAlloc)
 {
     void *v0;
     u32 v1 = NARC_GetMemberSize(overlayState->narc, memberIndex);

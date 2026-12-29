@@ -1,9 +1,5 @@
-1. We've been asked to execute one more mass rename:
-    - We need to remove underscores from all types (struct, typedef, enum) in `slots_minigame`.
-    - `SlotsMinigame_ReelSymbolContext` would become `SlotsMinigameReelSymbolContext` to match repo convention.
-    - This underscore culling also applies to static/constants which must be preceded by a lowercase 's', such that `sSlotsMinigame_Play_ClefairyAnimationTable` would become `sSlotsMinigamePlayClefairyAnimationTable`.
-    - This doesn't apply to function names, #defines, or enum fields just the "data types" and global constants.
-    - Functions should still be of the form `SlotsMinigame_<Submodule|Object>_<Verb><Noun?>`. Do not change any function names this invocation,
-    - defines and enum values should still be `SLOTSMINIGAME_<subtype>_<value>`
-    - Changes should only need to be made to symbols already tracked in `$AWD/changes.json`.
-2. Afterwards, analyse `slots_minigame`, and look for functions that could be renamed to make terminology more consistent with the rest of the codebase.
+Regarding `/home/cameron/ai/pokeplatinum/2026-12-28-slots-minigame-de-underscore-and-terminology-assessment.md`:
+- Keep `PokeBall` in `slots_minigame`; the canonical name for the item is actually `Poké Ball` two seperate words, though `Pokeball` is a very common misnomer.
+- Standardise on `Noop`; I had mistakenly gone about renaming symbols in `slots_minigame` to `NoOp` as I thought that was the preferred convention despite how unusual it was. Now that I know `Noop` is common outside of `slots_minigame`, make all instances of `NoOp` in `slots_minigame` `Noop`.
+- Change 2.2.3 and 2.2.4 are both approved.
+- The 2.3 changes are all good except turn `SlotsMinigame_ReturnZero` into `SlotsMinigame_Animation_Noop`.

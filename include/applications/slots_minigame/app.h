@@ -9,11 +9,11 @@
 BOOL SlotsMinigame_Init(ApplicationManager *appMan, int *state);
 BOOL SlotsMinigame_Main(ApplicationManager *appMan, int *state);
 BOOL SlotsMinigame_Exit(ApplicationManager *appMan, int *state);
-void SlotsMinigame_LoadWindow(SlotsMinigame_OverlayState *overlayState);
-void SlotsMinigame_DrawMessageBox(SlotsMinigame_OverlayState *overlayState, u32 messageID);
-void SlotsMinigame_FreeMessageBox(SlotsMinigame_OverlayState *overlayState);
-void SlotsMinigame_SoundSequence_StartChange(SlotsMinigame_OverlayState *overlayState, enum SlotsMinigame_SoundSequenceID sequenceID);
+void SlotsMinigame_LoadWindow(SlotsMinigameOverlayState *overlayState);
+void SlotsMinigame_DrawMessageBox(SlotsMinigameOverlayState *overlayState, u32 messageID);
+void SlotsMinigame_FreeMessageBox(SlotsMinigameOverlayState *overlayState);
+void SlotsMinigame_SoundSequence_StartChange(SlotsMinigameOverlayState *overlayState, enum SlotsMinigameSoundSequenceID sequenceID);
 void *SlotsMinigame_AllocateMemory(u32 size);
-void *SlotsMinigame_CopyArchive(SlotsMinigame_OverlayState *overlayState, u32 memberIndex, int useHeapAlloc);
+void *SlotsMinigame_CopyArchive(SlotsMinigameOverlayState *overlayState, u32 memberIndex, int useHeapAlloc);
 
 #endif // POKEPLATINUM_SLOTS_MINIGAME_APP_H

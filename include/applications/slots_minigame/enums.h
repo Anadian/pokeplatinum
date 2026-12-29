@@ -1,7 +1,7 @@
 #ifndef POKEPLATINUM_SLOTS_MINIGAME_ENUMS_H
 #define POKEPLATINUM_SLOTS_MINIGAME_ENUMS_H
 
-enum SlotsMinigame_ReelSymbol {
+enum SlotsMinigameReelSymbol {
     SLOTSMINIGAME_REEL_SYMBOL_RED7 = 0,
     SLOTSMINIGAME_REEL_SYMBOL_GALACTIC,
     SLOTSMINIGAME_REEL_SYMBOL_REPLAY,
@@ -11,14 +11,14 @@ enum SlotsMinigame_ReelSymbol {
     SLOTSMINIGAME_REEL_SYMBOL_NONE,
 };
 
-enum SlotsMinigame_ReelIndex {
+enum SlotsMinigameReelIndex {
     SLOTSMINIGAME_REEL_INDEX_LEFT,
     SLOTSMINIGAME_REEL_INDEX_CENTRE,
     SLOTSMINIGAME_REEL_INDEX_RIGHT,
     SLOTSMINIGAME_REEL_INDEX_COUNT,
 };
 
-enum SlotsMinigame_PaylineIndex {
+enum SlotsMinigamePaylineIndex {
     SLOTSMINIGAME_PAYLINE_INDEX_MIDDLE = 0,
     SLOTSMINIGAME_PAYLINE_INDEX_TOP,
     SLOTSMINIGAME_PAYLINE_INDEX_BOTTOM,
@@ -27,13 +27,13 @@ enum SlotsMinigame_PaylineIndex {
     SLOTSMINIGAME_PAYLINE_INDEX_COUNT,
 };
 
-enum SlotsMinigame_ButtonState {
+enum SlotsMinigameButtonState {
     SLOTSMINIGAME_BUTTON_STATE_IDLE = 0,
     SLOTSMINIGAME_BUTTON_STATE_READY,
     SLOTSMINIGAME_BUTTON_STATE_PRESSED,
 };
 
-enum SlotsMinigame_Ball {
+enum SlotsMinigameBall {
     SLOTSMINIGAME_BALL_POKE = 0,
     SLOTSMINIGAME_BALL_GREAT,
     SLOTSMINIGAME_BALL_ULTRA,
@@ -42,7 +42,7 @@ enum SlotsMinigame_Ball {
     SLOTSMINIGAME_BALL_COUNT,
 };
 
-enum SlotsMinigame_BallAnimationState {
+enum SlotsMinigameBallAnimationState {
     SLOTSMINIGAME_BALL_ANIMATION_STATE_INIT = 0,
     SLOTSMINIGAME_BALL_ANIMATION_STATE_RISE,
     SLOTSMINIGAME_BALL_ANIMATION_STATE_IDLE,
@@ -53,14 +53,14 @@ enum SlotsMinigame_BallAnimationState {
     SLOTSMINIGAME_BALL_ANIMATION_STATE_COUNT,
 };
 
-enum SlotsMinigame_ClefairyVariant {
+enum SlotsMinigameClefairyVariant {
     SLOTSMINIGAME_CLEFAIRY_VARIANT_REGULAR = 0,
     SLOTSMINIGAME_CLEFAIRY_VARIANT_DITTO,
     SLOTSMINIGAME_CLEFAIRY_VARIANT_SHINY,
     SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT,
 };
 
-enum SlotsMinigame_ClefairyAnimation {
+enum SlotsMinigameClefairyAnimation {
     SLOTSMINIGAME_CLEFAIRY_ANIMATION_UNSET,
     SLOTSMINIGAME_CLEFAIRY_ANIMATION_INIT,
     SLOTSMINIGAME_CLEFAIRY_ANIMATION_EXIT,
@@ -73,12 +73,12 @@ enum SlotsMinigame_ClefairyAnimation {
     SLOTSMINIGAME_CLEFAIRY_ANIMATION_COUNT,
 };
 
-enum SlotsMinigame_NumberDisplayType {
+enum SlotsMinigameNumberDisplayType {
     SLOTSMINIGAME_NUMBER_DISPLAY_TYPE_POINTING_ROUND_STREAK = 0,
     SLOTSMINIGAME_NUMBER_DISPLAY_TYPE_POINTING_ROUND_PAYOUT,
 };
 
-enum SlotsMinigame_Symbol {
+enum SlotsMinigameSymbol {
     SLOTSMINIGAME_SYMBOL_RED7 = 0,
     SLOTSMINIGAME_SYMBOL_GALACTIC,
     SLOTSMINIGAME_SYMBOL_REPLAY,
@@ -88,14 +88,14 @@ enum SlotsMinigame_Symbol {
     SLOTSMINIGAME_SYMBOL_COUNT,
 };
 
-enum SlotsMinigame_PointingRoundSymbolTier {
+enum SlotsMinigamePointingRoundSymbolTier {
     SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_LOW = 0,
     SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_MEDIUM,
     SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_HIGH,
     SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_COUNT,
 };
 
-enum SlotsMinigame_ContinueChanceBucket {
+enum SlotsMinigameContinueChanceBucket {
     SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_0 = 0,
     SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_5 = 5,
     SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_15 = 15,
@@ -108,7 +108,7 @@ enum SlotsMinigame_ContinueChanceBucket {
     SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_COUNT = 9,
 };
 
-enum SlotsMinigame_SoundSequenceID {
+enum SlotsMinigameSoundSequenceID {
     BGM_FIELD,
     BGM_ATARI,
     BGM_00ATARI,

@@ -12,13 +12,13 @@
 #include "sprite_util.h"
 #include "vram_transfer.h"
 
-typedef struct SlotsMinigame_SpriteResourceReference {
+typedef struct SlotsMinigameSpriteResourceReference {
     u16 id;
     u16 unk_02;
     SpriteResource *spriteResource;
-} SlotsMinigame_SpriteResourceReference;
+} SlotsMinigameSpriteResourceReference;
 
-struct SlotsMinigame_SpriteResourceManager {
+struct SlotsMinigameSpriteResourceManager {
     enum HeapID heapID;
     u8 charCapacity;
     u8 paletteCapacity;
@@ -35,15 +35,15 @@ struct SlotsMinigame_SpriteResourceManager {
     SpriteResourceCollection *paletteResource;
     SpriteResourceCollection *cellResource;
     SpriteResourceCollection *animationResource;
-    SlotsMinigame_SpriteResourceReference *charBuffer;
-    SlotsMinigame_SpriteResourceReference *paletteBuffer;
-    SlotsMinigame_SpriteResourceReference *cellBuffer;
-    SlotsMinigame_SpriteResourceReference *animationBuffer;
+    SlotsMinigameSpriteResourceReference *charBuffer;
+    SlotsMinigameSpriteResourceReference *paletteBuffer;
+    SlotsMinigameSpriteResourceReference *cellBuffer;
+    SlotsMinigameSpriteResourceReference *animationBuffer;
 };
 
-SlotsMinigame_SpriteResourceManager *SlotsMinigame_SpriteResourceManager_Create(u32 heapID, u32 elements, u32 vramTransferCapacity, u32 charCapacity, u32 paletteCapacity, u32 cellCapacity, u32 animationCapacity, u32 charFreeID, u32 paletteFreeID, u32 cellFreeID, u32 animationFreeID)
+SlotsMinigameSpriteResourceManager *SlotsMinigame_SpriteResourceManager_Create(u32 heapID, u32 elements, u32 vramTransferCapacity, u32 charCapacity, u32 paletteCapacity, u32 cellCapacity, u32 animationCapacity, u32 charFreeID, u32 paletteFreeID, u32 cellFreeID, u32 animationFreeID)
 {
-    SlotsMinigame_SpriteResourceManager *v0 = Heap_Alloc(heapID, sizeof(SlotsMinigame_SpriteResourceManager));
+    SlotsMinigameSpriteResourceManager *v0 = Heap_Alloc(heapID, sizeof(SlotsMinigameSpriteResourceManager));
 
     GF_ASSERT(v0 != NULL);
 
@@ -65,10 +65,10 @@ SlotsMinigame_SpriteResourceManager *SlotsMinigame_SpriteResourceManager_Create(
     v0->paletteResource = SpriteResourceCollection_New(paletteCapacity, 1, heapID);
     v0->cellResource = SpriteResourceCollection_New(cellCapacity, 2, heapID);
     v0->animationResource = SpriteResourceCollection_New(animationCapacity, 3, heapID);
-    v0->charBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigame_SpriteResourceReference)) * charCapacity);
-    v0->paletteBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigame_SpriteResourceReference)) * paletteCapacity);
-    v0->cellBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigame_SpriteResourceReference)) * cellCapacity);
-    v0->animationBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigame_SpriteResourceReference)) * animationCapacity);
+    v0->charBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigameSpriteResourceReference)) * charCapacity);
+    v0->paletteBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigameSpriteResourceReference)) * paletteCapacity);
+    v0->cellBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigameSpriteResourceReference)) * cellCapacity);
+    v0->animationBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigameSpriteResourceReference)) * animationCapacity);
 
     {
         u32 v1;
@@ -93,7 +93,7 @@ SlotsMinigame_SpriteResourceManager *SlotsMinigame_SpriteResourceManager_Create(
     return v0;
 }
 
-void SlotsMinigame_SpriteResourceManager_Destroy(SlotsMinigame_SpriteResourceManager *spriteResourceManager)
+void SlotsMinigame_SpriteResourceManager_Destroy(SlotsMinigameSpriteResourceManager *spriteResourceManager)
 {
     u32 v0;
 
@@ -136,13 +136,13 @@ void SlotsMinigame_SpriteResourceManager_Destroy(SlotsMinigame_SpriteResourceMan
     Heap_Free(spriteResourceManager);
 }
 
-void SlotsMinigame_SpriteResourceManager_Update(SlotsMinigame_SpriteResourceManager *spriteResourceManager)
+void SlotsMinigame_SpriteResourceManager_Update(SlotsMinigameSpriteResourceManager *spriteResourceManager)
 {
     SpriteList_Update(spriteResourceManager->spriteList);
     CellTransfer_Update();
 }
 
-void SlotsMinigame_SpriteResourceManager_LoadTiles(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 vramType, NARC *narc, u32 memberIndex, u32 id)
+void SlotsMinigame_SpriteResourceManager_LoadTiles(SlotsMinigameSpriteResourceManager *spriteResourceManager, u32 vramType, NARC *narc, u32 memberIndex, u32 id)
 {
     u32 v0;
 
@@ -158,7 +158,7 @@ void SlotsMinigame_SpriteResourceManager_LoadTiles(SlotsMinigame_SpriteResourceM
     GF_ASSERT(FALSE);
 }
 
-void SlotsMinigame_SpriteResourceManager_RequestChar(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 id)
+void SlotsMinigame_SpriteResourceManager_RequestChar(SlotsMinigameSpriteResourceManager *spriteResourceManager, u32 id)
 {
     u32 v0;
 
@@ -172,7 +172,7 @@ void SlotsMinigame_SpriteResourceManager_RequestChar(SlotsMinigame_SpriteResourc
     GF_ASSERT(FALSE);
 }
 
-void SlotsMinigame_SpriteResourceManager_FreeChar(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 id)
+void SlotsMinigame_SpriteResourceManager_FreeChar(SlotsMinigameSpriteResourceManager *spriteResourceManager, u32 id)
 {
     u32 v0;
 
@@ -186,7 +186,7 @@ void SlotsMinigame_SpriteResourceManager_FreeChar(SlotsMinigame_SpriteResourceMa
     GF_ASSERT(FALSE);
 }
 
-void SlotsMinigame_SpriteResourceManager_LoadPalettes(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 vramType, NARC *narc, u32 memberIndex, u32 id)
+void SlotsMinigame_SpriteResourceManager_LoadPalettes(SlotsMinigameSpriteResourceManager *spriteResourceManager, u32 vramType, NARC *narc, u32 memberIndex, u32 id)
 {
     u32 v0;
 
@@ -202,7 +202,7 @@ void SlotsMinigame_SpriteResourceManager_LoadPalettes(SlotsMinigame_SpriteResour
     GF_ASSERT(FALSE);
 }
 
-void SlotsMinigame_SpriteResourceManager_RequestPalette(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 id)
+void SlotsMinigame_SpriteResourceManager_RequestPalette(SlotsMinigameSpriteResourceManager *spriteResourceManager, u32 id)
 {
     u32 v0;
 
@@ -216,7 +216,7 @@ void SlotsMinigame_SpriteResourceManager_RequestPalette(SlotsMinigame_SpriteReso
     GF_ASSERT(FALSE);
 }
 
-void SlotsMinigame_SpriteResourceManager_FreePalette(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 id)
+void SlotsMinigame_SpriteResourceManager_FreePalette(SlotsMinigameSpriteResourceManager *spriteResourceManager, u32 id)
 {
     u32 v0;
 
@@ -230,7 +230,7 @@ void SlotsMinigame_SpriteResourceManager_FreePalette(SlotsMinigame_SpriteResourc
     GF_ASSERT(FALSE);
 }
 
-void SlotsMinigame_SpriteResourceManager_LoadCells(SlotsMinigame_SpriteResourceManager *spriteResourceManager, NARC *narc, u32 memberIndex, u32 id)
+void SlotsMinigame_SpriteResourceManager_LoadCells(SlotsMinigameSpriteResourceManager *spriteResourceManager, NARC *narc, u32 memberIndex, u32 id)
 {
     u32 v0;
 
@@ -246,7 +246,7 @@ void SlotsMinigame_SpriteResourceManager_LoadCells(SlotsMinigame_SpriteResourceM
     GF_ASSERT(FALSE);
 }
 
-void SlotsMinigame_SpriteResourceManager_LoadAnimations(SlotsMinigame_SpriteResourceManager *spriteResourceManager, NARC *narc, u32 memberIndex, u32 id)
+void SlotsMinigame_SpriteResourceManager_LoadAnimations(SlotsMinigameSpriteResourceManager *spriteResourceManager, NARC *narc, u32 memberIndex, u32 id)
 {
     u32 v0;
 
@@ -262,7 +262,7 @@ void SlotsMinigame_SpriteResourceManager_LoadAnimations(SlotsMinigame_SpriteReso
     GF_ASSERT(FALSE);
 }
 
-void SlotsMinigame_SpriteResourceManager_FreeAll(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 charID, u32 paletteID, u32 cellID, u32 animationID)
+void SlotsMinigame_SpriteResourceManager_FreeAll(SlotsMinigameSpriteResourceManager *spriteResourceManager, u32 charID, u32 paletteID, u32 cellID, u32 animationID)
 {
     u32 v0;
 
@@ -311,7 +311,7 @@ void SlotsMinigame_SpriteResourceManager_FreeAll(SlotsMinigame_SpriteResourceMan
     }
 }
 
-void SlotsMinigame_SpriteResourceManager_CreateSprite(SlotsMinigame_SpriteResourceManager *spriteResourceManager, SlotsMinigame_Sprite *slotsMinigameSprite, const VecFx32 *positionVector, u32 vramType, int vramTransfer, u32 charResourceID, u32 paletteResourceID, u32 cellResourceID, u32 animationResourceID, int resourcePriority, int spritePriority)
+void SlotsMinigame_SpriteResourceManager_CreateSprite(SlotsMinigameSpriteResourceManager *spriteResourceManager, SlotsMinigameSprite *slotsMinigameSprite, const VecFx32 *positionVector, u32 vramType, int vramTransfer, u32 charResourceID, u32 paletteResourceID, u32 cellResourceID, u32 animationResourceID, int resourcePriority, int spritePriority)
 {
     SpriteResourcesHeader v0;
     SpriteListTemplate v1;
@@ -342,7 +342,7 @@ void SlotsMinigame_SpriteResourceManager_CreateSprite(SlotsMinigame_SpriteResour
     GF_ASSERT(slotsMinigameSprite->sprite != NULL);
 }
 
-void SlotsMinigame_DeleteSprite(SlotsMinigame_Sprite *sprite)
+void SlotsMinigame_DeleteSprite(SlotsMinigameSprite *sprite)
 {
     if (sprite->hasImageProxy == TRUE) {
         SpriteTransfer_DeleteCharTransfer(sprite->imageProxy);

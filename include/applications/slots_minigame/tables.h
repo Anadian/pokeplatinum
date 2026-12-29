@@ -3,64 +3,64 @@
 
 #include "applications/slots_minigame/enums.h"
 
-typedef struct SlotsMinigame_WeightPair {
+typedef struct SlotsMinigameWeightPair {
     u16 highBitWeight;
     u16 lowBitWeight;
-} SlotsMinigame_WeightPair;
+} SlotsMinigameWeightPair;
 
-typedef struct SlotsMinigame_SymbolFlagChance {
-    SlotsMinigame_WeightPair cherryWeights;
-    SlotsMinigame_WeightPair rupeeWeights;
-    SlotsMinigame_WeightPair pikachuWeights;
-    SlotsMinigame_WeightPair replayWeights;
-} SlotsMinigame_SymbolFlagChance;
+typedef struct SlotsMinigameSymbolFlagChance {
+    SlotsMinigameWeightPair cherryWeights;
+    SlotsMinigameWeightPair rupeeWeights;
+    SlotsMinigameWeightPair pikachuWeights;
+    SlotsMinigameWeightPair replayWeights;
+} SlotsMinigameSymbolFlagChance;
 
-typedef struct SlotsMinigame_PointingRoundClefairyVariantChance {
+typedef struct SlotsMinigamePointingRoundClefairyVariantChance {
     u32 weight;
-    enum SlotsMinigame_ClefairyVariant clefairyVariant;
-} SlotsMinigame_PointingRoundClefairyVariantChance;
+    enum SlotsMinigameClefairyVariant clefairyVariant;
+} SlotsMinigamePointingRoundClefairyVariantChance;
 
-typedef struct SlotsMinigame_PointingRoundSymbolChance {
+typedef struct SlotsMinigamePointingRoundSymbolChance {
     u32 targetSymbolChance; // Chance that this row selects the pointing-round target symbol.
-    enum SlotsMinigame_Symbol symbol;
-    enum SlotsMinigame_PointingRoundSymbolTier pointingRoundSymbolTier;
-} SlotsMinigame_PointingRoundSymbolChance;
+    enum SlotsMinigameSymbol symbol;
+    enum SlotsMinigamePointingRoundSymbolTier pointingRoundSymbolTier;
+} SlotsMinigamePointingRoundSymbolChance;
 
-typedef struct SlotsMinigame_PointingRoundContinueAnimationChance {
-    enum SlotsMinigame_ContinueChanceBucket continueChanceBucketFloor; // Inclusive lower bound of the continue-chance bucket that selects this row.
+typedef struct SlotsMinigamePointingRoundContinueAnimationChance {
+    enum SlotsMinigameContinueChanceBucket continueChanceBucketFloor; // Inclusive lower bound of the continue-chance bucket that selects this row.
     u32 continueAnimationFullChance; // Chance of the Full continue animation; this branch continues the streak.
     u32 continueAnimationShortChance; // Chance of the Short continue animation; this branch continues the streak.
     u32 continueAnimationPikachuChance; // Chance of the Pikachu continue animation; records the remainder and continues the streak.
-} SlotsMinigame_PointingRoundContinueAnimationChance;
+} SlotsMinigamePointingRoundContinueAnimationChance;
 
-extern const u32 sSlotsMinigame_NormalRound_VariantChance[6];
+extern const u32 sSlotsMinigameNormalRoundVariantChance[6];
 
-extern const int sSlotsMinigame_PointingRoundLinePayouts[6];
+extern const int sSlotsMinigamePointingRoundLinePayouts[6];
 
-extern const u32 sSlotsMinigame_PointingRound_ContinuePenaltyChance[6];
+extern const u32 sSlotsMinigamePointingRoundContinuePenaltyChance[6];
 
-extern const u32 sSlotsMinigame_NormalRound_BallBonusChance[6];
+extern const u32 sSlotsMinigameNormalRoundBallBonusChance[6];
 
-extern const u32 sSlotsMinigame_ClappingRound_LowBallBonusChance[6];
+extern const u32 sSlotsMinigameClappingRoundLowBallBonusChance[6];
 
-extern const int sSlotsMinigame_NormalLinePayouts[6];
+extern const int sSlotsMinigameNormalLinePayouts[6];
 
-extern const u32 sSlotsMinigame_PointingRound_InitialContinueChance[SLOTSMINIGAME_SYMBOL_COUNT];
+extern const u32 sSlotsMinigamePointingRoundInitialContinueChance[SLOTSMINIGAME_SYMBOL_COUNT];
 
-extern const u32 sSlotsMinigame_PointingRound_BackupContinueChance[6];
+extern const u32 sSlotsMinigamePointingRoundBackupContinueChance[6];
 
-extern const u32 sSlotsMinigame_PointingRound_ContinuePenaltyMagnitudeChance[6][2];
+extern const u32 sSlotsMinigamePointingRoundContinuePenaltyMagnitudeChance[6][2];
 
-extern const SlotsMinigame_SymbolFlagChance sSlotsMinigame_NormalRound_SymbolFlagChance[6];
+extern const SlotsMinigameSymbolFlagChance sSlotsMinigameNormalRoundSymbolFlagChance[6];
 
-extern const u32 sSlotsMinigame_ClappingRound_SymbolFlagChance[6][4];
+extern const u32 sSlotsMinigameClappingRoundSymbolFlagChance[6][4];
 
-extern const enum SlotsMinigame_ReelSymbol sSlotsMinigame_ReelStrips[3][21];
+extern const enum SlotsMinigameReelSymbol sSlotsMinigameReelStrips[3][21];
 
-extern const SlotsMinigame_PointingRoundClefairyVariantChance sSlotsMinigame_PointingRound_ClefairyVariantChance[6][SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_COUNT][SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT];
+extern const SlotsMinigamePointingRoundClefairyVariantChance sSlotsMinigamePointingRoundClefairyVariantChance[6][SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_COUNT][SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT];
 
-extern const SlotsMinigame_PointingRoundSymbolChance sSlotsMinigame_PointingRound_SymbolChance[6][SLOTSMINIGAME_SYMBOL_COUNT];
+extern const SlotsMinigamePointingRoundSymbolChance sSlotsMinigamePointingRoundSymbolChance[6][SLOTSMINIGAME_SYMBOL_COUNT];
 
-extern const SlotsMinigame_PointingRoundContinueAnimationChance sSlotsMinigame_PointingRound_ContinueAnimationChance[6][SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_COUNT];
+extern const SlotsMinigamePointingRoundContinueAnimationChance sSlotsMinigamePointingRoundContinueAnimationChance[6][SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_COUNT];
 
 #endif // POKEPLATINUM_SLOTS_MINIGAME_TABLES_H

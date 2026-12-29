@@ -13,55 +13,55 @@
 #include "string_template.h"
 #include "sys_task_manager.h"
 
-typedef struct SlotsMinigame_OverlayState SlotsMinigame_OverlayState;
+typedef struct SlotsMinigameOverlayState SlotsMinigameOverlayState;
 
-typedef struct SlotsMinigame_MessageBox {
+typedef struct SlotsMinigameMessageBox {
     MessageLoader *messageLoader;
     StringTemplate *stringTemplate;
     Window windowBuffer[1];
     void *unk_18;
-} SlotsMinigame_MessageBox;
+} SlotsMinigameMessageBox;
 
-typedef struct SlotsMinigame_SoundSequenceController {
+typedef struct SlotsMinigameSoundSequenceController {
     u32 command; // 0 No Change, 1 Stop/Pause, 2 Play
     BOOL isSoundSequenceChangeActive;
-    enum SlotsMinigame_SoundSequenceID formerSequenceID;
-    enum SlotsMinigame_SoundSequenceID currentSequenceID;
+    enum SlotsMinigameSoundSequenceID formerSequenceID;
+    enum SlotsMinigameSoundSequenceID currentSequenceID;
     SysTask *task;
-} SlotsMinigame_SoundSequenceController;
+} SlotsMinigameSoundSequenceController;
 
-typedef struct SlotsMinigame_ReelTask {
+typedef struct SlotsMinigameReelTask {
     u32 state;
     BOOL done;
     fx32 bounceOffset;
     int bounceFrame;
-    enum SlotsMinigame_ReelIndex reelIndex;
+    enum SlotsMinigameReelIndex reelIndex;
     int targetOffset;
     int remainingSteps;
     SysTask *task;
-    SlotsMinigame_OverlayState *overlayState;
-} SlotsMinigame_ReelTask;
+    SlotsMinigameOverlayState *overlayState;
+} SlotsMinigameReelTask;
 
-typedef struct SlotsMinigame_Play_TaskArgs {
+typedef struct SlotsMinigamePlayTaskArgs {
     u32 state;
     BOOL payoutCollected;
     int payoutFrameCounter;
-    SlotsMinigame_OverlayState *overlayState;
+    SlotsMinigameOverlayState *overlayState;
     SysTask *task;
     OverworldAnimManager *overworldAnimationManager1;
     OverworldAnimManager *overworldAnimationManager2;
-} SlotsMinigame_Play_TaskArgs;
+} SlotsMinigamePlayTaskArgs;
 
-typedef struct SlotsMinigame_AnimationManager {
+typedef struct SlotsMinigameAnimationManager {
     u32 animationState;
     u32 step;
     BOOL done;
     BOOL hideDisplays;
     int frameCounter;
     int inputIndex;
-    enum SlotsMinigame_Ball ball;
-    enum SlotsMinigame_ClefairyVariant clefairyVariant;
-    SlotsMinigame_OverlayState *overlayState;
+    enum SlotsMinigameBall ball;
+    enum SlotsMinigameClefairyVariant clefairyVariant;
+    SlotsMinigameOverlayState *overlayState;
     SysTask *task;
     OverworldAnimManager *ballAnimationManager;
     OverworldAnimManager *pokeBallEffectManager;
@@ -71,10 +71,10 @@ typedef struct SlotsMinigame_AnimationManager {
     OverworldAnimManager *rightIndicatorManager;
     OverworldAnimManager *remainingSpinsCounter;
     OverworldAnimManager *pointingRoundPayoutCounter;
-} SlotsMinigame_AnimationManager;
+} SlotsMinigameAnimationManager;
 
-typedef struct SlotsMinigame_RawPaletteData {
-    SlotsMinigame_OverlayState *overlayState;
+typedef struct SlotsMinigameRawPaletteData {
+    SlotsMinigameOverlayState *overlayState;
     u16 reelWindowNormalPalette[16];
     u16 reelWindowHighlightedPalette[16];
     u16 backupContinueFlashPalette[16];
@@ -83,16 +83,16 @@ typedef struct SlotsMinigame_RawPaletteData {
     u16 paylineNormalPalettes[5][16];
     u16 paylineHighlightedPalettes[5][16];
     u16 paylineBlendedPalettes[5][16];
-} SlotsMinigame_RawPaletteData;
+} SlotsMinigameRawPaletteData;
 
-struct SlotsMinigame_OverlayState {
+struct SlotsMinigameOverlayState {
     u32 state;
     u32 nextState;
     BOOL isPointingRoundSpin;
     u32 pointingRoundSpinCount;
     u32 remainingPointingRoundSpins;
     u32 pointingRoundPayout;
-    u32 continueChance; // Active continue chance for the pointing-round streak; seeded from sSlotsMinigame_PointingRound_InitialContinueChance and reduced by RollContinuePenaltyMagnitudeCheck.
+    u32 continueChance; // Active continue chance for the pointing-round streak; seeded from sSlotsMinigamePointingRoundInitialContinueChance and reduced by RollContinuePenaltyMagnitudeCheck.
     u32 pointingRoundStreak;
     u32 bestPointingRoundStreak;
     BOOL backupContinueState; // FALSE = none, TRUE = armed by RollBackupContinueCheck; bypasses a failed continue check.
@@ -103,10 +103,10 @@ struct SlotsMinigame_OverlayState {
     u32 reserved_38;
     u32 reserved_3C;
     u32 reserved_40;
-    enum SlotsMinigame_ReelSymbol winningSymbol;
+    enum SlotsMinigameReelSymbol winningSymbol;
     u32 winningPaylineMask;
-    enum SlotsMinigame_PointingRoundSymbolTier pointingRoundSymbolTier;
-    enum SlotsMinigame_Symbol targetSymbolIndex;
+    enum SlotsMinigamePointingRoundSymbolTier pointingRoundSymbolTier;
+    enum SlotsMinigameSymbol targetSymbolIndex;
     u32 inputSequence[3];
     int coins;
     int currentPayout;
@@ -115,25 +115,25 @@ struct SlotsMinigame_OverlayState {
     BOOL fullReelTargetSearch;
     u32 paylineFlags;
     u32 reserved_78;
-    enum SlotsMinigame_ButtonState buttonStates[3];
+    enum SlotsMinigameButtonState buttonStates[3];
     int slotMachineVariant;
     fx32 reelSpeed;
     fx32 reelPositions[3];
     fx32 reelYOffsets[3];
     int reelOffsets[3];
-    SlotsMinigame_ReelTask reelTasks[3];
-    SlotsMinigame_Play_TaskArgs playTaskArgs;
-    SlotsMinigame_AnimationManager animationManager;
-    SlotsMinigame_RawPaletteData rawPaletteData;
-    SlotsMinigame_MessageBox messageBox;
-    SlotsMinigame_SoundSequenceController soundSequenceController;
+    SlotsMinigameReelTask reelTasks[3];
+    SlotsMinigamePlayTaskArgs playTaskArgs;
+    SlotsMinigameAnimationManager animationManager;
+    SlotsMinigameRawPaletteData rawPaletteData;
+    SlotsMinigameMessageBox messageBox;
+    SlotsMinigameSoundSequenceController soundSequenceController;
     NARC *narc;
     BgConfig *bgConfig;
     NNSG2dScreenData *screenData;
     NNSG2dCharacterData *characterData;
     NNSG2dPaletteData *paletteData;
     OverworldAnimManagerList *overworldAnimationManagerList;
-    SlotsMinigame_SpriteResourceManager *spriteResourceManager;
+    SlotsMinigameSpriteResourceManager *spriteResourceManager;
     OverworldAnimManager *overworldAnimationManager;
     u32 totalPayout;
     u32 coinsSpent;

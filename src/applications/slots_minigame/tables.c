@@ -3,7 +3,7 @@
 #include <nitro.h>
 #include <string.h>
 
-const enum SlotsMinigame_ReelSymbol sSlotsMinigame_ReelStrips[3][21] = {
+const enum SlotsMinigameReelSymbol sSlotsMinigameReelStrips[3][21] = {
     {
         0x5,
         0x3,
@@ -75,7 +75,7 @@ const enum SlotsMinigame_ReelSymbol sSlotsMinigame_ReelStrips[3][21] = {
     },
 };
 
-const int sSlotsMinigame_NormalLinePayouts[6] = {
+const int sSlotsMinigameNormalLinePayouts[6] = {
     0x64,
     0x64,
     0x0,
@@ -84,7 +84,7 @@ const int sSlotsMinigame_NormalLinePayouts[6] = {
     0xF
 };
 
-const int sSlotsMinigame_PointingRoundLinePayouts[6] = {
+const int sSlotsMinigamePointingRoundLinePayouts[6] = {
     0x64,
     0x64,
     0xF,
@@ -93,7 +93,7 @@ const int sSlotsMinigame_PointingRoundLinePayouts[6] = {
     0xF
 };
 
-const u32 sSlotsMinigame_NormalRound_BallBonusChance[6] = {
+const u32 sSlotsMinigameNormalRoundBallBonusChance[6] = {
     0x19,
     0x19,
     0x1E,
@@ -102,7 +102,7 @@ const u32 sSlotsMinigame_NormalRound_BallBonusChance[6] = {
     0x23
 };
 
-const SlotsMinigame_SymbolFlagChance sSlotsMinigame_NormalRound_SymbolFlagChance[6] = {
+const SlotsMinigameSymbolFlagChance sSlotsMinigameNormalRoundSymbolFlagChance[6] = {
     {
         { 0x1, 0x4 },
         { 0x2, 0xD },
@@ -141,7 +141,7 @@ const SlotsMinigame_SymbolFlagChance sSlotsMinigame_NormalRound_SymbolFlagChance
     },
 };
 
-const u32 sSlotsMinigame_NormalRound_VariantChance[6] = {
+const u32 sSlotsMinigameNormalRoundVariantChance[6] = {
     0x50,
     0x50,
     0x50,
@@ -150,7 +150,7 @@ const u32 sSlotsMinigame_NormalRound_VariantChance[6] = {
     0x46
 };
 
-const SlotsMinigame_PointingRoundSymbolChance sSlotsMinigame_PointingRound_SymbolChance[6][SLOTSMINIGAME_SYMBOL_COUNT] = {
+const SlotsMinigamePointingRoundSymbolChance sSlotsMinigamePointingRoundSymbolChance[6][SLOTSMINIGAME_SYMBOL_COUNT] = {
     {
         { 0x5, SLOTSMINIGAME_SYMBOL_CHERRY, SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_LOW },
         { 0xA, SLOTSMINIGAME_SYMBOL_GALACTIC, SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_MEDIUM },
@@ -201,7 +201,7 @@ const SlotsMinigame_PointingRoundSymbolChance sSlotsMinigame_PointingRound_Symbo
     },
 };
 
-const u32 sSlotsMinigame_PointingRound_InitialContinueChance[SLOTSMINIGAME_SYMBOL_COUNT] = {
+const u32 sSlotsMinigamePointingRoundInitialContinueChance[SLOTSMINIGAME_SYMBOL_COUNT] = {
     0x32,
     0x46,
     0x5A,
@@ -210,7 +210,7 @@ const u32 sSlotsMinigame_PointingRound_InitialContinueChance[SLOTSMINIGAME_SYMBO
     0x5A
 };
 
-const SlotsMinigame_PointingRoundClefairyVariantChance sSlotsMinigame_PointingRound_ClefairyVariantChance[6][SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_COUNT][SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT] = {
+const SlotsMinigamePointingRoundClefairyVariantChance sSlotsMinigamePointingRoundClefairyVariantChance[6][SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_COUNT][SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT] = {
     {
         {
             { 0x5, SLOTSMINIGAME_CLEFAIRY_VARIANT_SHINY },
@@ -315,7 +315,7 @@ const SlotsMinigame_PointingRoundClefairyVariantChance sSlotsMinigame_PointingRo
     },
 };
 
-const u32 sSlotsMinigame_ClappingRound_LowBallBonusChance[6] = {
+const u32 sSlotsMinigameClappingRoundLowBallBonusChance[6] = {
     0x19,
     0x19,
     0x1E,
@@ -324,7 +324,7 @@ const u32 sSlotsMinigame_ClappingRound_LowBallBonusChance[6] = {
     0x23
 };
 
-const u32 sSlotsMinigame_ClappingRound_SymbolFlagChance[6][4] = {
+const u32 sSlotsMinigameClappingRoundSymbolFlagChance[6][4] = {
     { 0x5, 0xF, 0x1E, 0x32 },
     { 0x5, 0xF, 0x1E, 0x32 },
     { 0x5, 0xF, 0x1E, 0x32 },
@@ -333,7 +333,7 @@ const u32 sSlotsMinigame_ClappingRound_SymbolFlagChance[6][4] = {
     { 0x5, 0xF, 0x1E, 0x32 }
 };
 
-const u32 sSlotsMinigame_PointingRound_BackupContinueChance[6] = {
+const u32 sSlotsMinigamePointingRoundBackupContinueChance[6] = {
     0x1,
     0x1,
     0x3,
@@ -342,7 +342,7 @@ const u32 sSlotsMinigame_PointingRound_BackupContinueChance[6] = {
     0x5
 };
 
-const u32 sSlotsMinigame_PointingRound_ContinuePenaltyChance[6] = {
+const u32 sSlotsMinigamePointingRoundContinuePenaltyChance[6] = {
     0x3,
     0x3,
     0x5,
@@ -351,7 +351,7 @@ const u32 sSlotsMinigame_PointingRound_ContinuePenaltyChance[6] = {
     0x7
 };
 
-const u32 sSlotsMinigame_PointingRound_ContinuePenaltyMagnitudeChance[6][2] = {
+const u32 sSlotsMinigamePointingRoundContinuePenaltyMagnitudeChance[6][2] = {
     { 0x19, 0x14 },
     { 0x14, 0xF },
     { 0xF, 0xF },
@@ -360,7 +360,7 @@ const u32 sSlotsMinigame_PointingRound_ContinuePenaltyMagnitudeChance[6][2] = {
     { 0x5, 0xA }
 };
 
-const SlotsMinigame_PointingRoundContinueAnimationChance sSlotsMinigame_PointingRound_ContinueAnimationChance[6][SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_COUNT] = {
+const SlotsMinigamePointingRoundContinueAnimationChance sSlotsMinigamePointingRoundContinueAnimationChance[6][SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_COUNT] = {
     {
         { SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_75, 0xA, 0xA, 0x50 },
         { SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_65, 0xA, 0x1E, 0x3C },
