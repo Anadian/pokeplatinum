@@ -14,6 +14,6 @@ void SlotsMinigame_DrawMessageBox(SlotsMinigameOverlayState *overlayState, u32 m
 void SlotsMinigame_FreeMessageBox(SlotsMinigameOverlayState *overlayState);
 void SlotsMinigame_SoundSequence_StartChange(SlotsMinigameOverlayState *overlayState, enum SlotsMinigameSoundSequenceID sequenceID);
 void *SlotsMinigame_AllocateMemory(u32 size);
-void *SlotsMinigame_CopyArchive(SlotsMinigameOverlayState *overlayState, u32 memberIndex, int useHeapAlloc);
+void *SlotsMinigame_LoadArchiveMember(SlotsMinigameOverlayState *overlayState, u32 memberIndex, int useHeapAlloc);
 
 #endif // POKEPLATINUM_SLOTS_MINIGAME_APP_H

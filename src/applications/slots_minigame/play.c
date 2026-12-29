@@ -174,7 +174,7 @@ typedef struct SlotsMinigamePaletteFadeTask {
 
 static void SlotsMinigame_RandomizeReelPositions(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_InitReelTasks(SlotsMinigameOverlayState *overlayState);
-static void SlotsMinigame_DoneReelTasks(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_StopReelTasks(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_StartReelStop(SlotsMinigameOverlayState *overlayState, enum SlotsMinigameReelIndex reelIndex);
 static void SlotsMinigame_SetReelTaskState(SlotsMinigameOverlayState *overlayState, enum SlotsMinigameReelIndex reelIndex);
 static BOOL SlotsMinigame_IsReelTaskDone(SlotsMinigameOverlayState *overlayState, enum SlotsMinigameReelIndex reelIndex);
@@ -220,19 +220,19 @@ static void SlotsMinigame_PointingRound_RollContinuePenaltyMagnitudeCheck(SlotsM
 static enum SlotsMinigameContinueAnimation SlotsMinigame_PointingRound_RollContinueAnimationCheck(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_PointingRound_DeriveDesiredSequence(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_PlayTask_StartTask(SlotsMinigameOverlayState *overlayState);
-static void SlotsMinigame_PlayTask_DoneTask(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_PlayTask_StopTask(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_PlayTask_StartPayoutCollection(SlotsMinigameOverlayState *overlayState);
 static BOOL SlotsMinigame_PlayTask_IsPayoutCollected(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args);
 static void SlotsMinigame_PlayTask_InitAnimationManagers(SlotsMinigamePlayTaskArgs *taskArgs);
 static void SlotsMinigame_InitAnimationManagerTask(SlotsMinigameOverlayState *overlayState);
-static void SlotsMinigame_DoneAnimationManagerTask(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_StopAnimationManagerTask(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_SetAnimationState(SlotsMinigameOverlayState *overlayState, u32 animationState);
 static BOOL SlotsMinigame_IsAnimationDone(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_InitPointingRoundDisplays(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_FinishPointingRoundDisplays(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_LoadRawPaletteData(SlotsMinigameOverlayState *overlayState);
-static void SlotsMinigame_Play_NoOp(SlotsMinigameOverlayState *overlayState);
+static void SlotsMinigame_Play_Noop(SlotsMinigameOverlayState *overlayState);
 static void SlotsMinigame_CopyPaletteBank(NNSG2dPaletteData *paletteData, int bank, u16 *outPalette);
 static void SlotsMinigame_BlendColor555(u16 colorA, u16 colorB, u16 blend, u16 *outColor);
 static void SlotsMinigame_BlendPalette(const u16 *paletteA, const u16 *paletteB, u16 blend, u16 *outPalette);
@@ -266,7 +266,7 @@ static BOOL SlotsMinigame_IsInputSequenceCorrectForRandom(SlotsMinigameOverlaySt
 static void SlotsMinigame_SetReelWindowHighlighted(SlotsMinigameOverlayState *overlayState, enum SlotsMinigameReelIndex reelIndex);
 static void SlotsMinigame_SetReelWindowNormal(SlotsMinigameOverlayState *overlayState, enum SlotsMinigameReelIndex reelIndex);
 static u32 SlotsMinigame_GetPayout(SlotsMinigameOverlayState *overlayState);
-static void SlotsMinigame_SystemTask_IterateAnimationFunctions(SysTask *sysTask, void *aniManPtr);
+static void SlotsMinigame_SysTask_IterateAnimationFunctions(SysTask *sysTask, void *aniManPtr);
 static void SlotsMinigame_ReelWindowPaletteFadeInTask(SysTask *task, void *context);
 static void SlotsMinigame_ReelWindowPaletteFadeOutTask(SysTask *task, void *context);
 static void SlotsMinigame_ReelWindowPaletteFlashTask(SysTask *task, void *context);
@@ -288,10 +288,10 @@ void SlotsMinigame_Play_Start(SlotsMinigameOverlayState *overlayState)
 
 void SlotsMinigame_Play_End(SlotsMinigameOverlayState *overlayState)
 {
-    SlotsMinigame_DoneReelTasks(overlayState);
-    SlotsMinigame_PlayTask_DoneTask(overlayState);
-    SlotsMinigame_DoneAnimationManagerTask(overlayState);
-    SlotsMinigame_Play_NoOp(overlayState);
+    SlotsMinigame_StopReelTasks(overlayState);
+    SlotsMinigame_PlayTask_StopTask(overlayState);
+    SlotsMinigame_StopAnimationManagerTask(overlayState);
+    SlotsMinigame_Play_Noop(overlayState);
 }
 
 static void SlotsMinigame_RandomizeReelPositions(SlotsMinigameOverlayState *overlayState)
@@ -1584,7 +1584,7 @@ static void SlotsMinigame_InitReelTasks(SlotsMinigameOverlayState *overlayState)
     } while (v0 < 3);
 }
 
-static void SlotsMinigame_DoneReelTasks(SlotsMinigameOverlayState *overlayState)
+static void SlotsMinigame_StopReelTasks(SlotsMinigameOverlayState *overlayState)
 {
     u32 v0 = 0;
 
@@ -3150,7 +3150,7 @@ static void SlotsMinigame_PlayTask_StartTask(SlotsMinigameOverlayState *overlayS
     v0->task = SysTask_Start(SlotsMinigame_Play_TaskCallback, v0, 138);
 }
 
-static void SlotsMinigame_PlayTask_DoneTask(SlotsMinigameOverlayState *overlayState)
+static void SlotsMinigame_PlayTask_StopTask(SlotsMinigameOverlayState *overlayState)
 {
     SysTask_Done(overlayState->playTaskArgs.task);
 }
@@ -3270,10 +3270,10 @@ static void SlotsMinigame_InitAnimationManagerTask(SlotsMinigameOverlayState *ov
     v0->animationState = 0;
     v0->step = 0;
     v0->overlayState = overlayState;
-    v0->task = SysTask_Start(SlotsMinigame_SystemTask_IterateAnimationFunctions, v0, 132);
+    v0->task = SysTask_Start(SlotsMinigame_SysTask_IterateAnimationFunctions, v0, 132);
 }
 
-static void SlotsMinigame_DoneAnimationManagerTask(SlotsMinigameOverlayState *overlayState)
+static void SlotsMinigame_StopAnimationManagerTask(SlotsMinigameOverlayState *overlayState)
 {
     SlotsMinigameAnimationManager *v0 = &overlayState->animationManager;
     SysTask_Done(v0->task);
@@ -3314,7 +3314,7 @@ static void SlotsMinigame_FinishPointingRoundDisplays(SlotsMinigameOverlayState 
     OverworldAnimManager_Finish(overlayState->animationManager.pointingRoundPayoutCounter);
 }
 
-static void SlotsMinigame_SystemTask_IterateAnimationFunctions(SysTask *sysTask, void *aniManPtr)
+static void SlotsMinigame_SysTask_IterateAnimationFunctions(SysTask *sysTask, void *aniManPtr)
 {
     int v0;
     SlotsMinigameAnimationManager *v1 = aniManPtr;
@@ -3360,20 +3360,20 @@ static int SlotsMinigame_Animation_StartSpin_SetBallAnimationStateShake(SlotsMin
     return 0;
 }
 
-static int SlotsMinigame_ReturnZero(SlotsMinigameAnimationManager *animationManager)
+static int SlotsMinigame_Animation_Noop(SlotsMinigameAnimationManager *animationManager)
 {
     return 0;
 }
 
 static int (*const sSlotsMinigameAnimationIdleSteps[])(SlotsMinigameAnimationManager *) = {
-    SlotsMinigame_ReturnZero,
+    SlotsMinigame_Animation_Noop,
 };
 
 static int (*const sSlotsMinigameAnimationStartSpinSteps[])(SlotsMinigameAnimationManager *) = {
     SlotsMinigame_Animation_StartSpin_InitBallAnimation,
     SlotsMinigame_Animation_StartSpin_SetBallAnimationStateRise,
     SlotsMinigame_Animation_StartSpin_SetBallAnimationStateShake,
-    SlotsMinigame_ReturnZero,
+    SlotsMinigame_Animation_Noop,
 };
 
 static int SlotsMinigame_Animation_HideWinBallAnimation_SetBallAnimationStateDescend(SlotsMinigameAnimationManager *animationManager)
@@ -3397,7 +3397,7 @@ static int SlotsMinigame_Animation_HideWinBallAnimation_FinishManager(SlotsMinig
 static int (*const sSlotsMinigameAnimationHideWinBallAnimationSteps[])(SlotsMinigameAnimationManager *work) = {
     SlotsMinigame_Animation_HideWinBallAnimation_SetBallAnimationStateDescend,
     SlotsMinigame_Animation_HideWinBallAnimation_FinishManager,
-    SlotsMinigame_ReturnZero,
+    SlotsMinigame_Animation_Noop,
 };
 
 static int SlotsMinigame_Animation_Win_SetBallAnimationStateIdle(SlotsMinigameAnimationManager *animationManager)
@@ -3445,7 +3445,7 @@ static int (*const sSlotsMinigameAnimationWinSteps[])(SlotsMinigameAnimationMana
     SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy,
     SlotsMinigame_Animation_Win_SetClefairyState1,
     SlotsMinigame_Animation_Win_Finish,
-    SlotsMinigame_ReturnZero,
+    SlotsMinigame_Animation_Noop,
 };
 
 static int SlotsMinigame_Animation_WinClefairyExit_InitPokeBallEffect(SlotsMinigameAnimationManager *animationManager)
@@ -3495,7 +3495,7 @@ static int (*const sSlotsMinigameAnimationWinClefairyExitSteps[])(SlotsMinigameA
     SlotsMinigame_Animation_WinClefairyExit_FinishPokeBallEffectAndClefairy,
     SlotsMinigame_Animation_WinClefairyExit_SetBallAnimationStateDescend,
     SlotsMinigame_Animation_WinClefairyExit_FinishBallAnimation,
-    SlotsMinigame_ReturnZero,
+    SlotsMinigame_Animation_Noop,
 };
 
 static int SlotsMinigame_Animation_ContinueAnimationPikachu_Init(SlotsMinigameAnimationManager *animationManager)
@@ -3538,7 +3538,7 @@ static int (*const sSlotsMinigameAnimationContinueAnimationPikachuSteps[])(Slots
     SlotsMinigame_Animation_ContinueAnimationPikachu_Init,
     SlotsMinigame_Animation_ContinueAnimationPikachu_WaitForCry,
     SlotsMinigame_Animation_ContinueAnimationPikachu_Finish,
-    SlotsMinigame_ReturnZero,
+    SlotsMinigame_Animation_Noop,
 };
 
 static int SlotsMinigame_Animation_PointingRoundInputSequence_Init(SlotsMinigameAnimationManager *animationManager)
@@ -3576,7 +3576,7 @@ static int SlotsMinigame_Animation_PointingRoundInputSequence_Update(SlotsMiniga
 static int (*const sSlotsMinigameAnimationPointingRoundInputSequenceSteps[])(SlotsMinigameAnimationManager *) = {
     SlotsMinigame_Animation_PointingRoundInputSequence_Init,
     SlotsMinigame_Animation_PointingRoundInputSequence_Update,
-    SlotsMinigame_ReturnZero,
+    SlotsMinigame_Animation_Noop,
 };
 
 static int SlotsMinigame_Animation_IdleClefairy_SetClefairyState3(SlotsMinigameAnimationManager *animationManager)
@@ -3588,7 +3588,7 @@ static int SlotsMinigame_Animation_IdleClefairy_SetClefairyState3(SlotsMinigameA
 
 static int (*const sSlotsMinigameAnimationIdleClefairySteps[])(SlotsMinigameAnimationManager *) = {
     SlotsMinigame_Animation_IdleClefairy_SetClefairyState3,
-    SlotsMinigame_ReturnZero
+    SlotsMinigame_Animation_Noop
 };
 
 static int SlotsMinigame_Animation_FinishPointingRound_FinishDisplays(SlotsMinigameAnimationManager *animationManager)
@@ -3656,7 +3656,7 @@ static int (*const sSlotsMinigameAnimationFinishPointingRoundSteps[])(SlotsMinig
     SlotsMinigame_Animation_FinishPointingRound_InitTextAndDisplays,
     SlotsMinigame_Animation_FinishPointingRound_WaitBeforeBallAnimationDescend,
     SlotsMinigame_Animation_FinishPointingRound_FinishBallAnimation,
-    SlotsMinigame_ReturnZero,
+    SlotsMinigame_Animation_Noop,
 };
 
 static int SlotsMinigame_Animation_ClappingRoundSpinStart_SetClefairyState4(SlotsMinigameAnimationManager *animationManager)
@@ -3669,7 +3669,7 @@ static int SlotsMinigame_Animation_ClappingRoundSpinStart_SetClefairyState4(Slot
 
 static int (*const sSlotsMinigameAnimationClappingRoundSpinStartSteps[])(SlotsMinigameAnimationManager *) = {
     SlotsMinigame_Animation_ClappingRoundSpinStart_SetClefairyState4,
-    SlotsMinigame_ReturnZero
+    SlotsMinigame_Animation_Noop
 };
 
 static int SlotsMinigame_Animation_ClappingRoundWin_SetClefairyState8(SlotsMinigameAnimationManager *animationManager)
@@ -3682,7 +3682,7 @@ static int SlotsMinigame_Animation_ClappingRoundWin_SetClefairyState8(SlotsMinig
 
 static int (*const sSlotsMinigameAnimationClappingRoundWinSteps[])(SlotsMinigameAnimationManager *) = {
     SlotsMinigame_Animation_ClappingRoundWin_SetClefairyState8,
-    SlotsMinigame_ReturnZero,
+    SlotsMinigame_Animation_Noop,
 };
 
 static int SlotsMinigame_Animation_BallBonus_SetBallAnimationStateSettle(SlotsMinigameAnimationManager *animationManager)
@@ -3695,7 +3695,7 @@ static int SlotsMinigame_Animation_BallBonus_SetBallAnimationStateSettle(SlotsMi
 
 static int (*const sSlotsMinigameAnimationBallBonusSteps[])(SlotsMinigameAnimationManager *) = {
     SlotsMinigame_Animation_BallBonus_SetBallAnimationStateSettle,
-    SlotsMinigame_ReturnZero
+    SlotsMinigame_Animation_Noop
 };
 
 static int SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndClefairy(SlotsMinigameAnimationManager *animationManager)
@@ -3775,7 +3775,7 @@ static int (*const sSlotsMinigameAnimationContinueAnimationFullSteps[])(SlotsMin
     SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndClefairyAgain,
     SlotsMinigame_Animation_ContinueAnimationFull_SetClefairyState1,
     SlotsMinigame_Animation_ContinueAnimationFull_Finish,
-    SlotsMinigame_ReturnZero
+    SlotsMinigame_Animation_Noop
 };
 
 static int (*const *const sSlotsMinigamePointerToPointerToAnimationFunction[13])(SlotsMinigameAnimationManager *) = {
@@ -3801,7 +3801,7 @@ static void SlotsMinigame_LoadRawPaletteData(SlotsMinigameOverlayState *overlayS
     SlotsMinigameRawPaletteData *v2 = &overlayState->rawPaletteData;
 
     v2->overlayState = overlayState;
-    v0 = SlotsMinigame_CopyArchive(overlayState, 3, 0);
+    v0 = SlotsMinigame_LoadArchiveMember(overlayState, 3, 0);
 
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
 
@@ -3814,40 +3814,40 @@ static void SlotsMinigame_LoadRawPaletteData(SlotsMinigameOverlayState *overlayS
 
     Heap_Free(v0);
 
-    v0 = SlotsMinigame_CopyArchive(overlayState, 5, 0);
+    v0 = SlotsMinigame_LoadArchiveMember(overlayState, 5, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
     SlotsMinigame_CopyPaletteBank(v1, 0, v2->reelWindowHighlightedPalette);
     Heap_Free(v0);
 
-    v0 = SlotsMinigame_CopyArchive(overlayState, 6, 0);
+    v0 = SlotsMinigame_LoadArchiveMember(overlayState, 6, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
     SlotsMinigame_CopyPaletteBank(v1, 0, v2->backupContinueFlashPalette);
     Heap_Free(v0);
 
-    v0 = SlotsMinigame_CopyArchive(overlayState, 7, 0);
+    v0 = SlotsMinigame_LoadArchiveMember(overlayState, 7, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
     SlotsMinigame_CopyPaletteBank(v1, 0, v2->continuePenaltyFlashPalette);
     Heap_Free(v0);
 
-    v0 = SlotsMinigame_CopyArchive(overlayState, 74, 0);
+    v0 = SlotsMinigame_LoadArchiveMember(overlayState, 74, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
     SlotsMinigame_CopyPaletteBank(v1, 0, v2->paylineHighlightedPalettes[SLOTSMINIGAME_PAYLINE_INDEX_MIDDLE]);
     Heap_Free(v0);
 
-    v0 = SlotsMinigame_CopyArchive(overlayState, 75, 0);
+    v0 = SlotsMinigame_LoadArchiveMember(overlayState, 75, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
     SlotsMinigame_CopyPaletteBank(v1, 0, v2->paylineHighlightedPalettes[SLOTSMINIGAME_PAYLINE_INDEX_TOP]);
     SlotsMinigame_CopyPaletteBank(v1, 0, v2->paylineHighlightedPalettes[SLOTSMINIGAME_PAYLINE_INDEX_BOTTOM]);
     Heap_Free(v0);
 
-    v0 = SlotsMinigame_CopyArchive(overlayState, 76, 0);
+    v0 = SlotsMinigame_LoadArchiveMember(overlayState, 76, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
     SlotsMinigame_CopyPaletteBank(v1, 0, v2->paylineHighlightedPalettes[SLOTSMINIGAME_PAYLINE_INDEX_DIAGONAL_DOWN]);
     SlotsMinigame_CopyPaletteBank(v1, 0, v2->paylineHighlightedPalettes[SLOTSMINIGAME_PAYLINE_INDEX_DIAGONAL_UP]);
     Heap_Free(v0);
 }
 
-static void SlotsMinigame_Play_NoOp(SlotsMinigameOverlayState *overlayState)
+static void SlotsMinigame_Play_Noop(SlotsMinigameOverlayState *overlayState)
 {
     return;
 }

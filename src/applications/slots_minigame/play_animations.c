@@ -513,7 +513,7 @@ static int SlotsMinigame_Play_BallAnimation_CreateSpriteAndFinish(SlotsMinigameB
     return 0;
 }
 
-static int SlotsMinigame_Play_BallAnimation_NoOp(SlotsMinigameBallAnimationContext *context)
+static int SlotsMinigame_Play_BallAnimation_Noop(SlotsMinigameBallAnimationContext *context)
 {
     return 0;
 }
@@ -522,7 +522,7 @@ static int (*const sSlotsMinigamePlayBallAnimationState0[])(SlotsMinigameBallAni
     SlotsMinigame_Play_BallAnimation_LoadResources,
     SlotsMinigame_Play_BallAnimation_WaitForVBlank,
     SlotsMinigame_Play_BallAnimation_CreateSpriteAndFinish,
-    SlotsMinigame_Play_BallAnimation_NoOp,
+    SlotsMinigame_Play_BallAnimation_Noop,
 };
 
 static int SlotsMinigame_Play_BallAnimation_BeginRise(SlotsMinigameBallAnimationContext *context)
@@ -582,7 +582,7 @@ static int SlotsMinigame_Play_BallAnimation_WaitAfterRise(SlotsMinigameBallAnima
 }
 
 static int (*const sSlotsMinigamePlayBallAnimationState1[])(SlotsMinigameBallAnimationContext *) = {
-    SlotsMinigame_Play_BallAnimation_BeginRise, SlotsMinigame_Play_BallAnimation_Rise, SlotsMinigame_Play_BallAnimation_WaitAfterRise, SlotsMinigame_Play_BallAnimation_NoOp
+    SlotsMinigame_Play_BallAnimation_BeginRise, SlotsMinigame_Play_BallAnimation_Rise, SlotsMinigame_Play_BallAnimation_WaitAfterRise, SlotsMinigame_Play_BallAnimation_Noop
 };
 
 static int SlotsMinigame_Play_BallAnimation_BeginIdleAnimation(SlotsMinigameBallAnimationContext *context)
@@ -611,7 +611,7 @@ static int SlotsMinigame_Play_BallAnimation_WaitAfterIdleAnimation(SlotsMinigame
 }
 
 static int (*const sSlotsMinigamePlayBallAnimationState2[])(SlotsMinigameBallAnimationContext *) = {
-    SlotsMinigame_Play_BallAnimation_BeginIdleAnimation, SlotsMinigame_Play_BallAnimation_WaitAfterIdleAnimation, SlotsMinigame_Play_BallAnimation_NoOp
+    SlotsMinigame_Play_BallAnimation_BeginIdleAnimation, SlotsMinigame_Play_BallAnimation_WaitAfterIdleAnimation, SlotsMinigame_Play_BallAnimation_Noop
 };
 
 static int SlotsMinigame_Play_BallAnimation_BeginBounce(SlotsMinigameBallAnimationContext *context)
@@ -653,7 +653,7 @@ static int SlotsMinigame_Play_BallAnimation_Bounce(SlotsMinigameBallAnimationCon
 }
 
 static int (*const sSlotsMinigamePlayBallAnimationState3[])(SlotsMinigameBallAnimationContext *) = {
-    SlotsMinigame_Play_BallAnimation_BeginBounce, SlotsMinigame_Play_BallAnimation_Bounce, SlotsMinigame_Play_BallAnimation_NoOp
+    SlotsMinigame_Play_BallAnimation_BeginBounce, SlotsMinigame_Play_BallAnimation_Bounce, SlotsMinigame_Play_BallAnimation_Noop
 };
 
 static int SlotsMinigame_Play_BallAnimation_BeginDescend(SlotsMinigameBallAnimationContext *context)
@@ -703,7 +703,7 @@ static int SlotsMinigame_Play_BallAnimation_Descend(SlotsMinigameBallAnimationCo
 }
 
 static int (*const sSlotsMinigamePlayBallAnimationState4[])(SlotsMinigameBallAnimationContext *) = {
-    SlotsMinigame_Play_BallAnimation_BeginDescend, SlotsMinigame_Play_BallAnimation_Descend, SlotsMinigame_Play_BallAnimation_NoOp
+    SlotsMinigame_Play_BallAnimation_BeginDescend, SlotsMinigame_Play_BallAnimation_Descend, SlotsMinigame_Play_BallAnimation_Noop
 };
 
 static int SlotsMinigame_Play_BallAnimation_BeginShake(SlotsMinigameBallAnimationContext *context)
@@ -756,7 +756,7 @@ static int SlotsMinigame_Play_BallAnimation_Shake(SlotsMinigameBallAnimationCont
 }
 
 static int (*const sSlotsMinigamePlayBallAnimationState5[])(SlotsMinigameBallAnimationContext *) = {
-    SlotsMinigame_Play_BallAnimation_BeginShake, SlotsMinigame_Play_BallAnimation_Shake, SlotsMinigame_Play_BallAnimation_NoOp
+    SlotsMinigame_Play_BallAnimation_BeginShake, SlotsMinigame_Play_BallAnimation_Shake, SlotsMinigame_Play_BallAnimation_Noop
 };
 
 static int SlotsMinigame_Play_BallAnimation_BeginSettle(SlotsMinigameBallAnimationContext *context)
@@ -781,7 +781,7 @@ static int SlotsMinigame_Play_BallAnimation_BeginSettle(SlotsMinigameBallAnimati
 }
 
 static int (*const sSlotsMinigamePlayBallAnimationState6[])(SlotsMinigameBallAnimationContext *) = {
-    SlotsMinigame_Play_BallAnimation_BeginSettle, SlotsMinigame_Play_BallAnimation_NoOp
+    SlotsMinigame_Play_BallAnimation_BeginSettle, SlotsMinigame_Play_BallAnimation_Noop
 };
 
 static int (*const *const sSlotsMinigamePlayBallAnimationStateTable[SLOTSMINIGAME_BALL_ANIMATION_STATE_COUNT])(SlotsMinigameBallAnimationContext *) = {
@@ -1118,14 +1118,14 @@ static int SlotsMinigame_Play_Clefairy_CreateSprite(SlotsMinigamePlayClefairyCon
     return 0;
 }
 
-static int SlotsMinigame_Play_Clefairy_NoOp(SlotsMinigamePlayClefairyContext *context)
+static int SlotsMinigame_Play_Clefairy_Noop(SlotsMinigamePlayClefairyContext *context)
 {
     return 0;
 }
 
 static int (*const sSlotsMinigamePlayClefairyAnimation0[])(SlotsMinigamePlayClefairyContext *) = {
     SlotsMinigame_Play_Clefairy_CreateSprite,
-    SlotsMinigame_Play_Clefairy_NoOp,
+    SlotsMinigame_Play_Clefairy_Noop,
 };
 
 static int SlotsMinigame_Play_Clefairy_BeginGrow(SlotsMinigamePlayClefairyContext *context)
@@ -1185,7 +1185,7 @@ static int SlotsMinigame_Play_Clefairy_WaitAfterGrow(SlotsMinigamePlayClefairyCo
 }
 
 static int (*const sSlotsMinigamePlayClefairyAnimation1[])(SlotsMinigamePlayClefairyContext *) = {
-    SlotsMinigame_Play_Clefairy_BeginGrow, SlotsMinigame_Play_Clefairy_Grow, SlotsMinigame_Play_Clefairy_WaitAfterGrow, SlotsMinigame_Play_Clefairy_NoOp
+    SlotsMinigame_Play_Clefairy_BeginGrow, SlotsMinigame_Play_Clefairy_Grow, SlotsMinigame_Play_Clefairy_WaitAfterGrow, SlotsMinigame_Play_Clefairy_Noop
 };
 
 static int SlotsMinigame_Play_Clefairy_BeginShrink(SlotsMinigamePlayClefairyContext *context)
@@ -1232,7 +1232,7 @@ static int SlotsMinigame_Play_Clefairy_Shrink(SlotsMinigamePlayClefairyContext *
 }
 
 static int (*const sSlotsMinigamePlayClefairyAnimation2[])(SlotsMinigamePlayClefairyContext *) = {
-    SlotsMinigame_Play_Clefairy_BeginShrink, SlotsMinigame_Play_Clefairy_Shrink, SlotsMinigame_Play_Clefairy_NoOp
+    SlotsMinigame_Play_Clefairy_BeginShrink, SlotsMinigame_Play_Clefairy_Shrink, SlotsMinigame_Play_Clefairy_Noop
 };
 
 static int SlotsMinigame_Play_Clefairy_BeginIdle(SlotsMinigamePlayClefairyContext *context)
@@ -1254,7 +1254,7 @@ static int SlotsMinigame_Play_Clefairy_BeginIdle(SlotsMinigamePlayClefairyContex
 }
 
 static int (*const sSlotsMinigamePlayClefairyAnimation3[])(SlotsMinigamePlayClefairyContext *) = {
-    SlotsMinigame_Play_Clefairy_BeginIdle, SlotsMinigame_Play_Clefairy_NoOp
+    SlotsMinigame_Play_Clefairy_BeginIdle, SlotsMinigame_Play_Clefairy_Noop
 };
 
 static int SlotsMinigame_Play_Clefairy_BeginClapping(SlotsMinigamePlayClefairyContext *context)
@@ -1279,7 +1279,7 @@ static int SlotsMinigame_Play_Clefairy_BeginClapping(SlotsMinigamePlayClefairyCo
 }
 
 static int (*const sSlotsMinigamePlayClefairyAnimation4[])(SlotsMinigamePlayClefairyContext *) = {
-    SlotsMinigame_Play_Clefairy_BeginClapping, SlotsMinigame_Play_Clefairy_NoOp
+    SlotsMinigame_Play_Clefairy_BeginClapping, SlotsMinigame_Play_Clefairy_Noop
 };
 
 static int SlotsMinigame_Play_Clefairy_BeginPointingUp(SlotsMinigamePlayClefairyContext *context)
@@ -1301,7 +1301,7 @@ static int SlotsMinigame_Play_Clefairy_BeginPointingUp(SlotsMinigamePlayClefairy
 }
 
 static int (*const sSlotsMinigamePlayClefairyAnimation5[])(SlotsMinigamePlayClefairyContext *) = {
-    SlotsMinigame_Play_Clefairy_BeginPointingUp, SlotsMinigame_Play_Clefairy_NoOp
+    SlotsMinigame_Play_Clefairy_BeginPointingUp, SlotsMinigame_Play_Clefairy_Noop
 };
 
 static int SlotsMinigame_Play_Clefairy_BeginPointingLeft(SlotsMinigamePlayClefairyContext *context)
@@ -1323,7 +1323,7 @@ static int SlotsMinigame_Play_Clefairy_BeginPointingLeft(SlotsMinigamePlayClefai
 }
 
 static int (*const sSlotsMinigamePlayClefairyAnimation6[])(SlotsMinigamePlayClefairyContext *) = {
-    SlotsMinigame_Play_Clefairy_BeginPointingLeft, SlotsMinigame_Play_Clefairy_NoOp
+    SlotsMinigame_Play_Clefairy_BeginPointingLeft, SlotsMinigame_Play_Clefairy_Noop
 };
 
 static int SlotsMinigame_Play_Clefairy_BeginPointingRight(SlotsMinigamePlayClefairyContext *context)
@@ -1345,7 +1345,7 @@ static int SlotsMinigame_Play_Clefairy_BeginPointingRight(SlotsMinigamePlayClefa
 }
 
 static int (*const sSlotsMinigamePlayClefairyAnimation7[])(SlotsMinigamePlayClefairyContext *) = {
-    SlotsMinigame_Play_Clefairy_BeginPointingRight, SlotsMinigame_Play_Clefairy_NoOp
+    SlotsMinigame_Play_Clefairy_BeginPointingRight, SlotsMinigame_Play_Clefairy_Noop
 };
 
 static int SlotsMinigame_Play_Clefairy_BeginCelebrating(SlotsMinigamePlayClefairyContext *context)
@@ -1385,7 +1385,7 @@ static int SlotsMinigame_Play_Clefairy_LoopCelebrating(SlotsMinigamePlayClefairy
 }
 
 static int (*const sSlotsMinigamePlayClefairyAnimation8[])(SlotsMinigamePlayClefairyContext *) = {
-    SlotsMinigame_Play_Clefairy_BeginCelebrating, SlotsMinigame_Play_Clefairy_LoopCelebrating, SlotsMinigame_Play_Clefairy_NoOp
+    SlotsMinigame_Play_Clefairy_BeginCelebrating, SlotsMinigame_Play_Clefairy_LoopCelebrating, SlotsMinigame_Play_Clefairy_Noop
 };
 
 static int (*const *const sSlotsMinigamePlayClefairyAnimationTable[SLOTSMINIGAME_CLEFAIRY_ANIMATION_COUNT])(SlotsMinigamePlayClefairyContext *) = {
